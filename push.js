@@ -84,9 +84,9 @@ window.testOtomePush = async function () {
         'clever-endpoint',
         {
           body: {
-            title: 'Nathaniel ♡',
-            body: 'Espero que estés teniendo un lindo día. No olvides cuidar de ti.',
-            character: 'Nathaniel'
+            title: `${selectedCharacter} ♡`,
+  body: 'Tu compañero tiene un mensaje especial para ti. ♡',
+  character: selectedCharacter
           }
         }
       );
