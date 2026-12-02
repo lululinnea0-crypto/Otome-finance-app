@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F4C5D7">
+  <title>Otome Finance ♡</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+  <!-- PANTALLA DE BIENVENIDA -->
+
+  <section id="auth-section">
+
+    <h1>Otome Finance ♡</h1>
+
+    <p class="description">
+      Tu historia, tus sueños y tus finanzas.
+    </p>
+
+    <h2>Bienvenidx 💗</h2>
+
+    <p class="welcome">
+      Un pequeño espacio para organizar tu dinero y alcanzar tus metas.
+    </p>
+
+    <input
+      type="email"
+      id="auth-email"
+      placeholder="Tu correo electrónico"
+      autocomplete="email"
+    >
+
+    <input
+      type="password"
+      id="auth-password"
+      placeholder="Tu contraseña"
+      autocomplete="current-password"
+    >
+
+    <button type="button" class="main-button" onclick="signUp()">
+      Crear cuenta
+    </button>
+
+    <button type="button" class="main-button secondary" onclick="signIn()">
+      Iniciar sesión
+    </button>
+
+    <p id="auth-message"></p>
+
+  </section>
+
+
+  <!-- PANTALLA DE ELECCIÓN DE PERSONAJE -->
+
+  <section id="character-section" hidden>
+
+    <header>
+      <div class="subtitle">YOUR STORY, YOUR MONEY</div>
+
+      <h1>Elegí tu compañero ♡</h1>
+
+      <p class="description">
+        ¿Quién te acompañará en esta aventura?
+      </p>
+    </header>
+
+    <section class="card">
+
+      <div class="characters">
+
+        <button type="button" class="character" data-character="Nathaniel">
+          <img src="images/nathaniel.png" alt="Nathaniel">
+          <span>Nathaniel</span>
+        </button>
+
+        <button type="button" class="character" data-character="Castiel">
+          <img src="images/castiel.png" alt="Castiel">
+          <span>Castiel</span>
+        </button>
+
+        <button type="button" class="character" data-character="Kentin">
+          <img src="images/kentin.png" alt="Kentin">
+          <span>Kentin</span>
+        </button>
+
+        <button type="button" class="character" data-character="Lysandro">
+          <img src="images/lysandro.png" alt="Lysandro">
+          <span>Lysandro</span>
+        </button>
+
+        <button type="button" class="character" data-character="Armin">
+          <img src="images/armin.png" alt="Armin">
+          <span>Armin</span>
+        </button>
+
+      </div>
+
+      <button
+        type="button"
+        id="continue-character"
+        class="main-button"
+      >
+        Continuar ♡
+      </button>
+
+      <p id="character-message"></p>
+
+    </section>
+
+  </section>
+
+
+  <!-- PANEL PRINCIPAL -->
+
+  <main id="app-section" hidden>
+
+    <header>
+      <div class="subtitle">YOUR STORY, YOUR MONEY</div>
+
+      <h1>Otome Finance ♡</h1>
+
+      <p class="description">
+        Organizá tu dinero, construí tus sueños.
+      </p>
+
+      <button
+        type="button"
+        id="signout-button"
+        class="main-button secondary"
+      >
+        Cerrar sesión
+      </button>
+    </header>
+
+<div id="finance-view">
+  
+    <!-- COMPAÑERO DE AVENTURA -->
+
+    <section class="card companion-card">
+
+      <div class="companion-image">
+        <img id="companion-image" src="" alt="Tu compañero">
+      </div>
+
+      <div class="companion-info">
+        <p class="subtitle">TU COMPAÑERO DE AVENTURA</p>
+
+        <h2 id="companion-name">Tu compañero</h2>
+
+        <p id="companion-message">
+          ¡Vamos a cumplir grandes metas juntos! ♡
+        </p>
+      </div>
+
+    </section>
+
+
+<button
+  id="mood-notification"
+  class="mood-notification"
+  type="button"
+  hidden
+>
+  <span id="mood-notification-icon">!!</span>
+  <span id="mood-notification-text">
+    Tu compañero ha cambiado de humor
+  </span>
+</button>
+
+
+    <!-- ECONOMÍA -->
+
+   <section class="card finance-card">
+
+      <h2>Tu economía</h2>
+
+      <p class="description">Balance disponible</p>
+
+      <div class="balance" id="balance">$ 0</div>
+
+      <div class="stats">
+
+        <div class="stat">
+          Ingresos
+          <strong class="green" id="income">$ 0</strong>
+        </div>
+
+        <div class="stat">
+          Gastos
+          <strong class="red" id="expenses">$ 0</strong>
+        </div>
+
+      </div>
+
+    </section>
+
+
+  <!-- RESUMEN VISUAL -->
+
+<section class="card summary-card">
+
+  <h2>Resumen de movimientos ♡</h2>
+  <p class="description">Así se mueve tu dinero</p>
+
+  <div class="summary-item">
+    <div class="summary-label">
+      <span>Ingresos</span>
+      <strong id="summary-income">$ 0</strong>
+      <strong id="income-percentage">0%</strong>
+    </div>
+
+    <div class="summary-track">
+      <div id="income-bar" class="summary-fill income-fill"></div>
+    </div>
+  </div>
+
+  <div class="summary-item">
+    <div class="summary-label">
+      <span>Gastos</span>
+      <strong id="summary-expenses">$ 0</strong>
+      <strong id="expense-percentage">0%</strong>
+    </div>
+
+    <div class="summary-track">
+      <div id="expense-bar" class="summary-fill expense-fill"></div>
+    </div>
+  </div>
+
+</section>
+
+
+    <!-- PAÍS Y MONEDA -->
+
+    <section class="card">
+
+      <h2>País y moneda</h2>
+
+      <select id="currency">
+        <option value="ARS">Argentina · ARS</option>
+        <option value="USD">Estados Unidos · USD</option>
+        <option value="EUR">España · EUR</option>
+        <option value="CLP">Chile · CLP</option>
+        <option value="UYU">Uruguay · UYU</option>
+        <option value="MXN">México · MXN</option>
+        <option value="COP">Colombia · COP</option>
+        <option value="BRL">Brasil · BRL</option>
+        <option value="PEN">Perú · PEN</option>
+      </select>
+
+    </section>
+
+
+    <!-- REGISTRAR MOVIMIENTOS -->
+
+    <section class="card">
+
+      <h2>Registrar movimiento</h2>
+
+      <input
+        id="amount"
+        type="number"
+        min="0.01"
+        step="any"
+        placeholder="Importe"
+      >
+
+      <input
+        id="description"
+        type="text"
+        placeholder="Descripción del movimiento"
+      >
+
+<select id="category">
+  <option value="">Elegí una categoría</option>
+  <option value="Trabajo">💼 Trabajo</option>
+  <option value="Ventas">🛍️ Ventas</option>
+  <option value="Alimentación">🍓 Alimentación</option>
+  <option value="Hogar">🏠 Hogar</option>
+  <option value="Transporte">🚗 Transporte</option>
+  <option value="Compras">🛒 Compras</option>
+  <option value="Personal">🎀 Personal</option>
+  <option value="Entretenimiento">🎮 Entretenimiento</option>
+  <option value="Salud">🌷 Salud</option>
+  <option value="Otros">✨ Otros</option>
+</select>
+
+      <button
+        type="button"
+        class="main-button"
+        onclick="addMovement('income')"
+      >
+        ＋ Registrar ingreso
+      </button>
+
+      <button
+        type="button"
+        class="main-button secondary"
+        onclick="addMovement('expense')"
+      >
+        － Registrar gasto
+      </button>
+
+    </section>
+
+
+    <!-- HISTORIAL -->
+
+    <section class="card">
+
+      <h2>Historial de movimientos</h2>
+
+      <div id="history">
+        <p class="welcome">Todavía no hay movimientos.</p>
+      </div>
+
+    </section>
+
+
+    <!-- OBJETIVOS DE AHORRO -->
+
+    <section class="card">
+
+      <h2>Mis objetivos de ahorro ♡</h2>
+
+      <input
+        id="goalName"
+        type="text"
+        placeholder="Nombre de tu objetivo"
+      >
+
+      <input
+        id="goalTarget"
+        type="number"
+        min="0.01"
+        placeholder="Meta de ahorro"
+      >
+
+      <input
+        id="goalSaved"
+        type="number"
+        min="0"
+        placeholder="Cantidad ya ahorrada"
+      >
+
+      <button
+        type="button"
+        class="main-button"
+        onclick="addGoal()"
+      >
+        ＋ Crear objetivo
+      </button>
+
+      <div id="goals"></div>
+
+    </section>
+</div> 
+
+<!-- PANTALLA OTOME BUSINESS -->
+
+<section id="business-view" hidden>
+
+  <section class="card">
+    <h2>Mi emprendimiento ♡</h2>
+
+    <div class="business-summary">
+
+      <div class="business-stat">
+        <small>Ingresos totales</small>
+        <strong id="business-revenue">$ 0</strong>
+      </div>
+
+      <div class="business-stat">
+        <small>Ganancias acumuladas</small>
+        <strong id="business-profit">$ 0</strong>
+      </div>
+
+      <div class="business-stat">
+        <small>Unidades vendidas</small>
+        <strong id="business-units">0</strong>
+      </div>
+
+      <div class="business-stat">
+        <small>Valor del stock</small>
+        <strong id="business-stock">$ 0</strong>
+      </div>
+
+    </div>
+
+    <p class="description">
+      Un pequeño negocio, grandes sueños.
+    </p>
+
+    <h3>Mi catálogo de productos ♡</h3>
+
+    <p class="description">
+      Organizá tus productos y calculá tus ganancias.
+    </p>
+
+    <input type="text" id="productName" placeholder="Nombre del producto">
+
+    <input type="number" id="productCost" min="0" step="any" placeholder="Costo del producto">
+
+    <input type="number" id="productPrice" min="0" step="any" placeholder="Precio de venta">
+
+    <input type="number" id="productStock" min="0" step="1" placeholder="Cantidad disponible">
+
+    <button type="button" class="main-button" onclick="addProduct()">
+      ＋ Agregar producto
+    </button>
+
+    <div id="products">
+      <p class="welcome">Todavía no agregaste productos. ♡</p>
+    </div>
+
+    <h3>Historial de ventas ♡</h3>
+
+    <div id="sales-history">
+      <p class="welcome">Todavía no realizaste ventas. ♡</p>
+    </div>
+
+  </section>
+
+  <!-- VENTANA DE EDICIÓN -->
+
+  <div id="edit-product-modal" class="modal-overlay" hidden>
+
+    <div class="edit-product-card">
+
+      <h2>Editar producto ♡</h2>
+      <p>Actualizá los detalles de tu catálogo.</p>
+
+      <label>Nombre del producto</label>
+      <input type="text" id="edit-product-name">
+
+      <label>Costo de compra</label>
+      <input type="number" id="edit-product-cost" min="0" step="any">
+
+      <label>Precio de venta</label>
+      <input type="number" id="edit-product-price" min="0" step="any">
+
+      <label>Stock disponible</label>
+      <input type="number" id="edit-product-stock" min="0" step="1">
+
+      <div class="edit-profit">
+        <small>Ganancia por unidad</small>
+        <strong id="edit-product-profit">$ 0</strong>
+      </div>
+
+      <button type="button" class="main-button" onclick="saveEditedProduct()">
+        Guardar cambios ♡
+      </button>
+
+      <button type="button" class="cancel-button" onclick="closeEditProduct()">
+        Cancelar
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- VENTANA DE VENTA -->
+
+  <div id="sell-product-modal" class="modal-overlay" hidden>
+
+    <div class="edit-product-card">
+
+      <h2>Registrar una venta ♡</h2>
+      <p>¡Una nueva venta para tu emprendimiento!</p>
+
+      <div class="edit-profit">
+        <small>Producto</small>
+        <strong id="sell-product-name">Producto</strong>
+      </div>
+
+      <div class="edit-profit">
+        <small>Precio por unidad</small>
+        <strong id="sell-product-price">$ 0</strong>
+      </div>
+
+      <div class="edit-profit">
+        <small>Stock disponible</small>
+        <strong id="sell-product-stock">0</strong>
+      </div>
+
+      <label for="sell-product-quantity">Cantidad a vender</label>
+      <input type="number" id="sell-product-quantity" min="1" step="1" value="1">
+
+      <div class="edit-profit">
+        <small>Total de la venta</small>
+        <strong id="sell-product-total">$ 0</strong>
+      </div>
+
+      <div class="edit-profit">
+        <small>Ganancia estimada</small>
+        <strong id="sell-product-profit">$ 0</strong>
+      </div>
+
+      <button type="button" class="main-button" onclick="confirmProductSale()">
+        Confirmar venta ♡
+      </button>
+
+      <button type="button" class="cancel-button" onclick="closeSellProduct()">
+        Cancelar
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- VENTANA DE FELICITACIÓN -->
+
+  <div id="sale-success-modal" class="modal-overlay" hidden>
+
+    <div class="edit-product-card celebration-card">
+
+      <div class="celebration-image">
+        <img id="sale-character-image" src="" alt="Tu compañero">
+      </div>
+
+      <p class="subtitle">¡UNA NUEVA VENTA! ♡</p>
+
+      <h2 id="sale-character-name">¡Felicitaciones!</h2>
+
+      <p id="sale-character-message">
+        ¡Estoy muy orgulloso de ti!
+      </p>
+
+      <div class="edit-profit">
+        <small>Ganancia obtenida</small>
+        <strong id="sale-success-profit">$ 0</strong>
+      </div>
+
+      <button type="button" class="main-button" onclick="closeSaleSuccess()">
+        ¡Gracias! ♡
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- NAVEGACIÓN INFERIOR -->
+
+<nav class="bottom-nav">
+
+  <button type="button" id="nav-finance" class="nav-button active">
+    <span>♡</span>
+    <small>Finanzas</small>
+  </button>
+
+  <button type="button" id="nav-business" class="nav-button">
+    <span>✿</span>
+    <small>Business</small>
+  </button>
+
+</nav>
+    <footer>
+    
+      Otome Finance ♡
+      <p>Una pequeña historia de grandes metas.</p>
+    </footer>
+
+  </main>
+
+
+  <!-- CONEXIÓN Y JAVASCRIPT -->
+
+ <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+<script>
+  console.log('Biblioteca Supabase:', window.supabase);
+</script>
+
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
