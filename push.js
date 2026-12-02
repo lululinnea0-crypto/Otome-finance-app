@@ -60,7 +60,7 @@ async function activateOtomeNotifications() {
     ? selectedCharacter
     : null
 }, {
-        onConflict: 'endpoint'
+        onConflict: 'user_id,endpoint'
       });
 
     if (error) throw error;
