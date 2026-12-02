@@ -53,10 +53,13 @@ async function activateOtomeNotifications() {
     const { error } = await window.supabaseClient
       .from('push_subscriptions')
       .upsert({
-        user_id: session.user.id,
-        endpoint: subscription.endpoint,
-        subscription: subscription.toJSON()
-      }, {
+  user_id: session.user.id,
+  endpoint: subscription.endpoint,
+  subscription: subscription.toJSON(),
+  character: typeof selectedCharacter !== 'undefined'
+    ? selectedCharacter
+    : null
+}, {
         onConflict: 'endpoint'
       });
 
