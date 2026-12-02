@@ -71,3 +71,30 @@ async function activateOtomeNotifications() {
 
 window.activateOtomeNotifications =
   activateOtomeNotifications;
+
+// PRUEBA DE MENSAJE OTOME ♡
+
+window.testOtomePush = async function () {
+  try {
+    const { data, error } =
+      await window.supabaseClient.functions.invoke(
+        'clever-endpoint',
+        {
+          body: {
+            title: 'Nathaniel ♡',
+            body: 'Espero que estés teniendo un lindo día. No olvides cuidar de ti.',
+            character: 'Nathaniel'
+          }
+        }
+      );
+
+    if (error) throw error;
+
+    alert('¡Mensaje enviado! ♡');
+    console.log(data);
+
+  } catch (error) {
+    console.error(error);
+    alert('Error al enviar: ' + error.message);
+  }
+};
