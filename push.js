@@ -65,7 +65,7 @@ async function activateOtomeNotifications() {
     alert('¡Notificaciones activadas! ♡');
   } catch (error) {
     console.error('Error al activar notificaciones:', error);
-    alert('PRUEBA NUEVA DE NOTIFICACIONES');
+    alert('Error: ' + error.message);
   }
 }
 
