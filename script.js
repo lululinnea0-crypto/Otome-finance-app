@@ -973,24 +973,67 @@ function showSurpriseMessage() {
 // MENSAJE CADA 90 MINUTOS ♡
 
 setInterval(showSurpriseMessage, 90 * 60 * 1000);
-// NAVEGACIÓN ENTRE FINANZAS Y BUSINESS
+// NAVEGACIÓN PRINCIPAL
+
+function showView(view) {
+  const views = {
+    home: 'finance-view',
+    finance: 'finance-view',
+    accounts: 'accounts-view',
+    business: 'business-view',
+    debts: 'debts-view',
+    share: 'share-view',
+    about: 'about-view'
+  };
+  
+  Object.values(views).forEach(id => {
+    document.getElementById(id).hidden = true;
+  });
+  
+  const selectedView = document.getElementById(views[view]);
+  
+  if (selectedView) {
+    selectedView.hidden = false;
+  }
+  
+  document.querySelectorAll('#main-menu button').forEach(button => {
+    button.classList.remove('active');
+  });
+}
+
+// NAVEGACIÓN INFERIOR
 
 document.getElementById('nav-finance').addEventListener('click', () => {
-  document.getElementById('finance-view').hidden = false;
-  document.getElementById('business-view').hidden = true;
-
-  document.getElementById('nav-finance').classList.add('active');
-  document.getElementById('nav-business').classList.remove('active');
+  showView('finance');
 });
 
 document.getElementById('nav-business').addEventListener('click', () => {
-  document.getElementById('finance-view').hidden = true;
-  document.getElementById('business-view').hidden = false;
-
-  document.getElementById('nav-business').classList.add('active');
-  document.getElementById('nav-finance').classList.remove('active');
+  showView('business');
 });
 
+// COMPARTIR APLICACIÓN
+
+function shareApp() {
+  const link = window.location.origin + window.location.pathname;
+  
+  if (navigator.share) {
+    navigator.share({
+      title: 'Otome Finance',
+      text: '¡Descubre Otome Finance!',
+      url: link
+    });
+  } else {
+    copyInviteLink();
+  }
+}
+
+function copyInviteLink() {
+  const link = window.location.origin + window.location.pathname;
+  
+  navigator.clipboard.writeText(link)
+    .then(() => alert('¡Enlace copiado!'))
+    .catch(() => alert('No se pudo copiar el enlace.'));
+}
 // AGREGAR PRODUCTOS
 
 function addProduct() {

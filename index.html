@@ -118,6 +118,15 @@
   <!-- PANEL PRINCIPAL -->
 
   <main id="app-section" hidden>
+    <div id="main-menu" class="main-menu">
+    <button onclick="showView('home')">Inicio</button>
+    <button onclick="showView('accounts')">Cuentas</button>
+    <button onclick="showView('finance')">Finanzas</button>
+    <button onclick="showView('business')">Otome Business</button>
+    <button onclick="showView('debts')">Deudas y créditos</button>
+    <button onclick="showView('share')">Compartir con amigos</button>
+    <button onclick="showView('about')">Sobre nosotros</button>
+</div>
 
     <header>
       <div class="subtitle">YOUR STORY, YOUR MONEY</div>
@@ -449,7 +458,29 @@
     </div>
 
   </section>
+<section id="accounts-view" hidden>
+    <h2>Mis cuentas</h2>
+    <p>Administra tus billeteras y cuentas bancarias.</p>
+</section>
 
+<section id="debts-view" hidden>
+    <h2>Deudas y créditos</h2>
+    <p>Organiza tus pagos y cobros pendientes.</p>
+</section>
+
+<section id="share-view" hidden>
+    <h2>Compartir con amigos</h2>
+    <p>Invita a tus amigos a descubrir Otome Finance.</p>
+    <button onclick="shareApp()">Compartir aplicación</button>
+    <button onclick="copyInviteLink()">Copiar enlace de invitación</button>
+    <p id="invite-code"></p>
+</section>
+
+<section id="about-view" hidden>
+    <h2>Sobre nosotros</h2>
+    <p>Otome Finance es tu espacio para organizar tus finanzas mientras tus personajes favoritos te acompañan.</p>
+    <p>Un proyecto creado para hacer que administrar tu dinero sea una experiencia más cercana, motivadora y divertida.</p>
+</section>
   <!-- VENTANA DE EDICIÓN -->
 
   <div id="edit-product-modal" class="modal-overlay" hidden>
