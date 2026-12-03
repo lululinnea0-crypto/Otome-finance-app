@@ -75,18 +75,37 @@ async function activateOtomeNotifications() {
 window.activateOtomeNotifications =
   activateOtomeNotifications;
 
+
 // PRUEBA DE MENSAJE OTOME ♡
 
 window.testOtomePush = async function () {
   try {
+    const messages = {
+      Nathaniel: 'No olvides tomarte un descanso. Quiero que estés bien. ♡',
+
+      Castiel: '¿Otra vez trabajando? No te esfuerces demasiado... aunque no pienso repetírtelo. ♡',
+
+      Kentin: '¡Hola! Solo quería saber cómo estás. Espero que hoy tengas un día bonito. ♡',
+
+      Lysandro: 'Incluso en los días más ocupados, recuerda reservar un momento para ti. ♡',
+
+      Armin: '¡Hey! Pausa el modo trabajo un momento. ¡También necesitas recargar energía! 🎮♡'
+    };
+
+    const character = selectedCharacter;
+
+    const personalMessage =
+      messages[character] ||
+      'Tu compañero tiene un mensaje especial para ti. ♡';
+
     const { data, error } =
       await window.supabaseClient.functions.invoke(
         'clever-endpoint',
         {
           body: {
-            title: `${selectedCharacter} ♡`,
-  body: 'Tu compañero tiene un mensaje especial para ti. ♡',
-  character: selectedCharacter
+            title: `${character} ♡`,
+            body: personalMessage,
+            character: character
           }
         }
       );
