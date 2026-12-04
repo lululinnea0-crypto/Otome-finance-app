@@ -117,8 +117,18 @@
 
   <!-- PANEL PRINCIPAL -->
 
-  <main id="app-section" hidden>
-    <div id="main-menu" class="main-menu">
+  
+<main id="app-section" hidden>
+
+  <button id="menu-toggle"
+          class="menu-toggle"
+          onclick="toggleMenu()"
+          aria-label="Abrir menú"
+          aria-expanded="false">
+    ☰
+  </button>
+
+  <div id="main-menu" class="main-menu">
     <button onclick="showView('home')">Inicio</button>
     <button onclick="showView('accounts')">Cuentas</button>
     <button onclick="showView('finance')">Finanzas</button>
@@ -126,7 +136,9 @@
     <button onclick="showView('debts')">Deudas y créditos</button>
     <button onclick="showView('share')">Compartir con amigos</button>
     <button onclick="showView('about')">Sobre nosotros</button>
-</div>
+  </div>
+
+
 
     <header>
       <div class="subtitle">YOUR STORY, YOUR MONEY</div>
@@ -458,10 +470,80 @@
     </div>
 
   </section>
+  </section>
+
 <section id="accounts-view" hidden>
-    <h2>Mis cuentas</h2>
-    <p>Administra tus billeteras y cuentas bancarias.</p>
+
+  <h2>♡ Mis cuentas</h2>
+  <p>Todos tus fondos, organizados en un solo lugar.</p>
+
+  <div class="accounts-summary">
+    <h3>Resumen de mis cuentas</h3>
+    <div id="accounts-totals">
+      <p>Todavía no tienes cuentas registradas.</p>
+    </div>
+  </div>
+
+  <button type="button" class="new-account-button"
+        onclick="openAccountModal()">
+  ＋ Nueva cuenta
+</button>
+
+<div id="account-modal" class="account-modal" hidden>
+  <div class="account-modal-content">
+
+    <button type="button" class="close-account-modal"
+            onclick="closeAccountModal()">×</button>
+
+    <h3>♡ Nueva cuenta</h3>
+
+    <label for="account-name">Nombre de la cuenta</label>
+    <input id="account-name" type="text"
+           placeholder="Ej. Mi billetera">
+
+    <label for="account-type">Tipo de cuenta</label>
+    <select id="account-type">
+      <option value="wallet">Billetera</option>
+      <option value="bank">Cuenta bancaria</option>
+      <option value="digital">Billetera virtual</option>
+      <option value="savings">Ahorros</option>
+      <option value="other">Otra</option>
+    </select>
+
+    <label for="account-currency-search">Buscar moneda</label>
+    <input id="account-currency-search" type="text"
+           placeholder="Ej. Peso argentino, USD...">
+
+    <select id="account-currency">
+      <option value="ARS">Peso argentino (ARS)</option>
+      <option value="USD">Dólar estadounidense (USD)</option>
+      <option value="EUR">Euro (EUR)</option>
+    </select>
+
+    <label for="account-balance">Saldo inicial</label>
+    <input id="account-balance" type="number"
+           min="0" step="0.01" placeholder="0,00">
+
+    <label for="account-notes">Notas (opcional)</label>
+    <textarea id="account-notes"
+              placeholder="Información adicional..."></textarea>
+
+    <button type="button" onclick="addAccount()">
+      Guardar cuenta
+    </button>
+
+  </div>
+</div>
+
+  <div class="accounts-list">
+    <h3>Mis cuentas registradas</h3>
+    <div id="accounts-list">
+      <p>Tus cuentas aparecerán aquí.</p>
+    </div>
+  </div>
+
 </section>
+
 
 <section id="debts-view" hidden>
     <h2>Deudas y créditos</h2>

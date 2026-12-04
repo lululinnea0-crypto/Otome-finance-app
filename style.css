@@ -748,3 +748,355 @@ body {
     transform: translate(-50%, 0) scale(1);
   }
 }
+/* MENÚ PRINCIPAL OTOME FINANCE */
+
+.main-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.main-menu button {
+  background: linear-gradient(135deg, #F8CDE1, #F4C5D7);
+  color: #65434F;
+  border: 1px solid #E981A4;
+  border-radius: 16px;
+  padding: 14px 10px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  box-shadow: 0 3px 8px rgba(180, 100, 130, 0.12);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.main-menu button:active {
+  transform: scale(0.97);
+}
+
+.main-menu button.active {
+  background: #E981A4;
+  color: white;
+}
+
+/* NUEVAS SECCIONES */
+
+#accounts-view,
+#debts-view,
+#share-view,
+#about-view {
+  background: rgba(255, 253, 249, 0.95);
+  border: 1px solid #F4C5D7;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: 0 4px 14px rgba(180, 100, 130, 0.10);
+  color: #65434F;
+}
+
+#accounts-view h2,
+#debts-view h2,
+#share-view h2,
+#about-view h2 {
+  color: #C76588;
+  font-family: Georgia, serif;
+  margin-top: 0;
+  text-align: center;
+}
+
+#accounts-view p,
+#debts-view p,
+#share-view p,
+#about-view p {
+  color: #94717B;
+  line-height: 1.6;
+}
+
+/* BOTONES DE COMPARTIR */
+
+#share-view button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 14px;
+  background: #E981A4;
+  color: white;
+  font-size: 14px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+/* MENÚ HAMBURGUESA */
+
+.menu-toggle {
+  display: block;
+  background: #F8CDE1;
+  color: #65434F;
+  border: 1px solid #E981A4;
+  border-radius: 12px;
+  padding: 9px 15px;
+  font-size: 25px;
+  cursor: pointer;
+  margin: 12px 0;
+}
+
+.main-menu {
+  display: none;
+  grid-template-columns: 1fr;
+  gap: 9px;
+  background: #FFF5F9;
+  border: 1px solid #F4C5D7;
+  border-radius: 18px;
+  padding: 15px;
+  margin: 10px 0 20px;
+  box-shadow: 0 6px 18px rgba(180, 100, 130, 0.15);
+}
+
+.main-menu.open {
+  display: grid;
+}
+
+.main-menu button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #F4C5D7;
+  border-radius: 8px;
+  padding: 13px;
+  color: #65434F;
+  font-family: Georgia, serif;
+  font-size: 15px;
+}
+
+.main-menu button:last-child {
+  border-bottom: none;
+}
+
+.main-menu button:active {
+  background: #F8CDE1;
+}
+/* =================================
+   OTOME FINANCE - MIS CUENTAS
+================================= */
+
+.accounts-summary,
+.account-form,
+.accounts-list {
+  background: #FFFDF9;
+  border: 1px solid #F4C5D7;
+  border-radius: 20px;
+  padding: 18px;
+  margin: 18px 0;
+  box-shadow: 0 4px 12px rgba(180, 100, 130, 0.08);
+}
+
+.accounts-summary {
+  background: linear-gradient(135deg, #FFF1F6, #FCE3ED);
+}
+
+#accounts-view h3 {
+  color: #C76588;
+  font-family: Georgia, serif;
+  margin-top: 0;
+}
+
+.account-form label {
+  display: block;
+  color: #65434F;
+  font-size: 14px;
+  margin: 14px 0 6px;
+}
+
+.account-form input,
+.account-form select,
+.account-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #EBC1D1;
+  border-radius: 12px;
+  background: #FFFAFC;
+  color: #65434F;
+  font-size: 14px;
+}
+
+.account-form textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.account-form button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 14px;
+  background: #E981A4;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.account-card {
+  background: white;
+  border: 1px solid #F4C5D7;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.account-card h4 {
+  color: #65434F;
+  margin: 0 0 8px;
+}
+
+.account-card .account-balance {
+  color: #C76588;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.account-card p {
+  font-size: 13px;
+  color: #94717B;
+}
+
+/* =================================
+   VENTANA NUEVA CUENTA
+================================= */
+
+.new-account-button {
+  width: 100%;
+  padding: 15px;
+  margin: 18px 0;
+  border: none;
+  border-radius: 16px;
+  background: #E981A4;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(180, 100, 130, 0.15);
+}
+
+.account-modal[hidden] {
+  display: none !important;
+}
+
+.account-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(70, 35, 50, 0.55);
+  overflow-y: auto;
+}
+
+.account-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 24px 18px;
+  border: 1px solid #F4C5D7;
+  border-radius: 24px;
+  background: #FFF9FC;
+  box-shadow: 0 12px 40px rgba(70, 35, 50, 0.25);
+  animation: accountModalAppear 0.2s ease-out;
+}
+
+.account-modal-content h3 {
+  margin-top: 5px;
+  color: #C76588;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+.account-modal-content label {
+  display: block;
+  margin: 14px 0 6px;
+  color: #65434F;
+  font-size: 14px;
+}
+
+.account-modal-content input,
+.account-modal-content select,
+.account-modal-content textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #EBC1D1;
+  border-radius: 12px;
+  background: white;
+  color: #65434F;
+  font-size: 14px;
+}
+
+.account-modal-content textarea {
+  min-height: 75px;
+}
+
+.account-modal-content button:not(.close-account-modal) {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 14px;
+  background: #E981A4;
+  color: white;
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+
+.close-account-modal {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: none;
+  background: transparent;
+  color: #C76588;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+@keyframes accountModalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* BOTONES DE ACCIONES DE CUENTAS */
+.account-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.account-actions button {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #EBC1D1;
+  border-radius: 10px;
+  background: #FFF1F6;
+  color: #A84E70;
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+
+.account-actions button:last-child {
+  background: #FFF0F0;
+  color: #B85C66;
+  border-color: #EBC4C8;
+}

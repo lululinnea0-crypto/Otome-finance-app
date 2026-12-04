@@ -9,6 +9,8 @@ let movements = [];
 let goals = [];
 let products = [];
 let sales = [];
+let accounts = [];
+let editingAccountId = null;
 let editingProductIndex = null;
 let sellingProductIndex = null;
 
@@ -106,6 +108,7 @@ function getFinanceData() {
     goals,
     products,
     sales,
+    accounts,
     character: selectedCharacter,
     currency
   };
@@ -218,6 +221,9 @@ async function loadDataFromCloud() {
       
     sales = Array.isArray(cloudData.sales)
   ? cloudData.sales : [];
+  
+  accounts = Array.isArray(cloudData.accounts)
+  ? cloudData.accounts : [];
   
     selectedCharacter = cloudData.character || null;
     currency = cloudData.currency || 'ARS';
@@ -746,7 +752,125 @@ movements.slice().reverse().forEach(item => {
   renderProducts();
   renderSalesHistory();
   renderBusinessSummary();
+  renderAccounts();
 }
+
+
+function addAccount() {
+  const nameInput = document.getElementById('account-name');
+  const typeInput = document.getElementById('account-type');
+  const currencyInput = document.getElementById('account-currency');
+  const balanceInput = document.getElementById('account-balance');
+  const notesInput = document.getElementById('account-notes');
+
+  const name = nameInput.value.trim();
+  const type = typeInput.value;
+  const code = currencyInput.value;
+  const initialBalance = Number(balanceInput.value);
+
+  if (!name) {
+    alert('Escribe un nombre para la cuenta.');
+    return;
+  }
+
+  if (!code) {
+    alert('Selecciona una moneda.');
+    return;
+  }
+
+  if (
+    balanceInput.value.trim() === '' ||
+    !Number.isFinite(initialBalance) ||
+    initialBalance < 0
+  ) {
+    alert('Ingresa un saldo inicial válido.');
+    return;
+  }
+
+  if (!Array.isArray(accounts)) {
+    accounts = [];
+  }
+
+  if (editingAccountId !== null) {
+    const account = accounts.find(
+      item => item.id === editingAccountId
+    );
+
+    if (!account) {
+      alert('No se encontró la cuenta.');
+      return;
+    }
+
+    account.name = name;
+    account.type = type;
+    account.currency = code;
+    account.initialBalance = initialBalance;
+    account.balance = initialBalance;
+    account.notes = notesInput.value.trim();
+
+  } else {
+    const account = {
+      id: (crypto.randomUUID
+        ? crypto.randomUUID()
+        : `account-${Date.now()}-${Math.random().toString(16).slice(2)}`),
+      name,
+      type,
+      currency: code,
+      initialBalance,
+      balance: initialBalance,
+      notes: notesInput.value.trim(),
+      createdAt: new Date().toISOString()
+    };
+
+    accounts.push(account);
+  }
+
+  saveData();
+  renderAccounts();
+  closeAccountModal();
+
+  editingAccountId = null;
+
+  nameInput.value = '';
+  balanceInput.value = '';
+  notesInput.value = '';
+
+  document.querySelector('#account-modal h3').textContent =
+    '♡ Nueva cuenta';
+
+  alert('¡Cuenta guardada correctamente!');
+}
+
+// =================================
+// VENTANA DE NUEVA CUENTA
+// =================================
+
+function openAccountModal() {
+  const modal = document.getElementById('account-modal');
+
+  if (modal) {
+    modal.hidden = false;
+  }
+}
+
+
+function closeAccountModal() {
+  const modal = document.getElementById('account-modal');
+
+  if (modal) {
+    modal.hidden = true;
+  }
+
+  editingAccountId = null;
+
+  document.getElementById('account-name').value = '';
+  document.getElementById('account-balance').value = '';
+  document.getElementById('account-notes').value = '';
+
+  document.querySelector('#account-modal h3').textContent =
+    '♡ Nueva cuenta';
+}
+
 
 
 // ======================================
@@ -976,7 +1100,16 @@ setInterval(showSurpriseMessage, 90 * 60 * 1000);
 // NAVEGACIÓN PRINCIPAL
 
 function showView(view) {
-  const views = {
+  const views = [
+    'finance-view',
+    'business-view',
+    'accounts-view',
+    'debts-view',
+    'share-view',
+    'about-view'
+  ];
+  
+  const viewIds = {
     home: 'finance-view',
     finance: 'finance-view',
     accounts: 'accounts-view',
@@ -986,19 +1119,32 @@ function showView(view) {
     about: 'about-view'
   };
   
-  Object.values(views).forEach(id => {
-    document.getElementById(id).hidden = true;
+  // Ocultar todas las pantallas
+  views.forEach(id => {
+    const element = document.getElementById(id);
+    if (element) element.hidden = true;
   });
   
-  const selectedView = document.getElementById(views[view]);
+  // Mostrar la pantalla seleccionada
+  const selectedView = document.getElementById(viewIds[view]);
   
   if (selectedView) {
     selectedView.hidden = false;
   }
   
-  document.querySelectorAll('#main-menu button').forEach(button => {
-    button.classList.remove('active');
-  });
+  // Actualizar navegación inferior
+  document.getElementById('nav-finance')
+    ?.classList.toggle('active', view === 'home' || view === 'finance');
+  
+  document.getElementById('nav-business')
+    ?.classList.toggle('active', view === 'business');
+  
+  // Cerrar menú
+  const menu = document.getElementById('main-menu');
+  const toggle = document.getElementById('menu-toggle');
+  
+  if (menu) menu.classList.remove('open');
+  if (toggle) toggle.setAttribute('aria-expanded', 'false');
 }
 
 // NAVEGACIÓN INFERIOR
@@ -1435,4 +1581,177 @@ if ('serviceWorker' in navigator) {
         console.error('Error al registrar el Service Worker:', error);
       });
   });
+}
+// ABRIR Y CERRAR MENÚ HAMBURGUESA
+
+function toggleMenu() {
+  const menu = document.getElementById('main-menu');
+  const button = document.getElementById('menu-toggle');
+
+  menu.classList.toggle('open');
+
+  button.setAttribute(
+    'aria-expanded',
+    menu.classList.contains('open')
+  );
+}
+
+// =================================
+// OTOME FINANCE - RENDERIZAR CUENTAS
+// =================================
+
+function formatAccountMoney(amount, code) {
+  const value = Number(amount) || 0;
+
+  try {
+    return new Intl.NumberFormat('es-AR', {
+      style: 'currency',
+      currency: code
+    }).format(value);
+  } catch (error) {
+    return `${code} ${value.toFixed(2)}`;
+  }
+}
+
+
+function renderAccounts() {
+  const list = document.getElementById('accounts-list');
+  const totals = document.getElementById('accounts-totals');
+
+  if (!list || !totals) return;
+
+  list.replaceChildren();
+  totals.replaceChildren();
+
+  if (!Array.isArray(accounts) || accounts.length === 0) {
+    const emptyList = document.createElement('p');
+    emptyList.textContent = 'Todavía no tienes cuentas registradas.';
+    list.appendChild(emptyList);
+
+    const emptyTotals = document.createElement('p');
+    emptyTotals.textContent = 'Tus saldos aparecerán aquí.';
+    totals.appendChild(emptyTotals);
+
+    return;
+  }
+
+  // Calcular subtotales por moneda
+  const subtotals = {};
+
+  accounts.forEach(account => {
+    const code = account.currency || 'ARS';
+    const balance = Number(account.balance) || 0;
+
+    subtotals[code] = (subtotals[code] || 0) + balance;
+  });
+
+  Object.entries(subtotals).forEach(([code, amount]) => {
+    const line = document.createElement('p');
+    line.textContent = `${code}: ${formatAccountMoney(amount, code)}`;
+    totals.appendChild(line);
+  });
+
+  const accountTypes = {
+    wallet: 'Billetera',
+    bank: 'Cuenta bancaria',
+    digital: 'Billetera virtual',
+    savings: 'Ahorros',
+    other: 'Otra'
+  };
+
+  accounts.forEach(account => {
+    const card = document.createElement('div');
+    card.className = 'account-card';
+
+    const name = document.createElement('h4');
+    name.textContent = account.name || 'Cuenta sin nombre';
+
+    const type = document.createElement('p');
+    type.textContent = accountTypes[account.type] || 'Cuenta';
+
+    const balance = document.createElement('p');
+    balance.className = 'account-balance';
+    balance.textContent = formatAccountMoney(
+      account.balance,
+      account.currency || 'ARS'
+    );
+
+    card.appendChild(name);
+    card.appendChild(type);
+    card.appendChild(balance);
+
+    if (account.notes) {
+      const notes = document.createElement('p');
+      notes.textContent = account.notes;
+      card.appendChild(notes);
+    }
+
+    // Botones de edición y eliminación
+    const actions = document.createElement('div');
+    actions.className = 'account-actions';
+
+    const editButton = document.createElement('button');
+    editButton.type = 'button';
+    editButton.textContent = '✎ Editar';
+    editButton.addEventListener('click', () => {
+      editAccount(account.id);
+    });
+
+    const deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
+    deleteButton.textContent = 'Eliminar';
+    deleteButton.addEventListener('click', () => {
+      deleteAccount(account.id);
+    });
+
+    actions.appendChild(editButton);
+    actions.appendChild(deleteButton);
+    card.appendChild(actions);
+
+    list.appendChild(card);
+  });
+}
+
+function editAccount(id) {
+  const account = accounts.find(item => item.id === id);
+
+  if (!account) {
+    alert('No se encontró la cuenta.');
+    return;
+  }
+
+  editingAccountId = id;
+
+  document.getElementById('account-name').value = account.name || '';
+  document.getElementById('account-type').value = account.type || 'wallet';
+  document.getElementById('account-currency').value = account.currency || 'ARS';
+  document.getElementById('account-balance').value = account.balance ?? 0;
+  document.getElementById('account-notes').value = account.notes || '';
+
+  const modal = document.getElementById('account-modal');
+  modal.querySelector('h3').textContent = '♡ Editar cuenta';
+
+  openAccountModal();
+}
+
+function deleteAccount(id) {
+  const account = accounts.find(item => item.id === id);
+
+  if (!account) {
+    alert('No se encontró la cuenta.');
+    return;
+  }
+
+  const confirmation = confirm(
+    `¿Estás seguro de que deseas eliminar la cuenta "${account.name}"? Esta acción no se puede deshacer.`
+  );
+
+  if (!confirmation) return;
+
+  accounts = accounts.filter(item => item.id !== id);
+
+  saveData();
+  renderAccounts();
+
+  alert('La cuenta se eliminó correctamente.');
 }
