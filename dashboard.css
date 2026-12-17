@@ -236,35 +236,40 @@ body:has(#app-section:not([hidden]):not([style*="display: none"]):not([style*="d
   #app-section #accounts-view .account-actions button {flex:1 1 90px;}
 }
 
-/* MIS CUENTAS — selector de moneda integrado */
-#app-section #account-modal #cdm-currency-picker {
-  width:100%; min-width:0; display:block; margin:6px 0 16px;
-  color:var(--ink); box-sizing:border-box;
+/* SELECTOR DE MONEDA — MIS CUENTAS */
+
+#account-modal .account-currency-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  margin: 8px 0 16px;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 14px;
 }
-#app-section #account-modal #cdm-currency-picker [hidden] {display:none !important;}
-#app-section #accounts-view #account-modal #cdm-currency-trigger,
-#app-section #accounts-view #account-modal .cdm-currency-option {
-  display:flex; align-items:center; gap:10px; width:100%; min-height:52px;
-  text-align:left; color:var(--ink); background:var(--surface);
-  border:1px solid var(--line); border-radius:12px; margin:0;
-  padding:9px 11px; font:inherit; box-shadow:none; cursor:pointer;
-  box-sizing:border-box;
+
+#account-modal .account-currency-group label {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  color: inherit;
 }
-#app-section #accounts-view #account-modal .cdm-currency-code {
-  display:grid; place-items:center; flex:0 0 42px; min-height:32px;
-  background:var(--soft); border:1px solid var(--line); border-radius:8px;
-  font-size:11px; font-weight:750; color:var(--ink);
+
+#account-modal #account-currency-search,
+#account-modal #account-currency {
+  width: 100%;
+  min-height: 42px;
+  margin: 0;
+  box-sizing: border-box;
+  border-radius: 10px;
+  font-size: 14px;
+  color: inherit;
 }
-#app-section #account-modal .cdm-currency-details {display:flex; flex:1; min-width:0; flex-direction:column; gap:3px;}
-#app-section #account-modal .cdm-currency-details strong {font-size:13px; font-weight:650; line-height:1.25; color:var(--ink); overflow-wrap:anywhere;}
-#app-section #account-modal .cdm-currency-details small {font-size:11px; line-height:1.3; color:var(--muted-theme); overflow-wrap:anywhere;}
-#app-section #account-modal .cdm-currency-arrow,#app-section #account-modal .cdm-currency-check {margin-left:auto; color:var(--ink); font-size:17px; flex:none;}
-#app-section #account-modal #cdm-currency-trigger[aria-expanded="true"] .cdm-currency-arrow {transform:rotate(180deg);}
-#app-section #account-modal #cdm-currency-panel {padding:8px; margin-top:6px; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-sizing:border-box;}
-#app-section #accounts-view #account-modal #cdm-currency-panel #account-currency-search {display:block; width:100%; min-height:40px; margin:0 0 8px; padding:9px 10px; background:var(--surface); color:var(--ink); border:1px solid var(--line); box-sizing:border-box; font-size:13px;}
-#app-section #account-modal #cdm-currency-options {max-height:190px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; display:flex; flex-direction:column; gap:3px;}
-#app-section #accounts-view #account-modal .cdm-currency-option {border-color:transparent; min-height:47px; padding:6px 8px;}
-#app-section #accounts-view #account-modal .cdm-currency-option:hover,
-#app-section #accounts-view #account-modal .cdm-currency-option[aria-pressed="true"] {background:var(--soft); border-color:var(--line); color:var(--ink);}
-#app-section #account-modal .cdm-currency-status {color:var(--muted-theme); font-size:11px; padding:8px 4px 2px;}
-#app-section #accounts-view #account-modal .account-modal-content {max-height:88vh; max-height:88dvh; overflow-y:auto; scrollbar-width:thin; box-sizing:border-box;}
+
+#account-modal .account-modal-content {
+  max-height: 88vh;
+  max-height: 88dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
