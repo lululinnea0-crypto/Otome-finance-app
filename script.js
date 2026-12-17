@@ -428,14 +428,230 @@ document.getElementById('signout-button')
 
 
 // ======================================
+// CATÁLOGO DE MONEDAS — CDM FINANCE
+// ======================================
+const cdmCurrencies = new Map([
+  ["ARS", "Argentina", "Peso argentino", "🇦🇷"],
+  ["USD", "Estados Unidos", "Dólar estadounidense", "🇺🇸"],
+  ["EUR", "Unión Europea / España", "Euro", "🇪🇺"],
+  ["MXN", "México", "Peso mexicano", "🇲🇽"],
+  ["CLP", "Chile", "Peso chileno", "🇨🇱"],
+  ["UYU", "Uruguay", "Peso uruguayo", "🇺🇾"],
+  ["COP", "Colombia", "Peso colombiano", "🇨🇴"],
+  ["BRL", "Brasil", "Real brasileño", "🇧🇷"],
+  ["PEN", "Perú", "Sol peruano", "🇵🇪"],
+  ["BOB", "Bolivia", "Boliviano", "🇧🇴"],
+  ["PYG", "Paraguay", "Guaraní", "🇵🇾"],
+  ["VES", "Venezuela", "Bolívar", "🇻🇪"],
+  ["CRC", "Costa Rica", "Colón costarricense", "🇨🇷"],
+  ["DOP", "República Dominicana", "Peso dominicano", "🇩🇴"],
+  ["GTQ", "Guatemala", "Quetzal", "🇬🇹"],
+  ["HNL", "Honduras", "Lempira", "🇭🇳"],
+  ["NIO", "Nicaragua", "Córdoba nicaragüense", "🇳🇮"],
+  ["PAB", "Panamá", "Balboa", "🇵🇦"],
+  ["CUP", "Cuba", "Peso cubano", "🇨🇺"],
+  ["HTG", "Haití", "Gourde haitiano", "🇭🇹"],
+  ["JMD", "Jamaica", "Dólar jamaiquino", "🇯🇲"],
+  ["GBP", "Reino Unido", "Libra esterlina", "🇬🇧"],
+  ["CAD", "Canadá", "Dólar canadiense", "🇨🇦"],
+  ["JPY", "Japón", "Yen", "🇯🇵"],
+  ["KRW", "Corea del Sur", "Won surcoreano", "🇰🇷"],
+  ["CHF", "Suiza", "Franco suizo", "🇨🇭"],
+  ["AUD", "Australia", "Dólar australiano", "🇦🇺"],
+  ["NZD", "Nueva Zelanda", "Dólar neozelandés", "🇳🇿"],
+  ["CNY", "China", "Yuan chino", "🇨🇳"],
+  ["INR", "India", "Rupia india", "🇮🇳"],
+  ["ZAR", "Sudáfrica", "Rand", "🇿🇦"],
+  ["DKK", "Dinamarca", "Corona danesa", "🇩🇰"],
+].map(([code, country, name, flag]) => [code, { country, name, flag }]));
+
+function normalizeCurrencySearch(value) {
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
+function rememberCurrency(code, label = '') {
+  if (!/^[A-Z]{3}$/.test(code || '') || cdmCurrencies.has(code)) return;
+  let name = label;
+  if (!name) {
+    try { name = new Intl.DisplayNames(['es'], { type: 'currency' }).of(code); }
+    catch (error) { name = code; }
+  }
+  cdmCurrencies.set(code, { country: '', name: name || code, flag: '' });
+}
+
+function fillCurrencySelect(select, query = '', selected = '') {
+  if (!select) return;
+  const words = normalizeCurrencySearch(query).split(/\s+/).filter(Boolean);
+  const options = [];
+  for (const [code, item] of cdmCurrencies) {
+    const searchable = normalizeCurrencySearch(`${code} ${item.country} ${item.name}`);
+    if (!words.every(word => searchable.includes(word))) continue;
+    const label = [item.flag, item.name + ' (' + code + ')', item.country ? '· ' + item.country : ''].filter(Boolean).join(' ');
+    options.push(new Option(label, code));
+  }
+  // No seleccionar automáticamente otra moneda al filtrar.
+  if (select.id === 'account-currency') {
+    const hint = new Option(options.length ? 'Selecciona una moneda' : 'No se encontraron monedas', '');
+    hint.disabled = true;
+    options.unshift(hint);
+  }
+  select.replaceChildren(...options);
+  select.value = selected;
+  if (select.id === 'account-currency' && !select.value) select.value = '';
+}
+
+let accountCurrencyUI = null;
+
+function resetAccountCurrencyPicker(code = currency) {
+  const search = document.getElementById('account-currency-search');
+  const select = document.getElementById('account-currency');
+  if (search) search.value = '';
+  rememberCurrency(code);
+  fillCurrencySelect(select, '', code);
+  if (accountCurrencyUI) accountCurrencyUI.reset();
+}
+
+function initializeCurrencyPickers() {
+  const main = document.getElementById('currency');
+  const account = document.getElementById('account-currency');
+  const search = document.getElementById('account-currency-search');
+  for (const select of [main, account]) {
+    if (select) for (const opt of select.options) rememberCurrency(opt.value, opt.textContent);
+  }
+  fillCurrencySelect(main, '', currency);
+  resetAccountCurrencyPicker(currency);
+  if (!account || !search) return;
+
+  // Keep the original select as the source of truth for addAccount/editAccount.
+  const label = document.querySelector('label[for="account-currency-search"]');
+  const group = document.createElement('div');
+  group.id = 'cdm-currency-picker';
+  const trigger = document.createElement('button');
+  trigger.id = 'cdm-currency-trigger';
+  trigger.type = 'button';
+  trigger.setAttribute('aria-expanded', 'false');
+  trigger.setAttribute('aria-controls', 'cdm-currency-panel');
+  const panel = document.createElement('div');
+  panel.id = 'cdm-currency-panel';
+  panel.hidden = true;
+  const list = document.createElement('div');
+  list.id = 'cdm-currency-options';
+  list.setAttribute('role', 'group');
+  list.setAttribute('aria-label', 'Monedas disponibles');
+  const status = document.createElement('div');
+  status.className = 'cdm-currency-status';
+  status.setAttribute('role', 'status');
+
+  search.before(group);
+  group.append(trigger, panel, account);
+  panel.append(search, list, status);
+  account.hidden = true;
+  account.tabIndex = -1;
+  if (label) {
+    label.textContent = 'Moneda';
+    label.htmlFor = trigger.id;
+  }
+  search.type = 'search';
+  search.placeholder = 'Buscar país, moneda o código…';
+  search.autocomplete = 'off';
+  search.setAttribute('aria-label', 'Buscar moneda');
+
+  function badge(code) {
+    const el = document.createElement('span');
+    el.className = 'cdm-currency-code';
+    el.textContent = code;
+    return el;
+  }
+  function details(code, item) {
+    const text = document.createElement('span');
+    text.className = 'cdm-currency-details';
+    const name = document.createElement('strong');
+    name.textContent = item.name;
+    const country = document.createElement('small');
+    country.textContent = item.country || code;
+    text.append(name, country);
+    return text;
+  }
+  function updateTrigger() {
+    const code = account.value;
+    const item = cdmCurrencies.get(code);
+    const arrow = document.createElement('span');
+    arrow.className = 'cdm-currency-arrow';
+    arrow.textContent = '⌄';
+    arrow.setAttribute('aria-hidden', 'true');
+    if (item) trigger.replaceChildren(badge(code), details(code,item), arrow);
+    else trigger.replaceChildren(document.createTextNode('Seleccionar moneda'), arrow);
+    trigger.setAttribute('aria-label', 'Moneda: ' + (item ? item.name + ' ' + code : 'sin seleccionar'));
+  }
+  function close(focus = false) {
+    panel.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (focus) trigger.focus();
+  }
+  function renderOptions() {
+    const words = normalizeCurrencySearch(search.value).split(/\s+/).filter(Boolean);
+    list.replaceChildren();
+    let count = 0;
+    for (const [code,item] of cdmCurrencies) {
+      if (!words.every(word => normalizeCurrencySearch(`${code} ${item.name} ${item.country}`).includes(word))) continue;
+      count++;
+      const option = document.createElement('button');
+      option.type = 'button';
+      option.className = 'cdm-currency-option';
+      option.setAttribute('aria-pressed', String(account.value === code));
+      option.append(badge(code), details(code,item));
+      if (account.value === code) {
+        const mark = document.createElement('span');
+        mark.className = 'cdm-currency-check';
+        mark.textContent = '✓';
+        option.append(mark);
+      }
+      option.addEventListener('click', () => {
+        account.value = code;
+        account.dispatchEvent(new Event('change', {bubbles:true}));
+        close(true);
+      });
+      list.append(option);
+    }
+    status.textContent = count ? `${count} ${count === 1 ? 'moneda disponible' : 'monedas disponibles'}` : 'No se encontraron monedas.';
+  }
+  function open() {
+    search.value = '';
+    renderOptions();
+    panel.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    search.focus();
+  }
+  trigger.addEventListener('click', () => panel.hidden ? open() : close());
+  search.addEventListener('input', renderOptions);
+  account.addEventListener('change', updateTrigger);
+  group.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      event.preventDefault(); event.stopPropagation(); close(true);
+    }
+    if (event.key === 'ArrowDown' && event.target === search) {
+      const first = list.querySelector('button');
+      if (first) { event.preventDefault(); first.focus(); }
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!group.contains(event.target)) close();
+  });
+  accountCurrencyUI = { reset() { close(); updateTrigger(); } };
+  updateTrigger();
+}
+
+initializeCurrencyPickers();
+
+
+// ======================================
 // FORMATO DE DINERO
 // ======================================
 
 function money(value) {
   return new Intl.NumberFormat('es-AR', {
     style: 'currency',
-    currency: currency,
-    maximumFractionDigits: 2
+    currency: currency
   }).format(value);
 }
 
@@ -447,7 +663,17 @@ function money(value) {
 document.getElementById('currency').addEventListener(
   'change',
   event => {
-    currency = event.target.value;
+    const nextCurrency = event.target.value;
+    if (!cdmCurrencies.has(nextCurrency) || nextCurrency === currency) return;
+    // Los registros antiguos no tienen una moneda individual.
+    // Evitar cambiar su denominación por error, sin conversión real.
+    if (movements.length || goals.length || products.length || sales.length) {
+      event.target.value = currency;
+      alert('Ya tienes movimientos, objetivos o datos de negocio en ' + currency +
+        '. Por ahora no se puede cambiar la moneda general sin alterar el significado de esos importes. Puedes crear cuentas en cualquier moneda desde Mis cuentas.');
+      return;
+    }
+    currency = nextCurrency;
     saveData();
     render();
   }
@@ -674,7 +900,12 @@ document.getElementById('income-percentage').textContent =
 
 document.getElementById('expense-percentage').textContent =
   Math.round(expensePercentage) + '%';
-  document.getElementById('currency').value = currency;
+  const mainCurrencySelect = document.getElementById('currency');
+  if (mainCurrencySelect && !Array.from(mainCurrencySelect.options).some(opt => opt.value === currency)) {
+    rememberCurrency(currency);
+    fillCurrencySelect(mainCurrencySelect, '', currency);
+  }
+  mainCurrencySelect.value = currency;
 
   // HISTORIAL
 
@@ -849,6 +1080,8 @@ function openAccountModal() {
   const modal = document.getElementById('account-modal');
 
   if (modal) {
+    const editing = accounts.find(item => item.id === editingAccountId);
+    resetAccountCurrencyPicker(editing ? (editing.currency || 'ARS') : currency);
     modal.hidden = false;
   }
 }
@@ -862,6 +1095,7 @@ function closeAccountModal() {
   }
 
   editingAccountId = null;
+  resetAccountCurrencyPicker(currency);
 
   document.getElementById('account-name').value = '';
   document.getElementById('account-balance').value = '';
@@ -1667,7 +1901,7 @@ function renderAccounts() {
     name.textContent = account.name || 'Cuenta sin nombre';
 
     const type = document.createElement('p');
-    type.textContent = accountTypes[account.type] || 'Cuenta';
+    type.textContent = (accountTypes[account.type] || 'Cuenta') + ' · ' + (account.currency || 'ARS');
 
     const balance = document.createElement('p');
     balance.className = 'account-balance';
@@ -1724,7 +1958,7 @@ function editAccount(id) {
 
   document.getElementById('account-name').value = account.name || '';
   document.getElementById('account-type').value = account.type || 'wallet';
-  document.getElementById('account-currency').value = account.currency || 'ARS';
+  resetAccountCurrencyPicker(account.currency || 'ARS');
   document.getElementById('account-balance').value = account.balance ?? 0;
   document.getElementById('account-notes').value = account.notes || '';
 

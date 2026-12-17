@@ -1,0 +1,275 @@
+/* CDM Finance — dashboard. Los estilos de acceso y selección siguen intactos. */
+#app-section[hidden], #app-section [hidden] { display:none !important; }
+#app-section { color:var(--ink); font-family: system-ui,-apple-system,"Segoe UI",sans-serif; min-width:0; }
+body:has(#app-section:not([hidden]):not([style*="display: none"]):not([style*="display:none"])) { padding:0; }
+/* Fondo aplicado a toda la altura real del panel, no a una capa fija. */
+#app-section::before {content:none;}
+#app-section {
+ background-color:var(--page);
+ background-image:var(--background-art);
+ background-size:100% auto;
+ background-position:center top;
+ background-repeat:repeat-y;
+ background-attachment:scroll;
+ min-height:100vh;
+}
+#app-section { isolation:isolate; padding:20px 24px 90px; min-height:100vh; }
+#app-section .dash-icon {width:23px;height:23px;flex:none;vertical-align:middle;}
+#app-section .dash-topbar {display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:0 0 18px;}
+#app-section h1,#app-section h2,#app-section h3,#app-section .balance {color:var(--ink);font-family:inherit;}
+#app-section h1 {font-size:clamp(23px,3vw,30px);font-weight:750;margin:3px 0;letter-spacing:-.045em;}
+#app-section h2 {font-size:19px;font-weight:700;line-height:1.25;margin:0 0 10px;}
+#app-section h3 {font-size:16px;font-weight:700;}
+#app-section .dash-kicker,#app-section .subtitle {font-size:10px;letter-spacing:1.6px;font-weight:750;color:var(--muted-theme);}
+#app-section .dash-controls {display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end;}
+#app-section .dash-theme-label {display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;}
+#app-section .dash-theme-label .dash-icon {width:18px;height:18px;}
+#app-section select,#app-section input,#app-section textarea {font-family:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0;}
+#app-section select:focus-visible,#app-section input:focus-visible,#app-section button:focus-visible {outline:2px solid var(--primary-2);outline-offset:2px;}
+#app-section input::placeholder,#app-section textarea::placeholder {color:var(--muted-theme);opacity:.85;}
+#app-section #dash-theme {width:auto;max-width:220px;margin:0;font-size:13px;padding:10px;}
+#app-section #signout-button {width:auto;margin:0;white-space:nowrap;font-size:12px;padding:10px 13px;}
+#app-section .card,#app-section #accounts-view,#app-section #debts-view,#app-section #share-view,#app-section #about-view {background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:19px;padding:18px;margin:0;box-shadow:0 4px 15px #10204012;min-width:0;}
+#app-section .description,#app-section .welcome,#app-section .item small,#app-section footer {color:var(--muted-theme);font-family:inherit;}
+#app-section .main-button,#app-section .new-account-button,#app-section #share-view button {background:linear-gradient(125deg,var(--primary),var(--button-end,var(--primary)));color:white;border:1px solid transparent;border-radius:12px;font-family:inherit;font-weight:650;}
+#app-section .main-button.secondary {background:var(--soft);color:var(--ink);border:1px solid var(--line);}
+#app-section .main-button:hover,#app-section .dash-quick button:hover {filter:brightness(1.05);}
+#app-section #finance-view {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"hero hero" "balance currency" "quick quick" "goals history" "movement summary" "notice notice" "decor decor";gap:14px;align-items:start;}
+#app-section .dash-hero {grid-area:hero;display:flex;position:relative;min-height:220px;height:clamp(220px,22vw,300px);padding:0;overflow:hidden;background-color:var(--primary);background-image:var(--banner-art);background-position:center;background-size:cover;border:1px solid var(--line);align-items:stretch;gap:0;}
+#app-section .dash-hero .companion-image {flex:0 0 42%;width:42%;min-width:0;height:auto;background:transparent;border-radius:0;align-items:flex-end;position:relative;}
+#app-section .dash-hero .companion-image img {width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 10px #10204030);}
+#app-section .dash-hero .companion-info {align-self:center;flex:1;min-width:0;max-width:580px;margin:20px 24px 20px 0;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 18px #10204018;}
+#app-section .dash-hero .companion-info h2 {font-size:clamp(21px,3vw,32px);margin:8px 0;letter-spacing:-.03em;}
+#app-section .dash-hero .companion-info p:last-child {font:14px/1.5 system-ui,sans-serif;color:var(--ink);margin-bottom:0;overflow-wrap:anywhere;}
+#app-section .dash-balance {grid-area:balance;align-self:stretch;position:relative;background:linear-gradient(135deg,var(--surface),var(--soft));}
+#app-section .dash-balance-title {display:flex;align-items:center;gap:10px;}
+#app-section .dash-balance-title h2 {margin:0;}
+#app-section .dash-eye {display:grid;place-items:center;border:0;background:transparent;color:var(--ink);padding:4px;border-radius:8px;}
+#app-section .dash-eye .dash-icon {width:19px;height:19px;}
+#app-section .dash-balance .balance {position:relative;z-index:1;text-align:left;font-size:clamp(25px,3.3vw,42px);font-weight:750;line-height:1.2;letter-spacing:-.04em;margin:8px 0 12px;padding:0;}
+#app-section .dash-balance .description {margin:9px 0 0;}
+#app-section .dash-balance .stats {position:relative;z-index:1;gap:8px;margin:0;}
+#app-section .dash-balance .stat {padding:12px 8px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-family:inherit;overflow-wrap:anywhere;}
+#app-section .dash-balance .stat strong {font-size:clamp(13px,1.6vw,18px);}
+#app-section .green {color:#26734f;} #app-section .red {color:#a62e4b;}
+#app-section[data-theme="castiel"] .green,#app-section[data-theme="armin"] .green {color:#9ae0b4;}
+#app-section[data-theme="castiel"] .red,#app-section[data-theme="armin"] .red {color:#ff9faf;}
+#app-section .dash-balance[data-private="true"] :is(#balance,#income,#expenses) {visibility:hidden;}
+#app-section .dash-balance[data-private="true"] .balance::after {content:"••••••";visibility:visible;position:absolute;left:0;top:0;}
+#app-section .dash-currency {grid-area:currency;align-self:stretch;display:flex;flex-direction:column;justify-content:center;}
+#app-section .dash-currency label {font-size:17px;font-weight:700;}
+#app-section .dash-currency select {font-size:14px;margin-top:12px;}
+#app-section[data-theme="nathaniel"] .dash-currency {background-image:var(--balance-art);background-repeat:no-repeat;background-position:right 12px bottom 5px;background-size:auto 75px;padding-bottom:82px;}
+#app-section .dash-quick {grid-area:quick;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;}
+#app-section .dash-quick button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:84px;padding:12px 5px;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--ink);font:650 12px/1.25 system-ui,sans-serif;text-align:center;box-shadow:0 3px 10px #1020400f;}
+#app-section .dash-quick button:first-child {background:var(--soft);border-color:var(--primary-2);}
+#app-section .dash-quick .dash-icon {width:28px;height:28px;color:var(--primary-2);}
+#app-section .dash-goals {grid-area:goals;} #app-section .dash-history {grid-area:history;} #app-section .dash-movement {grid-area:movement;} #app-section #dash-summary {grid-area:summary;} #app-section .dash-notifications {grid-area:notice;}
+#app-section .dash-history,#app-section .dash-goals {min-height:200px;}
+#app-section .dash-history .item {border-color:var(--line);font-family:inherit;}
+#app-section .goal,#app-section .progress,#app-section .summary-track {background:var(--soft);color:var(--ink);}
+#app-section .progress span {background:var(--primary-2);}
+#app-section .summary-label,#app-section .summary-label strong {color:var(--ink);}
+#app-section .summary-label strong[id$="-percentage"] {color:var(--ink);background:var(--soft);}
+#app-section .delete-button {background:var(--soft);color:var(--ink);}
+#app-section .dash-decor {grid-area:decor;display:none;justify-content:space-between;align-items:end;pointer-events:none;min-height:0;}
+#app-section[data-theme="nathaniel"] .dash-decor {display:flex;}
+#app-section .dash-decor img {max-width:24%;width:110px;height:72px;object-fit:contain;}
+#app-section .dash-brand {text-align:center;margin:3px 0 12px;}
+#app-section .dash-brand img {display:block;width:124px;max-width:100%;height:80px;object-fit:contain;margin:0 auto;}
+#app-section .dash-brand span {font-size:11px;color:var(--on-sidebar);opacity:.85;}
+#app-section .main-menu {background:linear-gradient(155deg,var(--sidebar),var(--sidebar-2));border:1px solid var(--line);border-radius:18px;color:var(--on-sidebar);box-shadow:0 8px 24px #14264220;}
+#app-section .main-menu button {display:flex;align-items:center;gap:10px;min-height:42px;border:none;border-radius:10px;background:transparent;color:var(--on-sidebar);font:600 13px/1.3 system-ui,sans-serif;box-shadow:none;padding:10px;}
+#app-section .main-menu button:hover,#app-section .main-menu button.active {background:#ffffff26;color:white;}
+#app-section .menu-toggle {background:var(--surface);color:var(--ink);border-color:var(--line);margin:0 0 12px;}
+#app-section .bottom-nav {background:var(--surface);border-color:var(--line);}
+#app-section .nav-button {color:var(--muted-theme);}
+#app-section .nav-button.active {color:var(--primary-2);}
+#app-section .accounts-summary,#app-section .accounts-list,#app-section .account-card,#app-section .business-stat,#app-section .edit-product-card,#app-section .account-modal-content,#app-section .edit-profit,#app-section #sales-history .item {background:var(--surface);border-color:var(--line);color:var(--ink);}
+#app-section :is(#accounts-view,#debts-view,#share-view,#about-view) :is(h2,h3,h4,p),#app-section .account-card .account-balance,#app-section .business-stat strong,#app-section .business-stat small,#app-section .edit-profit strong,#app-section .edit-profit small,#app-section .edit-product-card p,#app-section .edit-product-card label,#app-section .account-modal-content label,#app-section #sales-history .item strong,#app-section #sales-history .item small {color:var(--ink);font-family:inherit;}
+#app-section .account-actions button,#app-section .cancel-button {background:var(--soft);color:var(--ink);border-color:var(--line);}
+#app-section .account-modal-content button:not(.close-account-modal) {background:var(--primary);color:white;}
+#app-section .account-modal-content input,#app-section .edit-product-card input {background:var(--surface);color:var(--ink);border-color:var(--line);}
+#app-section .mood-notification {background:var(--surface);color:var(--ink);border-color:var(--line);}
+#app-section .mood-notification span {color:var(--primary-2);}
+@media(min-width:900px) {
+ #app-section {padding:22px 24px 25px 230px;}
+ #app-section .main-menu {display:flex!important;flex-direction:column;gap:5px;position:fixed;top:12px;left:12px;bottom:12px;width:200px;margin:0;padding:12px;overflow:auto;z-index:20;}
+ #app-section .menu-toggle,#app-section .bottom-nav {display:none!important;}
+ #app-section .dash-topbar,#app-section #finance-view,#app-section > :is(#accounts-view,#business-view,#debts-view,#share-view,#about-view) {max-width:1350px;margin-left:auto;margin-right:auto;}
+}
+@media(max-width:899px) {
+ #app-section {padding:14px 15px 85px;}
+ #app-section .dash-topbar {flex-wrap:wrap;}
+ #app-section .dash-controls {justify-content:flex-start;}
+ #app-section .main-menu {margin:0 0 12px;}
+ #app-section .main-menu:not(.open) {display:none;}
+}
+@media(max-width:600px) {
+ #app-section {padding:12px 12px 80px;}
+ #app-section .dash-topbar {gap:9px;}
+ #app-section .dash-controls {width:100%;gap:6px;}
+ #app-section .dash-theme-label span {display:none;}
+ #app-section #dash-theme {flex:1;max-width:unset;font-size:12px;}
+ #app-section #signout-button {padding:10px;font-size:11px;}
+ #app-section #finance-view {grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "balance" "currency" "quick" "goals" "history" "movement" "summary" "notice" "decor";gap:11px;}
+ #app-section .dash-hero {min-height:210px;height:auto;align-items:stretch;}
+ #app-section .dash-hero .companion-image {flex-basis:40%;width:40%;}
+ #app-section .dash-hero .companion-info {margin:12px 10px 12px 0;padding:12px;}
+ #app-section .dash-hero .companion-info p:last-child {font-size:12px;}
+ #app-section .dash-hero .subtitle {font-size:9px;letter-spacing:.6px;}
+ #app-section .dash-quick {grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+ #app-section .dash-quick button {min-height:70px;font-size:11px;}
+ #app-section .dash-quick .dash-icon {width:24px;height:24px;}
+ #app-section .card {padding:14px;}
+ #app-section .dash-hero {padding:0;}
+ #app-section[data-theme="nathaniel"] .dash-currency {padding-bottom:14px;background-image:none;}
+}
+@media(prefers-reduced-motion:reduce) {#app-section * {scroll-behavior:auto!important;transition:none!important;}}
+
+/* Contraste y superficies: se mantiene la estructura original. */
+#app-section .dash-topbar {
+ background:var(--surface); border:1px solid var(--line); border-radius:15px;
+ padding:12px 16px; margin-bottom:14px;
+}
+#app-section .dash-theme-label {color:var(--ink);}
+#app-section .dash-hero .companion-info {background:var(--surface);color:var(--ink);}
+#app-section :is(input,select,textarea) {background-color:var(--surface);color:var(--ink);border-color:var(--line);}
+#app-section select option {background-color:var(--surface);color:var(--ink);}
+#app-section :is(.main-button,.new-account-button) {color:#fff;}
+#app-section .main-button.secondary {color:var(--ink);background:var(--soft);}
+#app-section .dash-quick .dash-icon,#app-section .nav-button.active {color:var(--primary);}
+#app-section:is([data-theme="castiel"],[data-theme="armin"]) .dash-quick .dash-icon,
+#app-section:is([data-theme="castiel"],[data-theme="armin"]) .nav-button.active {color:var(--accent);}
+#app-section .green {color:var(--positive);}
+#app-section .red {color:var(--negative);}
+#app-section:is([data-theme="castiel"],[data-theme="armin"]) .green {color:var(--positive);}
+#app-section:is([data-theme="castiel"],[data-theme="armin"]) .red {color:var(--negative);}
+#app-section footer {background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-top:10px;}
+/* Evitar que el texto se pierda en las zonas decorativas. */
+#app-section .dash-decor {min-height:0;}
+@media(max-width:600px) {
+ #app-section {background-size:auto 100vh; background-size:auto 100svh;}
+ #app-section .dash-topbar {padding:10px 12px;}
+}
+
+/* CDM Finance — Mis cuentas / diseño compartido por los seis temas */
+#app-section #accounts-view {
+  padding: clamp(16px, 2.4vw, 28px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+#app-section #accounts-view > h2 {
+  font-size: clamp(25px, 3vw, 34px);
+  text-align: left;
+  letter-spacing: -.035em;
+  margin: 0 0 5px;
+}
+#app-section #accounts-view > p { color:var(--muted-theme); margin:0 0 22px; }
+#app-section #accounts-view .accounts-summary {
+  margin:0 0 14px;
+  padding:clamp(14px,2.5vw,24px);
+  background:linear-gradient(130deg,var(--soft),var(--surface));
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:none;
+}
+#app-section #accounts-view h3 {margin:0 0 12px; font-size:17px; text-align:left;}
+#app-section #accounts-totals {display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;min-width:0;}
+#app-section #accounts-totals > * {
+  flex:1 1 180px; min-width:0; margin:0; padding:14px;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  color:var(--ink);overflow-wrap:anywhere;
+}
+#app-section #accounts-totals strong {color:var(--ink);font-size:clamp(18px,2vw,25px);font-variant-numeric:tabular-nums;}
+#app-section #accounts-view .new-account-button {
+  display:block;width:fit-content;max-width:100%;min-height:44px;
+  margin:0 0 20px auto;padding:12px 22px;border-radius:12px;
+  background:linear-gradient(125deg,var(--primary),var(--button-end,var(--primary)));
+  color:#fff;box-shadow:none;
+}
+#app-section #accounts-view .accounts-list {padding:0;margin:0;border:0;background:transparent;box-shadow:none;}
+#app-section #accounts-list {display:grid;gap:12px;min-width:0;}
+#app-section #accounts-list > p {padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted-theme);}
+#app-section #accounts-view .account-card {
+  position:relative;min-width:0;min-height:150px;margin:0;
+  padding:18px 18px 18px 222px;
+  background:linear-gradient(110deg,var(--surface),var(--soft));
+  border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 3px 10px #1010200d;overflow-wrap:anywhere;
+}
+/* La tarjeta decorativa se dibuja en CSS; no representa una tarjeta bancaria real. */
+#app-section #accounts-view .account-card::before {
+  content:'CDM Finance ♡';position:absolute;top:18px;left:16px;width:186px;height:114px;
+  padding:12px 10px;box-sizing:border-box;border-radius:12px;
+  color:#fff;font:600 12px/1.25 system-ui,sans-serif;letter-spacing:.15px;
+  text-shadow:0 1px 3px #16122370;
+  border:1px solid #ffffff60;
+  background-image:var(--balance-art,none),radial-gradient(circle at 90% 10%,#ffffff30,transparent 50%),repeating-linear-gradient(135deg,transparent 0 28px,#ffffff12 29px 30px,transparent 31px 55px),linear-gradient(125deg,var(--sidebar),var(--sidebar-2));
+  background-size:58px 58px,100% 100%,100% 100%,100% 100%;
+  background-position:right 12px bottom 10px,center,center,center;
+  background-repeat:no-repeat;pointer-events:none;
+}
+#app-section #accounts-view .account-card::after {
+  content:'';position:absolute;top:67px;left:30px;width:30px;height:23px;border-radius:5px;
+  background:linear-gradient(90deg,transparent 45%,#907748 46% 51%,transparent 52%),linear-gradient(0deg,transparent 45%,#907748 46% 51%,transparent 52%),linear-gradient(135deg,#fff0bf,#cda65a);
+  border:1px solid #bda16a;pointer-events:none;
+}
+#app-section #accounts-view .account-card h4 {font-size:18px;margin:0 0 5px;color:var(--ink);}
+#app-section #accounts-view .account-card p {margin:4px 0;color:var(--ink);font-size:13px;line-height:1.5;}
+#app-section #accounts-view .account-card .account-balance {font-size:clamp(23px,2.7vw,33px);font-weight:750;letter-spacing:-.025em;line-height:1.25;margin:7px 0;font-variant-numeric:tabular-nums;color:var(--ink);}
+#app-section #accounts-view .account-actions {display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:12px 0 0;}
+#app-section #accounts-view .account-actions button {flex:0 1 auto;min-height:40px;padding:8px 14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;font:600 13px system-ui,sans-serif;cursor:pointer;}
+#app-section #accounts-view .account-actions button:last-child {color:var(--negative);border-color:var(--line);}
+#app-section #accounts-view .account-modal-content {width:min(100%,460px);max-height:85vh;padding:24px;box-shadow:0 16px 45px #16122355;}
+#app-section #accounts-view .account-modal-content :is(input,select,textarea) {background:var(--surface);border-color:var(--line);color:var(--ink);font-family:inherit;}
+#app-section #accounts-view .close-account-modal {color:var(--ink);padding:4px 8px;}
+#app-section #accounts-view .account-modal-content button:not(.close-account-modal) {min-height:44px;background:var(--primary);color:#fff;font-family:inherit;}
+#app-section:has(#accounts-view:not([hidden]):not([style*="display: none"]):not([style*="display:none"])) .main-menu button[onclick="showView('accounts')"] {background:#ffffff26;color:#fff;}
+@media(max-width:600px) {
+  #app-section #accounts-view {padding:14px;}
+  #app-section #accounts-view .account-card {padding:124px 14px 14px;min-height:0;}
+  #app-section #accounts-view .account-card::before {top:12px;left:14px;width:calc(100% - 28px);height:100px;background-size:64px 64px,100% 100%,100% 100%,100% 100%;}
+  #app-section #accounts-view .account-card::after {top:54px;left:27px;}
+  #app-section #accounts-view .new-account-button {width:100%;}
+  #app-section #accounts-view .account-actions button {flex:1 1 90px;}
+}
+
+/* SELECTOR DE MONEDA — MIS CUENTAS */
+
+#account-modal .account-currency-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  margin: 8px 0 16px;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 14px;
+}
+
+#account-modal .account-currency-group label {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  color: inherit;
+}
+
+#account-modal #account-currency-search,
+#account-modal #account-currency {
+  width: 100%;
+  min-height: 42px;
+  margin: 0;
+  box-sizing: border-box;
+  border-radius: 10px;
+  font-size: 14px;
+  color: inherit;
+}
+
+#account-modal .account-modal-content {
+  max-height: 88vh;
+  max-height: 88dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}

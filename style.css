@@ -7,7 +7,7 @@
   --pink-light: #F4C5D7;
   --pink: #E981A4;
   --rose: #F9ADB7;
-  --peach: #FEC9C3;
+  --peach: #fec3df;
   --cream: #FAF2DD;
   --text: #65434F;
   --muted: #94717B;
@@ -1099,4 +1099,221 @@ body {
   background: #FFF0F0;
   color: #B85C66;
   border-color: #EBC4C8;
+}
+
+/* =========================================
+   CDM FINANCE 2.0 — ACCESO CELESTIAL
+   Estilos exclusivos de las pantallas de acceso.
+   ========================================= */
+body:has(.auth-screen:not([hidden]):not([style*="display: none"]):not([style*="display:none"])) {
+  padding: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #c6a4e8 url("assets/login/background.png") center center / cover no-repeat fixed;
+}
+
+#auth-section.auth-screen,
+#recovery-section.auth-screen,
+#reset-password-section.auth-screen {
+  width: min(100%, 570px);
+  max-width: none;
+  margin: 0 auto;
+  padding: 12px 8px 14px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: #854367;
+}
+.auth-screen[hidden] { display: none !important; }
+.auth-screen .login-logo {
+  display: block;
+  width: clamp(150px, 37vw, 230px);
+  height: auto;
+  margin: 0 auto -12px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 4px 9px rgba(111, 48, 121, .18));
+}
+.auth-screen .auth-frame {
+  width: 100%;
+  min-height: 485px;
+  padding: 20% 16% 19%;
+  background: url("assets/login/frame.png") center / 100% 100% no-repeat;
+  display: grid;
+  align-items: center;
+}
+.auth-screen .auth-content { width: 100%; min-width: 0; }
+.auth-screen h2 {
+  margin: 0 0 5px;
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #963f70;
+}
+.auth-screen .description,
+.auth-screen .welcome {
+  margin: 0;
+  color: #925879;
+  font: 14px/1.4 Arial, sans-serif;
+}
+.auth-screen .auth-decoration {
+  color: #b66a91;
+  margin: 7px 0 10px;
+  font-size: 16px;
+}
+.auth-screen label {
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  color: #854367;
+  margin: 7px 0 4px;
+}
+.auth-screen input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 14px;
+  min-height: 42px;
+  border: 1.5px solid #d18ab8;
+  border-radius: 30px;
+  background: #fff3f9;
+  color: #673453;
+  font: 16px Arial, sans-serif;
+  box-shadow: inset 0 1px 3px #a75a7c12;
+}
+.auth-screen input::placeholder { color: #916781; font-size: 13px; }
+.auth-screen input:focus-visible, .auth-screen button:focus-visible {
+  outline: 2px solid #8242a5;
+  outline-offset: 2px;
+}
+.auth-screen .auth-password-field { position: relative; }
+.auth-screen .auth-password-field input { padding-right: 43px; }
+#auth-section .auth-eye {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 39px;
+  height: 42px;
+  padding: 10px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #a35383;
+}
+.auth-eye svg { display: block; width: 100%; height: 100%; }
+#auth-section .forgot-password {
+  display: block;
+  width: auto;
+  margin: 5px 0 4px auto;
+  padding: 3px 0;
+  background: transparent;
+  border: 0;
+  color: #a03d77;
+  font: 600 12px/1.3 Arial, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#auth-section .auth-primary,
+#recovery-section .auth-primary,
+#reset-password-section .auth-primary {
+  width: 100%;
+  min-height: 43px;
+  margin: 9px 0 0;
+  padding: 10px 12px;
+  border: 2px solid #e1ad68;
+  border-radius: 30px;
+  background: linear-gradient(180deg,#c777c4 0%,#93449f 58%,#a453b3 100%);
+  box-shadow: inset 0 0 0 2px #fff5e6a8, 0 3px 7px #965b8840;
+  color: #fff;
+  font: 700 15px/1.25 Arial, sans-serif;
+  transition: filter .2s, transform .2s;
+}
+.auth-screen .auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 7px 0;
+  color: #bd639a;
+  font-size: 22px;
+  line-height: 1;
+}
+.auth-screen .auth-divider::before,
+.auth-screen .auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #dca6c5;
+}
+#auth-section .auth-secondary,
+#recovery-section .auth-secondary {
+  width: 100%;
+  min-height: 41px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 30px;
+  border: 1.5px solid #e7a1bf;
+  background: linear-gradient(180deg,#ffedf6,#f5c7df);
+  color: #8d3c69;
+  font: 700 14px/1.25 Arial, sans-serif;
+  box-shadow: 0 3px 6px #965b881c;
+  transition: filter .2s, transform .2s;
+}
+.auth-screen .auth-primary:hover, .auth-screen .auth-secondary:hover { filter: brightness(1.06); }
+.auth-screen .auth-primary:active, .auth-screen .auth-secondary:active { transform: scale(.98); }
+.auth-screen .auth-message { margin: 8px 0 0; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.auth-screen .auth-message:empty { display: none; }
+.auth-screen .auth-footer { margin: 1px 0 0; color: #773764; font: 700 12px Arial,sans-serif; text-shadow: 0 1px 4px #fff; }
+@media (max-width: 480px) {
+  .auth-screen .auth-frame { padding: 22% 15% 22%; min-height: 490px; }
+  .auth-screen .description, .auth-screen .welcome { font-size: 13px; }
+}
+@media (max-width: 360px) {
+  .auth-screen .auth-frame { padding-left: 14%; padding-right: 14%; }
+  .auth-screen h2 { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-screen button { transition: none; }
+}
+
+/* AJUSTES DEL INICIO DE SESIÓN */
+
+#auth-section .auth-frame {
+  padding-top: 22%;
+  padding-bottom: 27%;
+}
+
+#auth-section .auth-decoration {
+  margin: 4px 0 6px;
+}
+
+#auth-section .auth-divider {
+  margin: 4px 0;
+  font-size: 17px;
+}
+
+#auth-section .auth-secondary {
+  width: 90%;
+  margin: 0 auto;
+  min-height: 38px;
+  padding: 8px 12px;
+  background: linear-gradient(
+    180deg,
+    #FFE1F0,
+    #F4ADD0
+  );
+  color: #963F70;
+  border: 2px solid #E7A1BF;
+}
+
+/* AJUSTAR LOGOTIPO */
+
+#auth-section .login-logo {
+  width: clamp(150px, 30vw, 195px);
+  margin: 0 auto;
 }
