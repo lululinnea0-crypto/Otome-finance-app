@@ -1,0 +1,171 @@
+/* CDM Finance — sistema visual completo de las seis temáticas.
+   Reemplaza themes.css. No requiere parches anteriores. */
+#app-section {
+  --primary: #9c4679; --primary-2: #c77da7; --ink: #58334e; --muted-theme: #78536c;
+  --page: #faeaf3; --surface: #fff9fc; --soft: #f5deec; --line: #dcb7cf;
+  --sidebar: #713857; --sidebar-2: #a65e8c; --on-sidebar: #fff;
+  --background-art: linear-gradient(135deg,#fff4f9,#eed4e8); --banner-art: linear-gradient(110deg,#a65e8c,#eed4e8);
+  --balance-art: none; --accent: #f1d6a6;
+}
+#app-section[data-theme="nathaniel"] {
+  --primary:#315797; --primary-2:#729bdd; --ink:#233c69; --muted-theme:#4c6185;
+  --page:#e5edfa; --surface:#f9fbff; --soft:#dbe8fb; --line:#aabfe0;
+  --sidebar:#233e70; --sidebar-2:#4777ae; --on-sidebar:#fff;
+  --background-art:url("assets/themes/nathaniel/background.webp"); --banner-art:url("assets/themes/nathaniel/banner.webp");
+  --balance-art:url("assets/themes/nathaniel/books.png"); --accent:#f1d6a6;
+}
+#app-section[data-theme="castiel"] {
+  --primary:#ad344b; --primary-2:#d86c79; --ink:#fce8ed; --muted-theme:#e3b8c2;
+  --page:#302329; --surface:#443039; --soft:#593740; --line:#8c505d;
+  --sidebar:#251a20; --sidebar-2:#8e293e; --on-sidebar:#fff;
+  --background-art:radial-gradient(ellipse at 85% 0%,#723043,transparent 65%),linear-gradient(135deg,#241c24,#4a252f);
+  --banner-art:linear-gradient(125deg,#351f2c,#a23244); --accent:#f2b5c2;
+}
+#app-section[data-theme="lysandro"] {
+  --primary:#176e64; --primary-2:#359b88; --ink:#204b46; --muted-theme:#486e65;
+  --page:#e1f1eb; --surface:#f7fbf9; --soft:#d5eae3; --line:#a5ccc1;
+  --sidebar:#20554e; --sidebar-2:#3c8174; --on-sidebar:#fff;
+  --background-art:radial-gradient(ellipse at 100% 0%,#9acfc0,transparent 70%),linear-gradient(135deg,#f4f7f3,#d4ebe4);
+  --banner-art:linear-gradient(120deg,#20554e,#9acfc0); --accent:#d8dedf;
+}
+#app-section[data-theme="kentin"] {
+  --primary:#38714e; --primary-2:#83bc91; --ink:#344d36; --muted-theme:#536c54;
+  --page:#e8efdf; --surface:#fff8eb; --soft:#e1ecd8; --line:#b8cba9;
+  --sidebar:#345e42; --sidebar-2:#619367; --on-sidebar:#fff;
+  --background-art:radial-gradient(ellipse at 100% 5%,#c8e3c6,transparent 65%),linear-gradient(135deg,#fff0d9,#dcebd7);
+  --banner-art:linear-gradient(120deg,#527c53,#dcc7a6); --accent:#d4a679;
+}
+#app-section[data-theme="armin"] {
+  --primary:#7950b2; --primary-2:#b291e6; --ink:#f1eafa; --muted-theme:#d0c1e5;
+  --page:#242334; --surface:#38304f; --soft:#4c3e66; --line:#7965a0;
+  --sidebar:#252038; --sidebar-2:#604491; --on-sidebar:#fff;
+  --background-art:radial-gradient(ellipse at 80% 10%,#664a9b,transparent 65%),linear-gradient(135deg,#242334,#392b51);
+  --banner-art:linear-gradient(120deg,#29223e,#7045a5); --accent:#ccb5ef;
+}
+
+#app-section[data-theme="castiel"] {
+  --background-art: linear-gradient(#24121a26,#24121a26), url("assets/themes/castiel/background.webp");
+  --banner-art: url("assets/themes/castiel/banner.webp");
+  --balance-art: url("assets/themes/castiel/guitar.png");
+  --decor-left: url("assets/themes/castiel/headphones.png");
+  --decor-right: url("assets/themes/castiel/pick.png");
+}
+
+#app-section[data-theme="lysandro"] {
+  --background-art: url("assets/themes/lysandro/background.webp");
+  --banner-art: url("assets/themes/lysandro/banner.webp");
+  --balance-art: url("assets/themes/lysandro/notebook.png");
+  --decor-left: url("assets/themes/lysandro/feather.png");
+  --decor-right: url("assets/themes/lysandro/roses.png");
+}
+
+#app-section[data-theme="kentin"] {
+  --primary: #55663f;
+  --primary-2: #81945c;
+  --ink: #354331;
+  --muted-theme: #536047;
+  --page: #e6e9d0;
+  --surface: #fff8eb;
+  --soft: #e6e9d2;
+  --line: #b8bf9a;
+  --sidebar: #354331;
+  --sidebar-2: #68794d;
+  --on-sidebar: #ffffff;
+  --accent: #c39a72;
+  --background-art: url("assets/themes/kentin/background.webp");
+  --banner-art: url("assets/themes/kentin/banner.webp");
+  --balance-art: url("assets/themes/kentin/cookies.png");
+  --decor-left: url("assets/themes/kentin/dogtags.png");
+  --decor-right: url("assets/themes/kentin/compass.png");
+}
+
+#app-section[data-theme="armin"] {
+  --background-art: linear-gradient(#21182c26,#21182c26), url("assets/themes/armin/background.webp");
+  --banner-art: url("assets/themes/armin/banner.webp");
+  --balance-art: url("assets/themes/armin/controller.png");
+  --decor-left: url("assets/themes/armin/headphones.png");
+  --decor-right: url("assets/themes/armin/pixel-star.png");
+}
+
+#app-section[data-theme="default"] {
+  --background-art: url("assets/themes/default/background.webp");
+  --banner-art: url("assets/themes/default/banner.webp");
+  --balance-art: url("assets/themes/default/bow.png");
+  --decor-left: url("assets/themes/default/heart.png");
+  --decor-right: url("assets/themes/default/sakura.png");
+}
+
+/* Misma distribución y medidas que Nathaniel. */
+#app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-currency {
+  background-image: var(--balance-art);
+  background-repeat: no-repeat;
+  background-position: right 12px bottom 5px;
+  background-size: auto 75px;
+  padding-bottom: 82px;
+}
+
+#app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-decor {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  min-height: 0;
+  background-image: none;
+  pointer-events: none;
+}
+
+#app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-decor img {
+  display: none;
+}
+
+#app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-decor::before,
+#app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-decor::after {
+  content: "";
+  display: block;
+  flex: 0 1 110px;
+  width: 110px;
+  max-width: 24%;
+  height: 72px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+#app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-decor::before {
+  background-image: var(--decor-left);
+}
+
+#app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-decor::after {
+  background-image: var(--decor-right);
+}
+
+@media (max-width: 600px) {
+  #app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-currency {
+    background-image: none;
+    padding-bottom: 14px;
+  }
+}
+
+
+/* Contraste de botones y textos sobre superficies. */
+#app-section {
+  --button-end: #a64d80;
+  --positive: #216644; --negative: #a12448;
+  color-scheme: light;
+}
+#app-section[data-theme="default"] {
+  --primary:#9c4679; --primary-2:#c77da7; --ink:#58334e; --muted-theme:#78536c;
+  --page:#faeaf3; --surface:#fff9fc; --soft:#f5deec; --line:#dcb7cf;
+  --sidebar:#713857; --sidebar-2:#a65e8c; --on-sidebar:#fff;
+  --accent:#f1d6a6; --button-end:#a64d80;
+}
+#app-section[data-theme="nathaniel"] { --button-end:#4265a8; }
+#app-section[data-theme="castiel"] {
+  color-scheme: dark; --button-end:#a52f49;
+  --positive:#a9e7bd; --negative:#ffb5c3;
+}
+#app-section[data-theme="lysandro"] { --button-end:#24796c; }
+#app-section[data-theme="kentin"] { --button-end:#68794d; }
+#app-section[data-theme="armin"] {
+  color-scheme: dark; --button-end:#7950b2;
+  --positive:#a9e7bd; --negative:#ffb5c3;
+}

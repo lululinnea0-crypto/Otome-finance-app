@@ -5,115 +5,125 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F4C5D7">
-  <title>Otome Finance ♡</title>
+  <title>CDM Finance ♡</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="characters.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="dashboard.css">
   <link rel="manifest" href="manifest.json">
 </head>
 
 <body>
 
   <!-- PANTALLA DE BIENVENIDA -->
-
-  <section id="auth-section">
-
-    <h1>Otome Finance ♡</h1>
-
-    <p class="description">
-      Tu historia, tus sueños y tus finanzas.
-    </p>
-
-    <h2>Bienvenidx 💗</h2>
-
-    <p class="welcome">
-      Un pequeño espacio para organizar tu dinero y alcanzar tus metas.
-    </p>
-
-    <input
-      type="email"
-      id="auth-email"
-      placeholder="Tu correo electrónico"
-      autocomplete="email"
-    >
-
-    <input
-      type="password"
-      id="auth-password"
-      placeholder="Tu contraseña"
-      autocomplete="current-password"
-    >
-
-    <button type="button" class="main-button" onclick="signUp()">
-      Crear cuenta
-    </button>
-
-    <button type="button" class="main-button secondary" onclick="signIn()">
-      Iniciar sesión
-    </button>
-
-    <p id="auth-message"></p>
-
+  <section id="auth-section" class="auth-screen">
+    <img class="login-logo" src="assets/logo.png" alt="CDM Finance">
+    <div class="auth-frame">
+      <div class="auth-content">
+        <h2>¡Bienvenidx! ♡</h2>
+        <p class="description">Tu historia, tus sueños y tus finanzas.</p>
+        <div class="auth-decoration" aria-hidden="true">✧ ── ✦ ── ✧</div>
+        <label for="auth-email">Correo electrónico</label>
+        <input type="email" id="auth-email" placeholder="Tu correo electrónico" autocomplete="email">
+        <label for="auth-password">Contraseña</label>
+        <div class="auth-password-field">
+          <input type="password" id="auth-password" placeholder="Tu contraseña" autocomplete="current-password">
+          <button type="button" class="auth-eye" aria-label="Mostrar contraseña" aria-pressed="false" onclick="const field = document.getElementById('auth-password'); const show = field.type === 'password'; field.type = show ? 'text' : 'password'; this.setAttribute('aria-pressed', String(show)); this.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <button type="button" id="forgot-password-btn" class="forgot-password">¿Olvidaste tu contraseña?</button>
+        <button type="button" class="main-button auth-primary" onclick="signIn()">✧ Iniciar sesión ♡</button>
+        <div class="auth-divider" aria-hidden="true">♡</div>
+        <button type="button" class="main-button secondary auth-secondary" onclick="signUp()">Crear una cuenta</button>
+        <p id="auth-message" class="auth-message" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="auth-footer">✧ CDM Finance · 2026 ✧</p>
   </section>
 
+  <!-- SOLICITAR RECUPERACIÓN -->
+  <section id="recovery-section" class="auth-screen" style="display: none;">
+    <img class="login-logo" src="assets/logo.png" alt="CDM Finance">
+    <div class="auth-frame">
+      <div class="auth-content">
+        <h2>Recuperar contraseña 💌</h2>
+        <p class="welcome">No te preocupes, todos olvidamos algo alguna vez. Ingresa tu correo electrónico y te enviaremos un enlace para recuperar tu cuenta.</p>
+        <div class="auth-decoration" aria-hidden="true">✧ ── ✦ ── ✧</div>
+        <label for="recovery-email">Correo electrónico</label>
+        <input type="email" id="recovery-email" placeholder="Tu correo electrónico" autocomplete="email" aria-label="Correo electrónico de recuperación">
+        <button type="button" id="send-recovery-btn" class="main-button auth-primary">Enviar enlace de recuperación</button>
+        <div class="auth-divider" aria-hidden="true">♡</div>
+        <button type="button" id="back-to-login-btn" class="main-button secondary auth-secondary">Volver al inicio de sesión</button>
+        <p id="recovery-message" class="auth-message" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="auth-footer">✧ CDM Finance · 2026 ✧</p>
+  </section>
+
+  <!-- ESTABLECER NUEVA CONTRASEÑA -->
+  <section id="reset-password-section" class="auth-screen" style="display: none;">
+    <img class="login-logo" src="assets/logo.png" alt="CDM Finance">
+    <div class="auth-frame">
+      <div class="auth-content">
+        <h2>Un nuevo comienzo 💗</h2>
+        <p class="welcome">Crea una nueva contraseña para continuar organizando tus sueños y tus finanzas.</p>
+        <div class="auth-decoration" aria-hidden="true">✧ ── ✦ ── ✧</div>
+        <label for="new-password">Nueva contraseña</label>
+        <input type="password" id="new-password" placeholder="Nueva contraseña" autocomplete="new-password" aria-label="Nueva contraseña" minlength="8">
+        <label for="confirm-new-password">Confirmar contraseña</label>
+        <input type="password" id="confirm-new-password" placeholder="Confirmar nueva contraseña" autocomplete="new-password" aria-label="Confirmar nueva contraseña" minlength="8">
+        <button type="button" id="save-password-btn" class="main-button auth-primary">Guardar nueva contraseña</button>
+        <p id="reset-password-message" class="auth-message" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="auth-footer">✧ CDM Finance · 2026 ✧</p>
+  </section>
 
   <!-- PANTALLA DE ELECCIÓN DE PERSONAJE -->
-
   <section id="character-section" hidden>
-
-    <header>
-      <div class="subtitle">YOUR STORY, YOUR MONEY</div>
-
-      <h1>Elegí tu compañero ♡</h1>
-
-      <p class="description">
-        ¿Quién te acompañará en esta aventura?
-      </p>
-    </header>
-
-    <section class="card">
-
-      <div class="characters">
-
-        <button type="button" class="character" data-character="Nathaniel">
-          <img src="images/nathaniel.png" alt="Nathaniel">
-          <span>Nathaniel</span>
-        </button>
-
-        <button type="button" class="character" data-character="Castiel">
-          <img src="images/castiel.png" alt="Castiel">
-          <span>Castiel</span>
-        </button>
-
-        <button type="button" class="character" data-character="Kentin">
-          <img src="images/kentin.png" alt="Kentin">
-          <span>Kentin</span>
-        </button>
-
-        <button type="button" class="character" data-character="Lysandro">
-          <img src="images/lysandro.png" alt="Lysandro">
-          <span>Lysandro</span>
-        </button>
-
-        <button type="button" class="character" data-character="Armin">
-          <img src="images/armin.png" alt="Armin">
-          <span>Armin</span>
-        </button>
-
+    <img class="selection-logo" src="assets/logo.png" alt="CDM Finance">
+    <section class="card selection-panel">
+      <header class="selection-header">
+        <h1>Elige tu compañero ♡</h1>
+        <img class="selection-divider" src="assets/characters/butterfly-divider.png" alt="">
+        <p class="description">¿Quién te acompañará en esta aventura financiera?</p>
+      </header>
+      <div class="characters" aria-label="Compañeros disponibles">
+          <button type="button" class="character" data-character="Nathaniel" aria-pressed="false">
+            <img src="images/nathaniel.png" alt="Nathaniel">
+            <span>Nathaniel</span>
+          </button>
+          <button type="button" class="character" data-character="Castiel" aria-pressed="false">
+            <img src="images/castiel.png" alt="Castiel">
+            <span>Castiel</span>
+          </button>
+          <button type="button" class="character" data-character="Kentin" aria-pressed="false">
+            <img src="images/kentin.png" alt="Kentin">
+            <span>Kentin</span>
+          </button>
+          <button type="button" class="character" data-character="Lysandro" aria-pressed="false">
+            <img src="images/lysandro.png" alt="Lysandro">
+            <span>Lysandro</span>
+          </button>
+          <button type="button" class="character" data-character="Armin" aria-pressed="false">
+            <img src="images/armin.png" alt="Armin">
+            <span>Armin</span>
+          </button>
       </div>
-
-      <button
-        type="button"
-        id="continue-character"
-        class="main-button"
-      >
-        Continuar ♡
-      </button>
-
-      <p id="character-message"></p>
-
+      <div class="selection-preview" aria-live="polite">
+        <div class="selection-portrait" hidden><img class="selection-portrait-image" alt=""></div>
+        <div class="selection-copy">
+          <h2 class="selection-name">Tu historia comienza aquí ♡</h2>
+          <p class="selection-traits">Cinco compañeros, cinco personalidades.</p>
+          <p class="selection-description">Selecciona a tu compañero para conocerlo mejor.</p>
+          <p class="selection-perks"></p>
+        </div>
+      </div>
+      <button type="button" id="continue-character" class="main-button">Comenzar nuestra historia ♡</button>
+      <p id="character-message" aria-live="polite"></p>
     </section>
-
   </section>
-
 
   <!-- PANEL PRINCIPAL -->
 
@@ -129,40 +139,36 @@
   </button>
 
   <div id="main-menu" class="main-menu">
-    <button onclick="showView('home')">Inicio</button>
-    <button onclick="showView('accounts')">Cuentas</button>
-    <button onclick="showView('finance')">Finanzas</button>
-    <button onclick="showView('business')">Otome Business</button>
-    <button onclick="showView('debts')">Deudas y créditos</button>
-    <button onclick="showView('share')">Compartir con amigos</button>
-    <button onclick="showView('about')">Sobre nosotros</button>
+    <div class="dash-brand"><img src="assets/logo.png" alt="CDM Finance"><span>Tu historia, tu futuro.</span></div>
+    <button onclick="showView('home')"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/></svg><span>Inicio</span></button>
+    <button onclick="showView('accounts')"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h17v14H3z M3 6l12-3 2 3 M16 12h5v4h-5z"/></svg><span>Cuentas</span></button>
+    <button onclick="showView('finance')"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18m-4-4 4 4 4-4 M17 21V3m-4 4 4-4 4 4"/></svg><span>Finanzas</span></button>
+    <button type="button" data-dash-jump="dash-goals"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 M12 7a5 5 0 1 0 5 5 M12 12l9-9 M17 3h4v4"/></svg><span>Ahorros</span></button>
+    <button type="button" data-dash-jump="dash-summary"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18 M5 17v-5h3v5z M11 17V8h3v9z M17 17V3h3v14z"/></svg><span>Estadísticas</span></button>
+    <button onclick="showView('business')"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5 M3 9v3a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9H3z M5 15v6h14v-6 M10 21v-5h4v5"/></svg><span>CDM Business</span></button>
+    <button onclick="showView('debts')"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 M12 7a5 5 0 1 0 5 5 M12 12l9-9 M17 3h4v4"/></svg><span>Deudas y créditos</span></button>
+    <button onclick="showView('share')"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 4 13C-2 6 6 1 12 7c6-6 14-1 8 6z"/></svg><span>Compartir con amigos</span></button>
+    <button onclick="showView('about')"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5C9 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 1z M12 5v15"/></svg><span>Sobre nosotros</span></button>
   </div>
 
 
 
-    <header>
-      <div class="subtitle">YOUR STORY, YOUR MONEY</div>
-
-      <h1>Otome Finance ♡</h1>
-
-      <p class="description">
-        Organizá tu dinero, construí tus sueños.
-      </p>
-
-      <button
-        type="button"
-        id="signout-button"
-        class="main-button secondary"
-      >
-        Cerrar sesión
-      </button>
+    <header class="dash-topbar">
+      <div class="dash-heading"><span class="dash-kicker">CDM FINANCE · TU HISTORIA</span><h1>Mi espacio ♡</h1></div>
+      <div class="dash-controls">
+        <label class="dash-theme-label" for="dash-theme"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3 M5.6 5.6l2 2m8.8 8.8 2 2m0-12.8-2 2m-8.8 8.8-2 2 M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10"/></svg><span>Tema</span></label>
+        <select id="dash-theme" aria-label="Tema visual">
+          <option value="auto">De mi compañero</option><option value="default">Romantic Fantasy</option><option value="nathaniel">Nathaniel · Blue Elegance</option><option value="castiel">Castiel · Crimson Rock</option><option value="lysandro">Lysandro · Emerald Poetry</option><option value="kentin">Kentin · Cookie Dreams</option><option value="armin">Armin · Pixel Galaxy</option>
+        </select>
+        <button type="button" id="signout-button" class="main-button secondary">Cerrar sesión</button>
+      </div>
     </header>
 
 <div id="finance-view">
   
     <!-- COMPAÑERO DE AVENTURA -->
 
-    <section class="card companion-card">
+    <section class="card companion-card dash-hero">
 
       <div class="companion-image">
         <img id="companion-image" src="" alt="Tu compañero">
@@ -182,7 +188,7 @@
 
     <!-- NOTIFICACIONES OTOME ♡ -->
 
-    <section class="card notification-card">
+    <section class="card notification-card dash-notifications" id="dash-notifications">
       <h3>Mensajes sorpresa ♡</h3>
 
       <p class="description">
@@ -221,9 +227,9 @@
 
     <!-- ECONOMÍA -->
 
-   <section class="card finance-card">
+   <section class="card finance-card dash-balance">
 
-      <h2>Tu economía</h2>
+      <div class="dash-balance-title"><h2>Mi balance</h2><button type="button" class="dash-eye" id="dash-eye" aria-label="Ocultar balance" aria-pressed="false"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6"/></svg></button></div>
 
       <p class="description">Balance disponible</p>
 
@@ -246,9 +252,10 @@
     </section>
 
 
+<section class="dash-quick" aria-label="Accesos rápidos"><button type="button" data-dash-jump="dash-movement"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Registrar movimiento</span></button><button type="button" onclick="showView('accounts')"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h17v14H3z M3 6l12-3 2 3 M16 12h5v4h-5z"/></svg><span>Mis cuentas</span></button><button type="button" data-dash-jump="dash-goals"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 M12 7a5 5 0 1 0 5 5 M12 12l9-9 M17 3h4v4"/></svg><span>Mis ahorros</span></button><button type="button" data-dash-jump="dash-summary"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18 M5 17v-5h3v5z M11 17V8h3v9z M17 17V3h3v14z"/></svg><span>Estadísticas</span></button><button type="button" onclick="showView('business')"><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5 M3 9v3a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9H3z M5 15v6h14v-6 M10 21v-5h4v5"/></svg><span>CDM Business</span></button></section>
   <!-- RESUMEN VISUAL -->
 
-<section class="card summary-card">
+<section class="card summary-card" id="dash-summary">
 
   <h2>Resumen de movimientos ♡</h2>
   <p class="description">Así se mueve tu dinero</p>
@@ -282,9 +289,9 @@
 
     <!-- PAÍS Y MONEDA -->
 
-    <section class="card">
+    <section class="card dash-currency">
 
-      <h2>País y moneda</h2>
+      <label for="currency">Moneda</label>
 
       <select id="currency">
         <option value="ARS">Argentina · ARS</option>
@@ -303,7 +310,7 @@
 
     <!-- REGISTRAR MOVIMIENTOS -->
 
-    <section class="card">
+    <section class="card dash-movement" id="dash-movement">
 
       <h2>Registrar movimiento</h2>
 
@@ -322,7 +329,7 @@
       >
 
 <select id="category">
-  <option value="">Elegí una categoría</option>
+  <option value="">Elige una categoría</option>
   <option value="Trabajo">💼 Trabajo</option>
   <option value="Ventas">🛍️ Ventas</option>
   <option value="Alimentación">🍓 Alimentación</option>
@@ -356,9 +363,9 @@
 
     <!-- HISTORIAL -->
 
-    <section class="card">
+    <section class="card dash-history" id="dash-history">
 
-      <h2>Historial de movimientos</h2>
+      <h2>Movimientos recientes</h2>
 
       <div id="history">
         <p class="welcome">Todavía no hay movimientos.</p>
@@ -369,7 +376,7 @@
 
     <!-- OBJETIVOS DE AHORRO -->
 
-    <section class="card">
+    <section class="card dash-goals" id="dash-goals">
 
       <h2>Mis objetivos de ahorro ♡</h2>
 
@@ -404,6 +411,7 @@
       <div id="goals"></div>
 
     </section>
+    <div class="dash-decor" aria-hidden="true"><img src="assets/themes/nathaniel/blanche.png" alt="" loading="lazy"><img src="assets/themes/nathaniel/letter.png" alt="" loading="lazy"></div>
 </div> 
 
 <!-- PANTALLA OTOME BUSINESS -->
@@ -510,29 +518,27 @@
       <option value="other">Otra</option>
     </select>
 
-    <label for="account-currency-search">Buscar moneda</label>
-    <input id="account-currency-search" type="text"
-           placeholder="Ej. Peso argentino, USD...">
+    <div class="account-currency-group">
 
-    <select id="account-currency">
-      <option value="ARS">Peso argentino (ARS)</option>
-      <option value="USD">Dólar estadounidense (USD)</option>
-      <option value="EUR">Euro (EUR)</option>
-    </select>
+  <label for="account-currency-search">Moneda</label>
 
-    <label for="account-balance">Saldo inicial</label>
-    <input id="account-balance" type="number"
-           min="0" step="0.01" placeholder="0,00">
+  <input
+    id="account-currency-search"
+    type="search"
+    placeholder="Buscar moneda..."
+    autocomplete="off"
+  >
 
-    <label for="account-notes">Notas (opcional)</label>
-    <textarea id="account-notes"
-              placeholder="Información adicional..."></textarea>
+  <select
+    id="account-currency"
+    aria-label="Seleccionar moneda"
+  >
+    <option value="ARS">Peso argentino (ARS)</option>
+    <option value="USD">Dólar estadounidense (USD)</option>
+    <option value="EUR">Euro (EUR)</option>
+  </select>
 
-    <button type="button" onclick="addAccount()">
-      Guardar cuenta
-    </button>
-
-  </div>
+</div>
 </div>
 
   <div class="accounts-list">
@@ -681,7 +687,6 @@
 
   </div>
 
-</section>
 
 <!-- NAVEGACIÓN INFERIOR -->
 
@@ -718,5 +723,75 @@
 <script src="supabase.js"></script>
 <script src="script.js"></script>
 <script src="push.js?v=6"></script>
+<script src="themes.js"></script>
+<script>
+/* Vista previa visual: no modifica la selección ni los datos de Supabase. */
+(() => {
+  const screen = document.getElementById('character-section');
+  const buttons = Array.from(screen.querySelectorAll('.character'));
+  const profiles = {
+  "Nathaniel": {
+    "image": "images/nathaniel.png",
+    "traits": "Organizado · Responsable · Atento",
+    "description": "Cada pequeño paso cuenta. Organicemos tus metas y avancemos juntos, sin perder de vista lo que deseas.",
+    "perks": "Planificación · Constancia · Ahorro"
+  },
+  "Castiel": {
+    "image": "images/castiel.png",
+    "traits": "Independiente · Directo · Decidido",
+    "description": "Tú decides qué sueños merecen tu esfuerzo. Vamos a cuidar tu dinero sin renunciar a lo que te hace feliz.",
+    "perks": "Independencia · Motivación · Prioridades"
+  },
+  "Kentin": {
+    "image": "images/kentin.png",
+    "traits": "Cariñoso · Leal · Perseverante",
+    "description": "No tienes que conseguirlo todo de una vez. Celebremos cada avance, por pequeño que sea.",
+    "perks": "Apoyo · Hábitos · Ahorro"
+  },
+  "Lysandro": {
+    "image": "images/lysandro.png",
+    "traits": "Romántico · Sereno · Reflexivo",
+    "description": "Los sueños también necesitan tiempo. Construyamos un futuro que refleje lo que realmente valoras.",
+    "perks": "Paciencia · Equilibrio · Metas"
+  },
+  "Armin": {
+    "image": "images/armin.png",
+    "traits": "Divertido · Creativo · Curioso",
+    "description": "¿Una nueva misión? Hagamos que organizar tus finanzas sea un desafío divertido, a tu propio ritmo.",
+    "perks": "Creatividad · Motivación · Progreso"
+  }
+};
+  const portrait = screen.querySelector('.selection-portrait');
+  const image = screen.querySelector('.selection-portrait-image');
+  const name = screen.querySelector('.selection-name');
+  const traits = screen.querySelector('.selection-traits');
+  const description = screen.querySelector('.selection-description');
+  const perks = screen.querySelector('.selection-perks');
+  let last = null;
+  function renderPreview() {
+    const selected = buttons.find(b => b.classList.contains('selected'));
+    const key = selected ? selected.dataset.character : '';
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b === selected));
+    if (last === key) return;
+    last = key;
+    const p = profiles[key];
+    portrait.hidden = !p;
+    if (p) {
+      image.src = p.image; image.alt = key;
+      name.textContent = key + ' ♡'; traits.textContent = p.traits;
+      description.textContent = p.description; perks.textContent = p.perks;
+    } else {
+      image.removeAttribute('src'); image.alt = '';
+      name.textContent = 'Tu historia comienza aquí ♡';
+      traits.textContent = 'Cinco compañeros, cinco personalidades.';
+      description.textContent = 'Selecciona a tu compañero para conocerlo mejor.';
+      perks.textContent = '';
+    }
+  }
+  const observer = new MutationObserver(renderPreview);
+  for (const b of buttons) observer.observe(b, {attributes:true, attributeFilter:['class']});
+  renderPreview();
+})();
+</script>
 </body>
 </html>
