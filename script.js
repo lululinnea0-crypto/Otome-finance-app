@@ -87,6 +87,7 @@ let currentUserId = null;
 // ======================================
 
 function showScreen(screen) {
+  if (screen !== 'app' && typeof movementUI !== 'undefined' && movementUI?.dialog.open) movementUI.dialog.close();
   document.getElementById('auth-section').hidden =
     screen !== 'auth';
 
@@ -201,6 +202,8 @@ async function loadDataFromCloud() {
       movements = [];
       goals = [];
       products = [];
+      sales = [];
+      accounts = [];
       selectedCharacter = null;
       currency = 'ARS';
       
@@ -227,6 +230,8 @@ async function loadDataFromCloud() {
   
     selectedCharacter = cloudData.character || null;
     currency = cloudData.currency || 'ARS';
+    // Conservar la denominación histórica; nunca convertir ni asociar retroactivamente.
+    movements = movements.map(item => ({...item, currency:item.currency || currency, accountId:item.accountId ?? null}));
     
     localStorage.setItem(
       'otomeFinance_' + currentUserId,
@@ -289,6 +294,9 @@ async function signUp() {
 
       movements = [];
       goals = [];
+      products = [];
+      sales = [];
+      accounts = [];
       selectedCharacter = null;
       currency = 'ARS';
 
@@ -412,6 +420,9 @@ document.getElementById('signout-button')
       currentUserId = null;
       movements = [];
       goals = [];
+      products = [];
+      sales = [];
+      accounts = [];
       selectedCharacter = null;
       currency = 'ARS';
 
@@ -512,6 +523,8 @@ function resetAccountCurrencyPicker(code = currency) {
 }
 
 function initializeCurrencyPickers() {
+  const modal = ensureAccountModal();
+  if (modal?.querySelector('#cdm-currency-picker') && accountCurrencyUI) return;
   const main = document.getElementById('currency');
   const account = document.getElementById('account-currency');
   const search = document.getElementById('account-currency-search');
@@ -667,9 +680,9 @@ document.getElementById('currency').addEventListener(
     if (!cdmCurrencies.has(nextCurrency) || nextCurrency === currency) return;
     // Los registros antiguos no tienen una moneda individual.
     // Evitar cambiar su denominación por error, sin conversión real.
-    if (movements.length || goals.length || products.length || sales.length) {
+    if (goals.length || products.length || sales.length) {
       event.target.value = currency;
-      alert('Ya tienes movimientos, objetivos o datos de negocio en ' + currency +
+      alert('Ya tienes objetivos o datos de negocio en ' + currency +
         '. Por ahora no se puede cambiar la moneda general sin alterar el significado de esos importes. Puedes crear cuentas en cualquier moneda desde Mis cuentas.');
       return;
     }
@@ -685,42 +698,190 @@ document.getElementById('currency').addEventListener(
 // ======================================
 
 
-function addMovement(type) {
-  const amount =
-    Number(document.getElementById('amount').value);
-
-  const description =
-    document.getElementById('description').value.trim();
-
-  const category =
-    document.getElementById('category').value;
-
-  if (
-    !Number.isFinite(amount) ||
-    amount <= 0 ||
-    !description ||
-    !category
-  ) {
-    alert('Completá el importe, la descripción y la categoría.');
-    return;
-  }
-
-  movements.push({
-    amount,
-    description,
-    category,
-    type,
-    date: new Date().toLocaleDateString('es-AR')
-  });
-
-  saveData();
-  render();
-
-  document.getElementById('amount').value = '';
-  document.getElementById('description').value = '';
-  document.getElementById('category').value = '';
+// ======================================
+// FINANZAS: MOVIMIENTOS POR CUENTA Y MONEDA
+// ======================================
+let editingMovement = null;
+let movementUI = null;
+const movementField = id => document.getElementById(id);
+const movementCurrency = item => item.currency || currency;
+const movementDelta = item => (item.type === 'income' ? 1 : -1) * Number(item.amount);
+function movementISO(value) {
+  const text = String(value || '');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+  const match = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  return match ? `${match[3]}-${match[2].padStart(2,'0')}-${match[1].padStart(2,'0')}` : '';
 }
-
+function movementToday() {
+  const date = new Date();
+  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+}
+function movementDateLabel(value) {
+  const iso = movementISO(value);
+  return iso ? iso.split('-').reverse().join('/') : String(value || 'Sin fecha');
+}
+function movementMoney(value, code) { return formatAccountMoney(value, code) + ' ' + code; }
+function movementAccountName(item) {
+  return item.accountId == null ? 'Sin cuenta asociada' : (accounts.find(a => a.id === item.accountId)?.name || 'Cuenta no disponible');
+}
+function roundMovementBalance(value, code) {
+  let digits = 2;
+  try { digits = new Intl.NumberFormat('es', {style:'currency',currency:code}).resolvedOptions().maximumFractionDigits; } catch (_) {}
+  return Number(value.toFixed(Math.max(digits, 2)));
+}
+// Calcula todos los cambios antes de modificar saldos, incluso al cambiar de cuenta.
+function applyMovementChange(previous, next) {
+  const changes = new Map();
+  for (const [item, sign] of [[previous,-1],[next,1]]) {
+    if (!item || item.accountId == null) continue;
+    const account = accounts.find(a => a.id === item.accountId);
+    if (!account || (account.currency || 'ARS') !== movementCurrency(item)) {
+      throw new Error('La cuenta asociada no está disponible o su moneda no coincide. No se modificó ningún saldo.');
+    }
+    const delta = sign * movementDelta(item);
+    if (!Number.isFinite(delta)) throw new Error('Importe inválido.');
+    changes.set(account, (changes.get(account) || 0) + delta);
+  }
+  const results = [...changes].map(([a, delta]) => [a, roundMovementBalance(Number(a.balance) + delta, a.currency || 'ARS')]);
+  if (results.some(([, balance]) => !Number.isFinite(balance))) throw new Error('Saldo inválido.');
+  for (const [a, balance] of results) a.balance = balance;
+}
+function setMovementOptions(select, options, selected) {
+  if (!select) return;
+  const previous = selected ?? select.value;
+  select.replaceChildren(...options.map(([value, text]) => new Option(text, value)));
+  if ([...select.options].some(o => o.value === previous)) select.value = previous;
+}
+function movementAccountsOptions(firstLabel) {
+  return [['', firstLabel], ...accounts.map(a => [String(a.id), `${a.name || 'Cuenta'} · ${a.currency || 'ARS'}`])];
+}
+function refreshMovementCurrency() {
+  if (!movementUI) return;
+  const account = accounts.find(a => String(a.id) === movementField('movement-account').value);
+  const select = movementField('movement-currency');
+  if (account) {
+    rememberCurrency(account.currency || 'ARS');
+    select.value = account.currency || 'ARS';
+  }
+  select.disabled = !!account;
+  movementField('movement-help').textContent = account ? `El saldo de ${account.name} se actualizará al guardar.` : 'Este movimiento se registrará sin modificar ninguna cuenta.';
+}
+function openMovementModal(item = null, type = 'expense') {
+  if (!movementUI || !currentUserId) return;
+  editingMovement = item;
+  movementField('movement-title').textContent = item ? 'Editar movimiento ♡' : 'Nuevo movimiento ♡';
+  movementField('movement-type').value = item?.type || type;
+  movementField('amount').value = item?.amount ?? '';
+  movementField('description').value = item?.description || '';
+  const category = movementField('category');
+  if (item?.category && ![...category.options].some(o=>o.value===item.category)) category.add(new Option(item.category,item.category));
+  category.value = item?.category || '';
+  movementField('movement-date').value = item ? movementISO(item.date) : movementToday();
+  setMovementOptions(movementField('movement-account'), movementAccountsOptions('Sin cuenta asociada'), item?.accountId == null ? '' : String(item.accountId));
+  for (const a of accounts) rememberCurrency(a.currency || 'ARS');
+  rememberCurrency(item ? movementCurrency(item) : currency);
+  fillCurrencySelect(movementField('movement-currency'), '', item ? movementCurrency(item) : currency);
+  refreshMovementCurrency();
+  movementField('movement-error').textContent = '';
+  if (!movementUI.dialog.open) movementUI.dialog.showModal();
+  movementField('amount').focus();
+}
+function addMovement(type) {
+  if (!movementUI || !currentUserId) return;
+  if (!movementUI.dialog.open) { openMovementModal(null,type); return; }
+  const amount = Number(movementField('amount').value);
+  const description = movementField('description').value.trim();
+  const category = movementField('category').value;
+  const date = movementField('movement-date').value;
+  const chosen = movementField('movement-account').value;
+  const account = accounts.find(a => String(a.id) === chosen);
+  const code = account ? account.currency || 'ARS' : movementField('movement-currency').value;
+  const error = movementField('movement-error');
+  if (!['income','expense'].includes(type) || !Number.isFinite(amount) || amount <= 0 || !description || !category || !date || !cdmCurrencies.has(code) || (chosen && !account)) {
+    error.textContent = 'Completa el importe, la descripción, la categoría, la fecha y la moneda.'; return;
+  }
+  if (editingMovement && !movements.includes(editingMovement)) { error.textContent = 'El movimiento ya no está disponible.'; return; }
+  const next = {...(editingMovement || {}), amount, description, category, type, date, currency:code, accountId:account ? account.id : null};
+  try { applyMovementChange(editingMovement,next); } catch (e) { error.textContent=e.message; return; }
+  if (editingMovement) movements[movements.indexOf(editingMovement)] = next;
+  else movements.push(next);
+  editingMovement = null;
+  movementUI.dialog.close();
+  saveData(); render();
+}
+function deleteMovement(item) {
+  const index = movements.indexOf(item);
+  if (index === -1 || !currentUserId) return;
+  if (!confirm('¿Eliminar este movimiento? Si tiene una cuenta asociada, se revertirá su efecto en el saldo.')) return;
+  try { applyMovementChange(item,null); } catch (e) { alert(e.message); return; }
+  movements.splice(index,1); saveData(); render();
+}
+function renderMovementHistory() {
+  const history = movementField('history');
+  if (!history) return;
+  const filter = id => movementField(id)?.value || '';
+  const accountFilter = filter('movement-filter-account');
+  const coinFilter = filter('movement-filter-currency');
+  const typeFilter = filter('movement-filter-type');
+  const catFilter = filter('movement-filter-category');
+  const from = filter('movement-filter-from'), to = filter('movement-filter-to');
+  const items = movements.slice().reverse().filter(item => {
+    const date = movementISO(item.date);
+    return (!accountFilter || (accountFilter==='none' ? item.accountId==null : String(item.accountId)===accountFilter)) &&
+      (!coinFilter || movementCurrency(item)===coinFilter) && (!typeFilter || item.type===typeFilter) &&
+      (!catFilter || item.category===catFilter) && (!from || (date && date>=from)) && (!to || (date && date<=to));
+  });
+  history.replaceChildren();
+  if (!items.length) { history.textContent = 'No hay movimientos para mostrar.'; return; }
+  for (const item of items) {
+    const row=document.createElement('div'); row.className='item movement-row';
+    const info=document.createElement('div'); info.className='movement-info';
+    const name=document.createElement('strong'); name.textContent=item.description;
+    const detail=document.createElement('small'); detail.textContent=`${item.category || 'Sin categoría'} · ${movementAccountName(item)}`;
+    const date=document.createElement('small'); date.textContent=movementDateLabel(item.date);
+    info.append(name,detail,date);
+    const actions=document.createElement('div'); actions.className='movement-actions';
+    const value=document.createElement('strong'); value.className=item.type==='income'?'green':'red';
+    value.textContent=(item.type==='income'?'+ ':'− ')+movementMoney(item.amount,movementCurrency(item));
+    const buttons=document.createElement('div'); buttons.className='movement-row-buttons';
+    const edit=document.createElement('button'); edit.type='button'; edit.textContent='✎ Editar'; edit.onclick=()=>openMovementModal(item);
+    const remove=document.createElement('button'); remove.type='button'; remove.textContent='Eliminar'; remove.onclick=()=>deleteMovement(item);
+    buttons.append(edit,remove); actions.append(value,buttons); row.append(info,actions); history.append(row);
+  }
+}
+function refreshMovementFilters() {
+  if (!movementUI) return;
+  setMovementOptions(movementField('movement-filter-account'), [['','Todas las cuentas'],['none','Sin cuenta asociada'],...movementAccountsOptions('').slice(1)]);
+  for (const item of movements) rememberCurrency(movementCurrency(item));
+  setMovementOptions(movementField('movement-filter-currency'), [['','Todas las monedas'],...[...cdmCurrencies].map(([code,item])=>[code,`${code} · ${item.name}`])]);
+  const categories = [...new Set([...movementField('category').options].map(o=>o.value).filter(Boolean).concat(movements.map(m=>m.category).filter(Boolean)))];
+  setMovementOptions(movementField('movement-filter-category'), [['','Todas las categorías'],...categories.map(c=>[c,c])]);
+}
+function initializeMovementUI() {
+  const card=movementField('dash-movement'), history=movementField('dash-history'), app=movementField('app-section');
+  if (!card || !history || !app || !movementField('amount')) return;
+  const fields=['amount','description','category'].map(movementField);
+  const css=document.createElement('link'); css.rel='stylesheet'; css.href='finanzas.css?v=1'; document.head.append(css);
+  const dialog=document.createElement('dialog'); dialog.id='movement-dialog'; dialog.setAttribute('aria-labelledby','movement-title');
+  dialog.innerHTML=`<form id="movement-form"><div class="movement-modal-head"><h2 id="movement-title">Nuevo movimiento ♡</h2><button type="button" id="movement-close" aria-label="Cerrar">×</button></div><label for="movement-type">Tipo de movimiento</label><select id="movement-type"><option value="expense">Gasto</option><option value="income">Ingreso</option></select><div id="movement-original-fields"></div><label for="movement-account">Cuenta</label><select id="movement-account"></select><label for="movement-currency">Moneda</label><select id="movement-currency"></select><p id="movement-help" class="description"></p><label for="movement-date">Fecha</label><input type="date" id="movement-date" required><p id="movement-error" role="alert"></p><button type="submit" class="main-button">Guardar movimiento ♡</button></form>`;
+  const holder=dialog.querySelector('#movement-original-fields');
+  for (const [field,labelText] of fields.map((f,i)=>[f,['Importe','Descripción','Categoría'][i]])) {const label=document.createElement('label');label.htmlFor=field.id;label.textContent=labelText;field.required=true;holder.append(label,field);}
+  card.replaceChildren(); card.innerHTML='<h2>Registrar movimiento</h2><p class="description">Organiza tus ingresos y gastos, con o sin una cuenta asociada.</p><button type="button" class="main-button" id="movement-new-income">＋ Registrar ingreso</button><button type="button" class="main-button secondary" id="movement-new-expense">− Registrar gasto</button>';
+  app.append(dialog); movementUI={dialog};
+  movementField('movement-close').onclick=()=>dialog.close();
+  dialog.addEventListener('close',()=>{editingMovement=null;});
+  movementField('movement-account').onchange=refreshMovementCurrency;
+  movementField('movement-form').onsubmit=e=>{e.preventDefault();addMovement(movementField('movement-type').value);};
+  movementField('movement-new-income').onclick=()=>openMovementModal(null,'income');
+  movementField('movement-new-expense').onclick=()=>openMovementModal(null,'expense');
+  document.querySelectorAll('[data-dash-jump="dash-movement"]').forEach(b=>{b.removeAttribute('data-dash-jump');b.addEventListener('click',()=>openMovementModal());});
+  const filters=document.createElement('div'); filters.className='movement-filters';
+  filters.innerHTML='<div class="movement-filter-title"><strong>Filtrar movimientos</strong><button type="button" id="movement-clear-filters">Limpiar</button></div><label>Tipo<select id="movement-filter-type"><option value="">Todos</option><option value="income">Ingresos</option><option value="expense">Gastos</option></select></label><label>Categoría<select id="movement-filter-category"></select></label><label>Cuenta<select id="movement-filter-account"></select></label><label>Moneda<select id="movement-filter-currency"></select></label><label>Desde<input type="date" id="movement-filter-from"></label><label>Hasta<input type="date" id="movement-filter-to"></label>';
+  history.querySelector('h2').textContent='Historial de movimientos'; history.insertBefore(filters,movementField('history'));
+  filters.addEventListener('change',renderMovementHistory);
+  movementField('movement-clear-filters').onclick=()=>{filters.querySelectorAll('select,input').forEach(el=>el.value='');renderMovementHistory();};
+  refreshMovementFilters();
+}
 
 
 // ======================================
@@ -806,13 +967,12 @@ const companions = {
   let expenses = 0;
 
 
-  movements.forEach(item => {
-    if (item.type === 'income') {
-      income += item.amount;
-    } else {
-      expenses += item.amount;
-    }
+  movements.filter(item => movementCurrency(item) === currency).forEach(item => {
+    if (item.type === 'income') income += Number(item.amount);
+    else if (item.type === 'expense') expenses += Number(item.amount);
   });
+  const balanceLabel = document.querySelector('.dash-balance .description');
+  if (balanceLabel) balanceLabel.textContent = 'Balance de movimientos · ' + currency;
 
   // REACCIONES SEGÚN LA SITUACIÓN FINANCIERA ♡
 
@@ -907,77 +1067,8 @@ document.getElementById('expense-percentage').textContent =
   }
   mainCurrencySelect.value = currency;
 
-  // HISTORIAL
-
-  const history = document.getElementById('history');
-
-  history.innerHTML = '';
-
-  if (movements.length === 0) {
-    history.textContent =
-      'Todavía no hay movimientos.';
-  }
-
-  
-  
-movements.slice().reverse().forEach(item => {
-    const row = document.createElement('div');
-    row.className = 'item';
-
-    const info = document.createElement('span');
-
-    const icon = document.createElement('strong');
-    icon.textContent = item.type === 'income' ? '＋ ' : '－ ';
-    icon.style.marginRight = '5px';
-
-    info.appendChild(icon);
-
-    const description = document.createElement('span');
-    description.textContent = item.description;
-    info.appendChild(description);
-
-    const category = document.createElement('small');
-    category.textContent = '📁 ' + (item.category || 'Sin categoría');
-    info.appendChild(category);
-
-    const date = document.createElement('small');
-    date.textContent = item.date;
-    info.appendChild(date);
-
-    const actions = document.createElement('div');
-
-    const value = document.createElement('strong');
-    value.textContent =
-      (item.type === 'income' ? '+ ' : '- ') +
-      money(item.amount);
-
-    value.className =
-      item.type === 'income' ? 'green' : 'red';
-
-    const deleteButton = document.createElement('button');
-    deleteButton.textContent = '🗑️';
-    deleteButton.className = 'delete-button';
-
-    deleteButton.onclick = () => {
-      if (!confirm('¿Querés eliminar este movimiento?')) return;
-
-      const index = movements.indexOf(item);
-
-      if (index !== -1) {
-        movements.splice(index, 1);
-      }
-
-      saveData();
-      render();
-    };
-
-    actions.append(value, deleteButton);
-    row.append(info, actions);
-
-    history.appendChild(row);
-});
-
-
+  refreshMovementFilters();
+  renderMovementHistory();
 
     renderGoals();
   renderProducts();
@@ -1012,7 +1103,7 @@ function addAccount() {
   if (
     balanceInput.value.trim() === '' ||
     !Number.isFinite(initialBalance) ||
-    initialBalance < 0
+    (editingAccountId === null && initialBalance < 0)
   ) {
     alert('Ingresa un saldo inicial válido.');
     return;
@@ -1032,10 +1123,14 @@ function addAccount() {
       return;
     }
 
+    const hasLinks = movements.some(item => item.accountId === account.id);
+    if (hasLinks && code !== (account.currency || 'ARS')) { alert('No puedes cambiar la moneda de una cuenta con movimientos asociados.'); return; }
+    const oldBalance = Number(account.balance) || 0;
+    const oldInitial = Number(account.initialBalance ?? oldBalance);
     account.name = name;
     account.type = type;
     account.currency = code;
-    account.initialBalance = initialBalance;
+    account.initialBalance = hasLinks ? roundMovementBalance(oldInitial + initialBalance - oldBalance, code) : initialBalance;
     account.balance = initialBalance;
     account.notes = notesInput.value.trim();
 
@@ -1058,6 +1153,8 @@ function addAccount() {
 
   saveData();
   renderAccounts();
+  refreshMovementFilters();
+  renderMovementHistory();
   closeAccountModal();
 
   editingAccountId = null;
@@ -1076,35 +1173,78 @@ function addAccount() {
 // VENTANA DE NUEVA CUENTA
 // =================================
 
-function openAccountModal() {
-  const modal = document.getElementById('account-modal');
-
-  if (modal) {
-    const editing = accounts.find(item => item.id === editingAccountId);
-    resetAccountCurrencyPicker(editing ? (editing.currency || 'ARS') : currency);
-    modal.hidden = false;
+// Recupera el formulario si una versión anterior del HTML lo dejó incompleto.
+function ensureAccountModal() {
+  const view = document.getElementById('accounts-view');
+  if (!view) return null;
+  let modal = document.getElementById('account-modal');
+  const required = ['account-name','account-type','account-currency-search','account-currency','account-balance','account-notes'];
+  if (!modal || !required.every(id => modal.querySelector('#' + id)) || !modal.querySelector('.account-modal-content h3')) {
+    modal?.remove();
+    accountCurrencyUI = null;
+    modal = document.createElement('div');
+    modal.id = 'account-modal';
+    modal.className = 'account-modal';
+    modal.hidden = true;
+    modal.innerHTML = `<div class="account-modal-content">
+      <button type="button" class="close-account-modal" aria-label="Cerrar" onclick="closeAccountModal()">×</button>
+      <h3>♡ Nueva cuenta</h3>
+      <label for="account-name">Nombre de la cuenta</label><input id="account-name" type="text" placeholder="Ej. Mi billetera">
+      <label for="account-type">Tipo de cuenta</label><select id="account-type"><option value="wallet">Billetera</option><option value="bank">Cuenta bancaria</option><option value="digital">Billetera virtual</option><option value="savings">Ahorros</option><option value="other">Otra</option></select>
+      <label for="account-currency-search">Moneda</label><input id="account-currency-search" type="search" placeholder="Buscar moneda..." autocomplete="off"><select id="account-currency" aria-label="Moneda"><option value="ARS">Peso argentino (ARS)</option></select>
+      <label for="account-balance">Saldo inicial</label><input id="account-balance" type="number" min="0" step="any" placeholder="0,00">
+      <label for="account-notes">Notas (opcional)</label><textarea id="account-notes" placeholder="Información adicional..."></textarea>
+      <button type="button" onclick="addAccount()">Guardar cuenta</button></div>`;
   }
+  if (modal.parentElement !== view) view.append(modal);
+  modal.classList.add('account-modal');
+  modal.setAttribute('role','dialog');
+  modal.setAttribute('aria-modal','true');
+  const title = modal.querySelector('h3');
+  title.id = title.id || 'account-modal-title';
+  modal.setAttribute('aria-labelledby',title.id);
+  const newButton = view.querySelector('.new-account-button');
+  if (newButton) {
+    newButton.type = 'button';
+    newButton.onclick = () => openAccountModal();
+  }
+  return modal;
 }
 
+function openAccountModal() {
+  const modal = ensureAccountModal();
+  if (!modal) return;
+  if (!modal.querySelector('#cdm-currency-picker') || !accountCurrencyUI) initializeCurrencyPickers();
+  const editing = accounts.find(item => item.id === editingAccountId);
+  resetAccountCurrencyPicker(editing ? (editing.currency || 'ARS') : currency);
+  const balanceField = document.getElementById('account-balance');
+  if (editing) balanceField.removeAttribute('min'); else balanceField.min = '0';
+  const balanceLabel = document.querySelector('label[for="account-balance"]');
+  if (balanceLabel) balanceLabel.textContent = editing ? 'Saldo actual (ajuste manual)' : 'Saldo inicial';
+  modal.hidden = false;
+  modal.style.setProperty('display','flex','important');
+  modal.style.setProperty('position','fixed');
+  modal.style.setProperty('inset','0');
+  modal.style.setProperty('z-index','10001');
+  modal.style.setProperty('visibility','visible');
+  modal.querySelector('.account-modal-content').scrollTop = 0;
+}
 
 function closeAccountModal() {
   const modal = document.getElementById('account-modal');
-
   if (modal) {
     modal.hidden = true;
+    modal.style.setProperty('display','none','important');
   }
-
   editingAccountId = null;
   resetAccountCurrencyPicker(currency);
-
-  document.getElementById('account-name').value = '';
-  document.getElementById('account-balance').value = '';
-  document.getElementById('account-notes').value = '';
-
-  document.querySelector('#account-modal h3').textContent =
-    '♡ Nueva cuenta';
+  for (const id of ['account-name','account-balance','account-notes']) {
+    const field = document.getElementById(id);
+    if (field) field.value = '';
+  }
+  const title = modal?.querySelector('h3');
+  if (title) title.textContent = '♡ Nueva cuenta';
 }
-
 
 
 // ======================================
@@ -1280,6 +1420,7 @@ async function initializeApp() {
   await loadDataFromCloud();
 }
 
+initializeMovementUI();
 initializeApp();
 // TOCAR EL AVISO PARA VER AL COMPAÑERO ♡
 
@@ -1379,6 +1520,9 @@ function showView(view) {
   
   if (menu) menu.classList.remove('open');
   if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  if (view === 'accounts') renderAccounts();
+  if (view === 'finance') document.getElementById('dash-history')?.scrollIntoView({block:'start',behavior:'smooth'});
+  if (view === 'home') window.scrollTo({top:0,behavior:'auto'});
 }
 
 // NAVEGACIÓN INFERIOR
@@ -1848,8 +1992,37 @@ function formatAccountMoney(amount, code) {
 }
 
 
+// La lista de cuentas debe estar fuera del modal y dentro de su propia vista.
+function ensureAccountList() {
+  const view = document.getElementById('accounts-view');
+  if (!view) return null;
+  let list = document.getElementById('accounts-list');
+  let wrapper = list?.closest('.accounts-list') || view.querySelector('.accounts-list');
+  if (!wrapper || wrapper === list) {
+    wrapper = document.createElement('div');
+    wrapper.className = 'accounts-list';
+  }
+  if (!wrapper.querySelector('h3')) {
+    const heading = document.createElement('h3');
+    heading.textContent = 'Mis cuentas registradas';
+    wrapper.prepend(heading);
+  }
+  if (!list) {
+    list = document.createElement('div');
+    list.id = 'accounts-list';
+  }
+  if (list.parentElement !== wrapper) wrapper.append(list);
+  if (wrapper.parentElement !== view) view.append(wrapper);
+  wrapper.hidden = false;
+  list.hidden = false;
+  wrapper.style.setProperty('display', 'block', 'important');
+  list.style.setProperty('display', 'grid', 'important');
+  return list;
+}
+
 function renderAccounts() {
-  const list = document.getElementById('accounts-list');
+  ensureAccountModal();
+  const list = ensureAccountList();
   const totals = document.getElementById('accounts-totals');
 
   if (!list || !totals) return;
@@ -1954,6 +2127,9 @@ function editAccount(id) {
     return;
   }
 
+  const form = ensureAccountModal();
+  if (!form) return;
+  if (!form.querySelector('#cdm-currency-picker') || !accountCurrencyUI) initializeCurrencyPickers();
   editingAccountId = id;
 
   document.getElementById('account-name').value = account.name || '';
@@ -1976,6 +2152,7 @@ function deleteAccount(id) {
     return;
   }
 
+  if (movements.some(item => item.accountId === id)) { alert('Esta cuenta tiene movimientos asociados. Primero desvincúlalos o elimínalos desde Finanzas.'); return; }
   const confirmation = confirm(
     `¿Estás seguro de que deseas eliminar la cuenta "${account.name}"? Esta acción no se puede deshacer.`
   );
@@ -1986,6 +2163,8 @@ function deleteAccount(id) {
 
   saveData();
   renderAccounts();
+  refreshMovementFilters();
+  renderMovementHistory();
 
   alert('La cuenta se eliminó correctamente.');
 }
