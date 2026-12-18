@@ -110,3 +110,41 @@
   #app-section #business-view .cdm-biz-product {transition: border-color .18s ease, box-shadow .18s ease;}
   #app-section #business-view .cdm-biz-product:hover {border-color: var(--primary-2); box-shadow: 0 4px 14px #0002;}
 }
+
+/* Business v2: clientes y cobros */
+#app-section .cdm-biz-fields [hidden]{display:none!important;}
+#app-section .cdm-biz-status{justify-self:end;display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;}
+#app-section .cdm-biz-status.paid{background:#e1f3e4;color:#245f3c;}
+#app-section .cdm-biz-status.partial{background:#ffedc8;color:#76510d;}
+#app-section .cdm-biz-status.pending{background:#f8dfe6;color:#8b2843;}
+#app-section .cdm-biz-client-list{display:grid;gap:12px;}
+#app-section .cdm-biz-client{display:grid;gap:10px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);overflow-wrap:anywhere;}
+#app-section .cdm-biz-client>div:first-child{display:grid;gap:5px;}
+#app-section .cdm-biz-client details,#app-section .cdm-biz-payment-details{font-size:13px;}
+#app-section .cdm-biz-client summary,#app-section .cdm-biz-payment-details summary{cursor:pointer;padding:5px 0;}
+#app-section .cdm-biz-payment-line{display:grid;gap:5px;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;}
+#app-section .cdm-biz-sale-detail{align-items:start;}
+#app-section .cdm-biz-sale-detail>div{flex:1 1 150px;}
+#app-section .cdm-biz-sale-detail .main-button{margin:4px 0 0;min-height:38px;}
+@media(max-width:600px){#app-section .cdm-biz-sale-detail>div+div{text-align:left;}#app-section .cdm-biz-status{justify-self:start;}}
+
+/* Ajustes del emprendimiento: reutiliza la paleta activa. */
+#app-section .cdm-biz-brand-logo{width:72px;height:72px;object-fit:contain;border-radius:14px;background:var(--soft);border:1px solid var(--line);flex:none;}
+#app-section .cdm-biz-brand-logo[hidden],#app-section .cdm-biz-logo-preview [hidden]{display:none!important;}
+#app-section .cdm-biz-head>div{flex:1;min-width:0;overflow-wrap:anywhere;}
+#app-section .cdm-biz-settings{display:grid;gap:14px;width:100%;max-width:660px;margin:0 auto;min-width:0;color:var(--ink);}
+#app-section .cdm-biz-settings label{display:grid;gap:6px;color:var(--ink);font-weight:600;}
+#app-section .cdm-biz-settings :is(input:not([type=checkbox]),select,textarea){width:100%;min-width:0;box-sizing:border-box;margin:0;padding:10px 12px;min-height:42px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;}
+#app-section .cdm-biz-settings textarea{resize:vertical;}
+#app-section .cdm-biz-logo-box{display:grid;justify-items:center;gap:10px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--soft);text-align:center;min-width:0;}
+#app-section .cdm-biz-logo-preview{width:100px;height:100px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);border-radius:50%;overflow:hidden;color:var(--ink);font-size:32px;}
+#app-section .cdm-biz-logo-preview img{width:100%;height:100%;object-fit:contain;}
+#app-section .cdm-biz-settings label.cdm-biz-setting-check{display:flex;align-items:center;gap:10px;}
+#app-section .cdm-biz-setting-check input[type=checkbox]{appearance:auto;width:18px;height:18px;min-height:0;margin:0;flex:none;accent-color:var(--primary);}
+#app-section .cdm-biz-custom-cats{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);min-width:0;}
+#app-section .cdm-biz-cat-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+#app-section .cdm-biz-cat-row input{flex:1 1 160px;}
+#app-section .cdm-biz-cat-chips{display:flex;flex-wrap:wrap;gap:8px;}
+#app-section .cdm-biz-cat-chip{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:4px 8px 4px 12px;max-width:100%;overflow-wrap:anywhere;background:var(--surface);}
+#app-section .cdm-biz-card .cdm-biz-cat-chip button{min-height:26px;padding:2px 8px;border:0;border-radius:50%;}
+#app-section .cdm-biz-settings .main-button{margin:0;}
