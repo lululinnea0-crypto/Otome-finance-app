@@ -1628,6 +1628,7 @@ document.getElementById('mood-notification')
 
 function showSurpriseMessage() {
   if (!selectedCharacter || !currentUserId || !profileAllows("surprises")) return;
+  if (window.cdmMemories?.maybeSurprise()) return;
 
   const messages = surpriseMessages[selectedCharacter];
 
