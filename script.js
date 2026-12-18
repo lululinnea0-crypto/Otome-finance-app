@@ -11,6 +11,7 @@ let products = [];
 let sales = [];
 let businessClients = [];
 let businessSettings = {};
+let debtRecords = [];
 let accounts = [];
 let editingAccountId = null;
 let editingProductIndex = null;
@@ -113,6 +114,7 @@ function getFinanceData() {
     sales,
     businessClients,
     businessSettings,
+    debtRecords,
     accounts,
     character: selectedCharacter,
     currency
@@ -209,6 +211,7 @@ async function loadDataFromCloud() {
       sales = [];
       businessClients = [];
       businessSettings = {};
+      debtRecords = [];
       accounts = [];
       selectedCharacter = null;
       currency = 'ARS';
@@ -218,6 +221,7 @@ async function loadDataFromCloud() {
     }
     
     const cloudData = data.data;
+    debtRecords = Array.isArray(cloudData.debtRecords) ? cloudData.debtRecords : [];
     businessClients = Array.isArray(cloudData.businessClients) ? cloudData.businessClients : [];
     businessSettings = cloudData.businessSettings && typeof cloudData.businessSettings === "object" && !Array.isArray(cloudData.businessSettings) ? cloudData.businessSettings : {};
     
@@ -306,6 +310,7 @@ async function signUp() {
       sales = [];
       businessClients = [];
       businessSettings = {};
+      debtRecords = [];
       accounts = [];
       selectedCharacter = null;
       currency = 'ARS';
@@ -434,6 +439,7 @@ document.getElementById('signout-button')
       sales = [];
       businessClients = [];
       businessSettings = {};
+      debtRecords = [];
       accounts = [];
       selectedCharacter = null;
       currency = 'ARS';
@@ -779,6 +785,7 @@ function refreshMovementCurrency() {
   movementField('movement-help').textContent = account ? `El saldo de ${account.name} se actualizará al guardar.` : 'Este movimiento se registrará sin modificar ninguna cuenta.';
 }
 function openMovementModal(item = null, type = 'expense') {
+  if (item?.debtPaymentId) { alert('Este movimiento se administra desde Deudas y créditos.'); return; }
   if (item?.businessPaymentId) { alert('Este cobro se administra desde CDM Business.'); return; }
   if (!movementUI || !currentUserId) return;
   editingMovement = item;
@@ -823,6 +830,7 @@ function addMovement(type) {
   saveData(); render();
 }
 function deleteMovement(item) {
+  if (item?.debtPaymentId) { alert('Para corregir este movimiento, entra en Deudas y créditos.'); return; }
   if (item?.businessPaymentId) { alert('Para corregir este cobro, entra en CDM Business.'); return; }
   const index = movements.indexOf(item);
   if (index === -1 || !currentUserId) return;
@@ -860,7 +868,7 @@ function renderMovementHistory() {
     const buttons=document.createElement('div'); buttons.className='movement-row-buttons';
     const edit=document.createElement('button'); edit.type='button'; edit.textContent='✎ Editar'; edit.onclick=()=>openMovementModal(item);
     const remove=document.createElement('button'); remove.type='button'; remove.textContent='Eliminar'; remove.onclick=()=>deleteMovement(item);
-    if (item.businessPaymentId) buttons.append(Object.assign(document.createElement('small'),{textContent:'Cobro de CDM Business'})); else buttons.append(edit,remove); actions.append(value,buttons); row.append(info,actions); history.append(row);
+    if (item.debtPaymentId) buttons.append(Object.assign(document.createElement('small'),{textContent:'Deudas y créditos'})); else if (item.businessPaymentId) buttons.append(Object.assign(document.createElement('small'),{textContent:'Cobro de CDM Business'})); else buttons.append(edit,remove); actions.append(value,buttons); row.append(info,actions); history.append(row);
   }
 }
 function refreshMovementFilters() {
