@@ -12,6 +12,26 @@ let sales = [];
 let businessClients = [];
 let businessSettings = {};
 let debtRecords = [];
+let profileSettings = {};
+// Nombre del perfil: solo se utiliza en los diálogos de la sesión actual.
+function companionProfileName() {
+  if (!currentUserId || typeof profileSettings.name !== 'string') return '';
+  return profileSettings.name.replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').trim().replace(/\s+/g, ' ').slice(0, 60);
+}
+function personalizeCompanionMessage(message) {
+  const name = companionProfileName();
+  if (!name || !message) return message;
+  // Conserva la puntuación de preguntas y exclamaciones.
+  const text = message.replace(/^[A-ZÁÉÍÓÚÜÑ](?=[a-záéíóúüñ])/, c => c.toLocaleLowerCase('es'));
+  return name + ', ' + text;
+}
+function personalizedGreeting(greeting) {
+  const name = companionProfileName();
+  return name ? greeting.replace('!', () => ', ' + name + '!') : greeting;
+}
+
+function profileDefaultCurrency(){return cdmCurrencies.has(profileSettings.defaultCurrency) ? profileSettings.defaultCurrency : currency;}
+function profileAllows(key){return profileSettings[key] !== false;}
 let accounts = [];
 let editingAccountId = null;
 let editingProductIndex = null;
@@ -83,6 +103,9 @@ const celebrationMessages = {
 let selectedCharacter = null;
 let currency = 'ARS';
 let currentUserId = null;
+// La marca de URL solo bloquea la entrada normal; no autoriza el cambio.
+let passwordRecoveryPending = new URLSearchParams(location.search).get('cdm_recovery') === '1' || new URLSearchParams(location.hash.slice(1)).get('type') === 'recovery';
+let passwordRecoveryUserId = null;
 
 
 // ======================================
@@ -90,6 +113,15 @@ let currentUserId = null;
 // ======================================
 
 function showScreen(screen) {
+  if (passwordRecoveryPending) screen = 'reset';
+  for (const [id, name] of [['recovery-section', 'recovery'], ['reset-password-section', 'reset']]) {
+    const section = document.getElementById(id);
+    if (section) {
+      section.hidden = screen !== name;
+      if (screen === name) section.style.removeProperty('display');
+      else section.style.display = 'none';
+    }
+  }
   if (screen !== 'app' && typeof movementUI !== 'undefined' && movementUI?.dialog.open) movementUI.dialog.close();
   document.getElementById('auth-section').hidden =
     screen !== 'auth';
@@ -115,6 +147,7 @@ function getFinanceData() {
     businessClients,
     businessSettings,
     debtRecords,
+    profileSettings,
     accounts,
     character: selectedCharacter,
     currency
@@ -182,10 +215,12 @@ async function saveDataToCloud(financeData) {
 // ======================================
 
 async function loadDataFromCloud() {
+  if (passwordRecoveryPending) return;
   try {
     const { data: { session }, error: sessionError } =
     await window.supabaseClient.auth.getSession();
     
+    if (passwordRecoveryPending) return;
     if (sessionError) throw sessionError;
     
     if (!session) {
@@ -202,6 +237,7 @@ async function loadDataFromCloud() {
       .eq('user_id', currentUserId)
       .maybeSingle();
     
+    if (passwordRecoveryPending) return;
     if (error) throw error;
     
     if (!data || !data.data) {
@@ -212,6 +248,7 @@ async function loadDataFromCloud() {
       businessClients = [];
       businessSettings = {};
       debtRecords = [];
+      profileSettings = {};
       accounts = [];
       selectedCharacter = null;
       currency = 'ARS';
@@ -221,6 +258,7 @@ async function loadDataFromCloud() {
     }
     
     const cloudData = data.data;
+    profileSettings = cloudData.profileSettings && typeof cloudData.profileSettings === "object" && !Array.isArray(cloudData.profileSettings) ? cloudData.profileSettings : {};
     debtRecords = Array.isArray(cloudData.debtRecords) ? cloudData.debtRecords : [];
     businessClients = Array.isArray(cloudData.businessClients) ? cloudData.businessClients : [];
     businessSettings = cloudData.businessSettings && typeof cloudData.businessSettings === "object" && !Array.isArray(cloudData.businessSettings) ? cloudData.businessSettings : {};
@@ -311,6 +349,7 @@ async function signUp() {
       businessClients = [];
       businessSettings = {};
       debtRecords = [];
+      profileSettings = {};
       accounts = [];
       selectedCharacter = null;
       currency = 'ARS';
@@ -440,6 +479,7 @@ document.getElementById('signout-button')
       businessClients = [];
       businessSettings = {};
       debtRecords = [];
+      profileSettings = {};
       accounts = [];
       selectedCharacter = null;
       currency = 'ARS';
@@ -799,8 +839,8 @@ function openMovementModal(item = null, type = 'expense') {
   movementField('movement-date').value = item ? movementISO(item.date) : movementToday();
   setMovementOptions(movementField('movement-account'), movementAccountsOptions('Sin cuenta asociada'), item?.accountId == null ? '' : String(item.accountId));
   for (const a of accounts) rememberCurrency(a.currency || 'ARS');
-  rememberCurrency(item ? movementCurrency(item) : currency);
-  fillCurrencySelect(movementField('movement-currency'), '', item ? movementCurrency(item) : currency);
+  rememberCurrency(item ? movementCurrency(item) : profileDefaultCurrency());
+  fillCurrencySelect(movementField('movement-currency'), '', item ? movementCurrency(item) : profileDefaultCurrency());
   refreshMovementCurrency();
   movementField('movement-error').textContent = '';
   if (!movementUI.dialog.open) movementUI.dialog.showModal();
@@ -981,7 +1021,7 @@ const companions = {
     }
 
     document.getElementById('companion-message').textContent =
-      greeting + ' ' + companion.message;
+      personalizedGreeting(greeting) + ' ' + companion.message;
 
   }
 
@@ -1042,7 +1082,7 @@ if (companion) {
   }
   
   document.getElementById('companion-message').textContent =
-    greeting + ' ' + characterMessage;
+    personalizedGreeting(greeting) + ' ' + characterMessage;
 }
 
 document.getElementById('balance').textContent =
@@ -1238,7 +1278,7 @@ function openAccountModal() {
   if (!modal) return;
   if (!modal.querySelector('#cdm-currency-picker') || !accountCurrencyUI) initializeCurrencyPickers();
   const editing = accounts.find(item => item.id === editingAccountId);
-  resetAccountCurrencyPicker(editing ? (editing.currency || 'ARS') : currency);
+  resetAccountCurrencyPicker(editing ? (editing.currency || 'ARS') : profileDefaultCurrency());
   const balanceField = document.getElementById('account-balance');
   if (editing) balanceField.removeAttribute('min'); else balanceField.min = '0';
   const balanceLabel = document.querySelector('label[for="account-balance"]');
@@ -1401,7 +1441,7 @@ button.onclick = () => {
       celebration.image;
 
     document.getElementById('companion-message').textContent =
-      celebration.message;
+      personalizeCompanionMessage(celebration.message);
       // NOTIFICACIÓN DE OBJETIVO COMPLETADO ♡
 
 const notificationIcon =
@@ -1430,6 +1470,131 @@ document.getElementById('mood-notification').hidden = false;
 // INICIAR APLICACIÓN
 // ======================================
 
+// ======================================
+// RECUPERACIÓN DE CONTRASEÑA (SUPABASE V2)
+// ======================================
+function initializePasswordRecovery() {
+  const $ = id => document.getElementById(id);
+  const auth = window.supabaseClient?.auth;
+  const forgot = $('forgot-password-btn');
+  const send = $('send-recovery-btn');
+  const back = $('back-to-login-btn');
+  const save = $('save-password-btn');
+  if (!forgot || !send || !back || !save || !auth) return;
+  const resetMessage = $('reset-password-message');
+  const email = $('recovery-email');
+  const recoveryMessage = $('recovery-message');
+  const cancel = document.createElement('button');
+  cancel.type = 'button';
+  cancel.className = 'main-button secondary auth-secondary';
+  cancel.textContent = 'Volver al inicio de sesión';
+  save.insertAdjacentElement('afterend', cancel);
+  let busy = false;
+  let changed = false;
+  const openRequest = () => {
+    email.value = $('auth-email').value.trim();
+    recoveryMessage.textContent = '';
+    showScreen('recovery');
+    email.focus();
+  };
+  forgot.addEventListener('click', openRequest);
+  back.addEventListener('click', () => {
+    $('auth-email').value = email.value.trim();
+    recoveryMessage.textContent = '';
+    showScreen('auth');
+  });
+  send.addEventListener('click', async () => {
+    if (busy) return;
+    email.value = email.value.trim();
+    if (!email.value || !email.checkValidity()) {
+      recoveryMessage.textContent = 'Ingresa un correo electrónico válido.';
+      return;
+    }
+    if (!['http:', 'https:'].includes(location.protocol)) {
+      recoveryMessage.textContent = 'Abre CDM Finance desde Live Server o desde su sitio web.';
+      return;
+    }
+    busy = true; send.disabled = true; back.disabled = true;
+    recoveryMessage.textContent = 'Enviando enlace... ♡';
+    try {
+      const redirect = new URL(location.origin + location.pathname);
+      redirect.searchParams.set('cdm_recovery', '1');
+      const { error } = await auth.resetPasswordForEmail(email.value, { redirectTo: redirect.href });
+      if (error) throw error;
+      recoveryMessage.textContent = 'Si existe una cuenta con ese correo, recibirás un enlace. Revisa también el correo no deseado. ♡';
+    } catch (error) {
+      recoveryMessage.textContent = error?.status === 429 ? 'Se alcanzó el límite de envíos. Inténtalo más tarde.' : 'No se pudo enviar el enlace. Revisa tu conexión e inténtalo nuevamente.';
+    } finally { busy = false; send.disabled = false; back.disabled = false; }
+  });
+  function showRecovery(session) {
+    passwordRecoveryPending = true;
+    passwordRecoveryUserId = session?.user?.id || null;
+    currentUserId = null;
+    changed = false;
+    save.disabled = !passwordRecoveryUserId;
+    $('new-password').value = $('confirm-new-password').value = '';
+    resetMessage.textContent = passwordRecoveryUserId ? 'Elige una contraseña de al menos 8 caracteres. ♡' : 'No se pudo validar el enlace. Solicita uno nuevo.';
+    showScreen('reset');
+  }
+  // No se invocan métodos async de Auth dentro del callback para evitar bloqueos.
+  auth.onAuthStateChange((event, session) => {
+    if (event === 'PASSWORD_RECOVERY') showRecovery(session);
+    if (event === 'SIGNED_OUT' && passwordRecoveryPending) {
+      passwordRecoveryUserId = null;
+      save.disabled = true;
+    }
+  });
+  if (passwordRecoveryPending) {
+    save.disabled = true;
+    resetMessage.textContent = 'Verificando el enlace...';
+    showScreen('reset');
+    setTimeout(() => {
+      if (passwordRecoveryPending && !passwordRecoveryUserId && !changed) resetMessage.textContent = 'No se pudo validar el enlace. Si caducó o ya se utilizó, solicita uno nuevo.';
+    }, 4000);
+  }
+  async function returnToLogin(success) {
+    // Cerrar la sesión de recuperación antes de mostrar el inicio de sesión.
+    const { error } = await auth.signOut({ scope: 'local' });
+    if (error) throw error;
+    passwordRecoveryPending = false; passwordRecoveryUserId = null;
+    currentUserId = null;
+    const url = new URL(location.href);
+    url.searchParams.delete('cdm_recovery');
+    url.searchParams.delete('code');
+    for (const key of ['error','error_code','error_description','type','token_hash']) url.searchParams.delete(key);
+    url.hash = '';
+    history.replaceState(null, '', url.href);
+    $('new-password').value = $('confirm-new-password').value = $('auth-password').value = '';
+    $('auth-message').textContent = success ? '¡Contraseña actualizada! Inicia sesión con tu nueva contraseña. ♡' : '';
+    showScreen('auth');
+  }
+  cancel.addEventListener('click', async () => {
+    if (busy) return;
+    busy = true; cancel.disabled = true; save.disabled = true;
+    try { await returnToLogin(changed); }
+    catch (_) { resetMessage.textContent = 'No se pudo cerrar la sesión. Inténtalo nuevamente.'; }
+    finally { busy = false; cancel.disabled = false; save.disabled = changed || !passwordRecoveryUserId; }
+  });
+  save.addEventListener('click', async () => {
+    if (busy || changed || !passwordRecoveryUserId || !passwordRecoveryPending) return;
+    const password = $('new-password').value;
+    if (password.length < 8) { resetMessage.textContent = 'La contraseña debe tener al menos 8 caracteres.'; return; }
+    if (password !== $('confirm-new-password').value) { resetMessage.textContent = 'Las contraseñas no coinciden.'; return; }
+    busy = true; save.disabled = true; cancel.disabled = true;
+    try {
+      const { data, error } = await auth.getSession();
+      if (error || data?.session?.user?.id !== passwordRecoveryUserId) throw new Error('Sesión de recuperación no válida. Solicita otro enlace.');
+      const result = await auth.updateUser({ password });
+      if (result.error) throw result.error;
+      changed = true;
+      $('new-password').value = $('confirm-new-password').value = '';
+      await returnToLogin(true);
+    } catch (error) {
+      resetMessage.textContent = changed ? 'Contraseña actualizada. Pulsa Volver al inicio de sesión para cerrar la sesión de recuperación.' : 'No se pudo actualizar la contraseña: ' + (error?.message || 'Inténtalo nuevamente.');
+    } finally { busy = false; cancel.disabled = false; save.disabled = changed || !passwordRecoveryUserId; }
+  });
+}
+
 async function initializeApp() {
   showScreen('auth');
 
@@ -1439,7 +1604,8 @@ async function initializeApp() {
     return;
   }
 
-  await loadDataFromCloud();
+  initializePasswordRecovery();
+  if (!passwordRecoveryPending) await loadDataFromCloud();
 }
 
 initializeMovementUI();
@@ -1461,7 +1627,7 @@ document.getElementById('mood-notification')
   // MENSAJES SORPRESA AUTOMÁTICOS ♡
 
 function showSurpriseMessage() {
-  if (!selectedCharacter || !currentUserId) return;
+  if (!selectedCharacter || !currentUserId || !profileAllows("surprises")) return;
 
   const messages = surpriseMessages[selectedCharacter];
 
@@ -1481,7 +1647,7 @@ function showSurpriseMessage() {
   previousSurpriseMessage = message;
 
   document.getElementById('companion-message').textContent =
-    message;
+    personalizeCompanionMessage(message);
 
   document.getElementById('mood-notification-icon').textContent = '💌';
 
@@ -1951,7 +2117,7 @@ function confirmProductSale() {
     selectedCharacter;
   
   document.getElementById('sale-character-message').textContent =
-    companion.message;
+    personalizeCompanionMessage(companion.message);
   
   document.getElementById('sale-success-profit').textContent =
     money(profit);
