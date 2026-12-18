@@ -1,0 +1,112 @@
+/* CDM Finance — Business, con las variables de los seis temas. */
+#app-section #business-view .cdm-biz-legacy[hidden]{display:none!important;}
+#app-section #business-view .cdm-biz{display:grid;gap:14px;min-width:0;text-align:left;}
+#app-section .cdm-biz :is(h2,h3,h4,p){margin:0;}
+#app-section .cdm-biz :is(h3,h4){color:var(--ink);}
+#app-section .cdm-biz-banner{display:flex;align-items:center;gap:18px;min-height:148px;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:10px 18px 0;background:var(--banner-art) center/cover,var(--surface);}
+#app-section .cdm-biz-portrait{width:clamp(70px,25%,190px);height:145px;object-fit:contain;object-position:bottom;align-self:flex-end;}
+#app-section .cdm-biz-bubble{flex:1;min-width:0;margin-bottom:10px;padding:15px;border-radius:14px;border:1px solid var(--line);color:var(--ink);background:var(--surface);}
+#app-section .cdm-biz-bubble strong{font-size:23px;}#app-section .cdm-biz-bubble p{margin-top:6px;}
+#app-section .cdm-biz-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}#app-section .cdm-biz-head h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px;}
+#app-section .cdm-biz-tabs,#app-section .cdm-biz-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+#app-section .cdm-biz :is(.cdm-biz-tabs,.cdm-biz-actions,.cdm-biz-card) button:not(.main-button),#app-section .cdm-biz-dialog button.cdm-biz-secondary{width:auto;min-height:38px;margin:0;padding:8px 13px;border-radius:9px;background:var(--soft);color:var(--ink);border:1px solid var(--line);font-weight:600;cursor:pointer;}
+#app-section .cdm-biz-tabs button{flex:1 1 105px;}#app-section .cdm-biz-tabs button.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+#app-section .cdm-biz-tools{display:flex;align-items:end;flex-wrap:wrap;gap:12px;}#app-section .cdm-biz-tools label{display:grid;gap:5px;flex:1 1 200px;max-width:350px;}#app-section .cdm-biz-tools select{margin:0;width:100%;min-height:42px;}#app-section .cdm-biz-tools p{flex:1 1 200px;}
+#app-section .cdm-biz-panel{display:grid;gap:14px;min-width:0;}#app-section .cdm-biz-main-actions{justify-content:flex-end;}
+#app-section .cdm-biz-actions .main-button{width:auto;margin:0;min-height:38px;padding:9px 15px;}
+#app-section .cdm-biz-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}#app-section .cdm-biz-kpi{display:grid;gap:6px;align-content:start;}#app-section .cdm-biz-kpi strong{font-size:clamp(16px,2vw,24px);overflow-wrap:anywhere;}
+#app-section .cdm-biz-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;}
+#app-section .cdm-biz-card{display:grid;align-content:start;gap:12px;min-width:0;}
+#app-section .cdm-biz-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;}
+#app-section .cdm-biz-product{display:grid;gap:10px;min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:10px;}
+#app-section .cdm-biz-art{height:110px;display:grid;place-items:center;border-radius:9px;overflow:hidden;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-size:40px;}#app-section .cdm-biz-art img{width:100%;height:100%;object-fit:contain;background:var(--surface);}
+#app-section .cdm-biz-info{display:grid;gap:6px;overflow-wrap:anywhere;}#app-section .cdm-biz-info h4{font-size:15px;}#app-section .cdm-biz-low{color:var(--negative);font-weight:700;}
+#app-section .cdm-biz-sale{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);min-width:0;}#app-section .cdm-biz-sale>div{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere;}#app-section .cdm-biz-sale>div+div{text-align:right;}
+#app-section .cdm-biz-bar-row{display:grid;gap:5px;}#app-section .cdm-biz-bar-row>div:first-child{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;}
+#app-section .cdm-biz-track{height:10px;border-radius:20px;overflow:hidden;background:var(--soft);}#app-section .cdm-biz-track span{display:block;height:100%;border-radius:20px;background:var(--primary-2);}#app-section .cdm-biz-track span.profit{background:var(--positive);}#app-section .cdm-biz-track span.loss{background:var(--negative);}
+#app-section .cdm-biz-ring{width:138px;height:138px;border-radius:50%;display:grid;place-items:center;margin:2px auto;}#app-section .cdm-biz-ring>div{width:96px;height:96px;border-radius:50%;background:var(--surface);display:grid;place-content:center;text-align:center;gap:5px;}
+#app-section .cdm-biz-legend{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:13px;}#app-section .cdm-biz-legend>span:first-child{width:10px;height:10px;border-radius:3px;}
+#app-section .cdm-biz-dialog{position:fixed;inset:0;margin:auto;width:min(92vw,510px);max-height:88vh;max-height:88dvh;overflow:auto;border:1px solid var(--line);border-radius:18px;padding:0;background:var(--surface);color:var(--ink);box-sizing:border-box;}
+#app-section .cdm-biz-dialog:not([open]){display:none!important;}#app-section .cdm-biz-dialog::backdrop{background:#160d2490;}#app-section .cdm-biz-form{display:grid;gap:10px;padding:17px;box-sizing:border-box;}
+#app-section .cdm-biz-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:-17px;background:var(--surface);z-index:1;padding:10px 0;}#app-section .cdm-biz-dialog-head h2{font-size:20px;margin:0;}#app-section .cdm-biz-dialog-head button{width:35px;height:35px;min-height:0;margin:0;padding:0;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:9px;font-size:20px;}
+#app-section .cdm-biz-fields{display:grid;gap:10px;}#app-section .cdm-biz-fields label{display:grid;gap:5px;font-size:13px;font-weight:600;}#app-section .cdm-biz-fields :is(input,select){width:100%;min-height:42px;margin:0;box-sizing:border-box;}#app-section .cdm-biz-fields input[type=file]{font-size:12px;padding:8px;}#app-section .cdm-biz-form>.main-button{margin:0;}#app-section .cdm-biz-form p{margin:0;}#app-section .cdm-biz button:disabled{opacity:.5;cursor:not-allowed;}
+@media(max-width:850px){#app-section .cdm-biz-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){#app-section .cdm-biz-two{grid-template-columns:1fr;}#app-section .cdm-biz-banner{gap:9px;padding:8px 9px 0;}#app-section .cdm-biz-portrait{height:110px;}#app-section .cdm-biz-bubble{padding:10px;}#app-section .cdm-biz-bubble strong{font-size:18px;}#app-section .cdm-biz-products{grid-template-columns:repeat(2,minmax(0,1fr));}#app-section .cdm-biz-product{padding:7px;}#app-section .cdm-biz-sale{flex-wrap:wrap;}#app-section .cdm-biz-main-actions .main-button{flex:1;}}
+@media(max-width:380px){#app-section .cdm-biz-products{grid-template-columns:1fr;}}
+
+/* Catálogo v2 — tamaño constante y fotografías completas. */
+#app-section #business-view .cdm-biz-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 290px));
+  justify-content: start;
+  align-items: stretch;
+  gap: 16px;
+}
+#app-section #business-view .cdm-biz-product {
+  width: 100%;
+  box-sizing: border-box;
+  grid-template-rows: auto 1fr;
+  padding: 12px;
+  gap: 12px;
+  border-radius: 16px;
+}
+#app-section #business-view .cdm-biz-art {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-sizing: border-box;
+}
+#app-section #business-view .cdm-biz-art img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+  object-position: center;
+  background: var(--surface);
+}
+#app-section #business-view .cdm-biz-info {
+  grid-template-rows: auto;
+  align-content: start;
+  gap: 7px;
+}
+#app-section #business-view .cdm-biz-info h4 {font-size: 17px; line-height: 1.3;}
+#app-section #business-view .cdm-biz-info > strong {font-size: 18px; color: var(--ink);}
+#app-section #business-view .cdm-biz-info .cdm-biz-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 5px;
+}
+#app-section #business-view .cdm-biz-info .cdm-biz-actions button {
+  width: 100%; min-width: 0; min-height: 38px;
+  padding: 7px 3px; margin: 0; font-size: 12px;
+  white-space: normal; overflow-wrap: anywhere;
+}
+#app-section #business-view .cdm-biz-products > p {grid-column: 1 / -1;}
+@media (max-width: 600px) {
+  #app-section #business-view .cdm-biz-products {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 280px));
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #app-section #business-view .cdm-biz-product {transition: border-color .18s ease, box-shadow .18s ease;}
+  #app-section #business-view .cdm-biz-product:hover {border-color: var(--primary-2); box-shadow: 0 4px 14px #0002;}
+}
