@@ -1,8 +1,27 @@
 
 // OTOME FINANCE - NOTIFICACIONES ♡
 
-const VAPID_PUBLIC_KEY =
+// CLAVES VAPID DE PRODUCCIÓN Y DESARROLLO
+
+const VAPID_PROD_KEY =
   'BGRdvX8ZpFFcEJ6sdb6DOHDX3GfZaHIUFQjfuxEYtgE-vPFOQW-yrmEHuWrQbOPADPqQKjVqXhDd5Q3AtxPaD2Y';
+
+const VAPID_DEV_KEY =
+  'BF9rpssucWWfmQ6zC-IYhardGxVuHpCJLMlOwV5sUUXJ2mAym4Qv9AC1wSfPdRyrvVK6orklTz4ark4lX9Jow1U';
+
+function getVapidPublicKey() {
+  const url = window.supabaseClient.supabaseUrl;
+
+  if (url === DEV_URL) {
+    return VAPID_DEV_KEY;
+  }
+
+  if (url === PROD_URL) {
+    return VAPID_PROD_KEY;
+  }
+
+  throw new Error('Entorno de Supabase desconocido.');
+}
 
 function urlBase64ToUint8Array(base64String) {
   const padding = '='.repeat((4 - base64String.length % 4) % 4);
@@ -39,16 +58,50 @@ async function activateOtomeNotifications() {
 
     const registration = await navigator.serviceWorker.ready;
 
-    let subscription =
-      await registration.pushManager.getSubscription();
+   const publicKey = getVapidPublicKey();
+const newKey = urlBase64ToUint8Array(publicKey);
 
-    if (!subscription) {
-      subscription = await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey:
-          urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
-      });
+if (newKey.length !== 65 || newKey[0] !== 4) {
+  throw new Error('Clave pública VAPID inválida.');
+}
+
+let subscription =
+  await registration.pushManager.getSubscription();
+
+if (subscription) {
+  const oldKey = new Uint8Array(
+    subscription.options.applicationServerKey || []
+  );
+
+  const sameKey =
+    oldKey.length === newKey.length &&
+    oldKey.every((value, index) => value === newKey[index]);
+
+  if (!sameKey) {
+    const oldEndpoint = subscription.endpoint;
+
+    if (!(await subscription.unsubscribe())) {
+      throw new Error('No se pudo renovar la suscripción.');
     }
+
+    const { error } = await window.supabaseClient
+      .from('push_subscriptions')
+      .delete()
+      .eq('user_id', session.user.id)
+      .eq('endpoint', oldEndpoint);
+
+    if (error) throw error;
+
+    subscription = null;
+  }
+}
+
+if (!subscription) {
+  subscription = await registration.pushManager.subscribe({
+    userVisibleOnly: true,
+    applicationServerKey: newKey
+  });
+}
 
     const { error } = await window.supabaseClient
       .from('push_subscriptions')
