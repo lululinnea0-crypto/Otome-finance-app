@@ -1,171 +1,184 @@
-/* CDM Finance — sistema visual completo de las seis temáticas.
-   Reemplaza themes.css. No requiere parches anteriores. */
-#app-section {
-  --primary: #9c4679; --primary-2: #c77da7; --ink: #58334e; --muted-theme: #78536c;
-  --page: #faeaf3; --surface: #fff9fc; --soft: #f5deec; --line: #dcb7cf;
-  --sidebar: #713857; --sidebar-2: #a65e8c; --on-sidebar: #fff;
-  --background-art: linear-gradient(135deg,#fff4f9,#eed4e8); --banner-art: linear-gradient(110deg,#a65e8c,#eed4e8);
-  --balance-art: none; --accent: #f1d6a6;
+/* Serevathia Finance — seis temáticas originales.
+   Los identificadores antiguos son claves de compatibilidad, no nombres visibles.
+   Fondos CSS: no requieren archivos gráficos adicionales. */
+#app-section, #app-section[data-theme="default"] {
+  --primary: #93486D;
+  --primary-2: #B57291;
+  --ink: #49303C;
+  --muted-theme: #715361;
+  --page: #F7EDE5;
+  --surface: #FFFAF5;
+  --soft: #F2E3E1;
+  --line: #D9BFC6;
+  --sidebar: #553345;
+  --sidebar-2: #804B64;
+  --accent: #B38852;
+  --button-end: #864363;
+  --on-sidebar: #fff;
+  --positive: #216644; --negative: #A12448;
+  color-scheme: light;
+  --background-art: radial-gradient(ellipse at 90% 0%, #EBD2D5, transparent 60%), linear-gradient(145deg, #F7EDE5, #F6E4DD);
+  --banner-art: repeating-linear-gradient(135deg, transparent 0 45px, rgba(255,255,255,.055) 45px 46px), radial-gradient(ellipse at 25% 25%, #DDB7B9, transparent 65%), linear-gradient(115deg, #784761, #DDB7B9);
+  --balance-art: none; --decor-left: none; --decor-right: none;
+  --theme-symbol: "♡";
 }
+
 #app-section[data-theme="nathaniel"] {
-  --primary:#315797; --primary-2:#729bdd; --ink:#233c69; --muted-theme:#4c6185;
-  --page:#e5edfa; --surface:#f9fbff; --soft:#dbe8fb; --line:#aabfe0;
-  --sidebar:#233e70; --sidebar-2:#4777ae; --on-sidebar:#fff;
-  --background-art:url("assets/themes/nathaniel/background.webp"); --banner-art:url("assets/themes/nathaniel/banner.webp");
-  --balance-art:url("assets/themes/nathaniel/books.png"); --accent:#f1d6a6;
-}
-#app-section[data-theme="castiel"] {
-  --primary:#ad344b; --primary-2:#d86c79; --ink:#fce8ed; --muted-theme:#e3b8c2;
-  --page:#302329; --surface:#443039; --soft:#593740; --line:#8c505d;
-  --sidebar:#251a20; --sidebar-2:#8e293e; --on-sidebar:#fff;
-  --background-art:radial-gradient(ellipse at 85% 0%,#723043,transparent 65%),linear-gradient(135deg,#241c24,#4a252f);
-  --banner-art:linear-gradient(125deg,#351f2c,#a23244); --accent:#f2b5c2;
-}
-#app-section[data-theme="lysandro"] {
-  --primary:#176e64; --primary-2:#359b88; --ink:#204b46; --muted-theme:#486e65;
-  --page:#e1f1eb; --surface:#f7fbf9; --soft:#d5eae3; --line:#a5ccc1;
-  --sidebar:#20554e; --sidebar-2:#3c8174; --on-sidebar:#fff;
-  --background-art:radial-gradient(ellipse at 100% 0%,#9acfc0,transparent 70%),linear-gradient(135deg,#f4f7f3,#d4ebe4);
-  --banner-art:linear-gradient(120deg,#20554e,#9acfc0); --accent:#d8dedf;
-}
-#app-section[data-theme="kentin"] {
-  --primary:#38714e; --primary-2:#83bc91; --ink:#344d36; --muted-theme:#536c54;
-  --page:#e8efdf; --surface:#fff8eb; --soft:#e1ecd8; --line:#b8cba9;
-  --sidebar:#345e42; --sidebar-2:#619367; --on-sidebar:#fff;
-  --background-art:radial-gradient(ellipse at 100% 5%,#c8e3c6,transparent 65%),linear-gradient(135deg,#fff0d9,#dcebd7);
-  --banner-art:linear-gradient(120deg,#527c53,#dcc7a6); --accent:#d4a679;
-}
-#app-section[data-theme="armin"] {
-  --primary:#7950b2; --primary-2:#b291e6; --ink:#f1eafa; --muted-theme:#d0c1e5;
-  --page:#242334; --surface:#38304f; --soft:#4c3e66; --line:#7965a0;
-  --sidebar:#252038; --sidebar-2:#604491; --on-sidebar:#fff;
-  --background-art:radial-gradient(ellipse at 80% 10%,#664a9b,transparent 65%),linear-gradient(135deg,#242334,#392b51);
-  --banner-art:linear-gradient(120deg,#29223e,#7045a5); --accent:#ccb5ef;
+  --primary: #8E3446;
+  --primary-2: #B86A60;
+  --ink: #492B29;
+  --muted-theme: #73564D;
+  --page: #F6EBDD;
+  --surface: #FFFAF0;
+  --soft: #F1DFCC;
+  --line: #DEC2A2;
+  --sidebar: #582733;
+  --sidebar-2: #873B47;
+  --accent: #B98939;
+  --button-end: #873748;
+  --on-sidebar: #fff;
+  --positive: #216644; --negative: #A12448;
+  color-scheme: light;
+  --background-art: radial-gradient(ellipse at 90% 0%, #EED3A7, transparent 60%), linear-gradient(145deg, #F6EBDD, #F3E2D1);
+  --banner-art: repeating-linear-gradient(135deg, transparent 0 45px, rgba(255,255,255,.055) 45px 46px), radial-gradient(ellipse at 25% 25%, #C58D49, transparent 65%), linear-gradient(115deg, #652735, #C58D49);
+  --balance-art: none; --decor-left: none; --decor-right: none;
+  --theme-symbol: "☀";
 }
 
 #app-section[data-theme="castiel"] {
-  --background-art: linear-gradient(#24121a26,#24121a26), url("assets/themes/castiel/background.webp");
-  --banner-art: url("assets/themes/castiel/banner.webp");
-  --balance-art: url("assets/themes/castiel/guitar.png");
-  --decor-left: url("assets/themes/castiel/headphones.png");
-  --decor-right: url("assets/themes/castiel/pick.png");
+  --primary: #786780;
+  --primary-2: #A292B1;
+  --ink: #F2EDF4;
+  --muted-theme: #C5BFCB;
+  --page: #1F222A;
+  --surface: #2D303A;
+  --soft: #393B47;
+  --line: #606170;
+  --sidebar: #1A1C23;
+  --sidebar-2: #3C3D4A;
+  --accent: #C9C7D5;
+  --button-end: #695770;
+  --on-sidebar: #fff;
+  --positive: #A9E7BD; --negative: #FFB5C3;
+  color-scheme: dark;
+  --background-art: radial-gradient(ellipse at 90% 0%, #45404F, transparent 60%), linear-gradient(145deg, #1F222A, #282A35);
+  --banner-art: repeating-linear-gradient(135deg, transparent 0 45px, rgba(255,255,255,.055) 45px 46px), radial-gradient(ellipse at 25% 25%, #5B566C, transparent 65%), linear-gradient(115deg, #1B1E27, #5B566C);
+  --balance-art: none; --decor-left: none; --decor-right: none;
+  --theme-symbol: "☾";
 }
 
 #app-section[data-theme="lysandro"] {
-  --background-art: url("assets/themes/lysandro/background.webp");
-  --banner-art: url("assets/themes/lysandro/banner.webp");
-  --balance-art: url("assets/themes/lysandro/notebook.png");
-  --decor-left: url("assets/themes/lysandro/feather.png");
-  --decor-right: url("assets/themes/lysandro/roses.png");
+  --primary: #376B60;
+  --primary-2: #729C8E;
+  --ink: #25433E;
+  --muted-theme: #4E6A64;
+  --page: #EAF1EB;
+  --surface: #F8FCF8;
+  --soft: #DDEBE3;
+  --line: #B6CFC2;
+  --sidebar: #274A43;
+  --sidebar-2: #4E796D;
+  --accent: #77988D;
+  --button-end: #386A60;
+  --on-sidebar: #fff;
+  --positive: #216644; --negative: #A12448;
+  color-scheme: light;
+  --background-art: radial-gradient(ellipse at 90% 0%, #C8DED5, transparent 60%), linear-gradient(145deg, #EAF1EB, #E3ECE8);
+  --banner-art: repeating-linear-gradient(135deg, transparent 0 45px, rgba(255,255,255,.055) 45px 46px), radial-gradient(ellipse at 25% 25%, #ADC6BB, transparent 65%), linear-gradient(115deg, #34574E, #ADC6BB);
+  --balance-art: none; --decor-left: none; --decor-right: none;
+  --theme-symbol: "☽";
 }
 
 #app-section[data-theme="kentin"] {
-  --primary: #55663f;
-  --primary-2: #81945c;
-  --ink: #354331;
-  --muted-theme: #536047;
-  --page: #e6e9d0;
-  --surface: #fff8eb;
-  --soft: #e6e9d2;
-  --line: #b8bf9a;
-  --sidebar: #354331;
-  --sidebar-2: #68794d;
-  --on-sidebar: #ffffff;
-  --accent: #c39a72;
-  --background-art: url("assets/themes/kentin/background.webp");
-  --banner-art: url("assets/themes/kentin/banner.webp");
-  --balance-art: url("assets/themes/kentin/cookies.png");
-  --decor-left: url("assets/themes/kentin/dogtags.png");
-  --decor-right: url("assets/themes/kentin/compass.png");
+  --primary: #53673D;
+  --primary-2: #8C9B66;
+  --ink: #3E432E;
+  --muted-theme: #656A4F;
+  --page: #EBE9D7;
+  --surface: #FFF9EC;
+  --soft: #E8E8D5;
+  --line: #C7C5A8;
+  --sidebar: #354832;
+  --sidebar-2: #667749;
+  --accent: #AF753E;
+  --button-end: #52663B;
+  --on-sidebar: #fff;
+  --positive: #216644; --negative: #A12448;
+  color-scheme: light;
+  --background-art: radial-gradient(ellipse at 90% 0%, #D6DFC0, transparent 60%), linear-gradient(145deg, #EBE9D7, #F2E2C9);
+  --banner-art: repeating-linear-gradient(135deg, transparent 0 45px, rgba(255,255,255,.055) 45px 46px), radial-gradient(ellipse at 25% 25%, #B78C55, transparent 65%), linear-gradient(115deg, #3A5034, #B78C55);
+  --balance-art: none; --decor-left: none; --decor-right: none;
+  --theme-symbol: "✧";
 }
 
 #app-section[data-theme="armin"] {
-  --background-art: linear-gradient(#21182c26,#21182c26), url("assets/themes/armin/background.webp");
-  --banner-art: url("assets/themes/armin/banner.webp");
-  --balance-art: url("assets/themes/armin/controller.png");
-  --decor-left: url("assets/themes/armin/headphones.png");
-  --decor-right: url("assets/themes/armin/pixel-star.png");
+  --primary: #81539D;
+  --primary-2: #AF83C5;
+  --ink: #F6EAF8;
+  --muted-theme: #D8C5DF;
+  --page: #231C2E;
+  --surface: #34283F;
+  --soft: #453450;
+  --line: #725881;
+  --sidebar: #211728;
+  --sidebar-2: #50365F;
+  --accent: #E0BD7A;
+  --button-end: #75478E;
+  --on-sidebar: #fff;
+  --positive: #A9E7BD; --negative: #FFB5C3;
+  color-scheme: dark;
+  --background-art: radial-gradient(ellipse at 90% 0%, #51345E, transparent 60%), linear-gradient(145deg, #231C2E, #2D203B);
+  --banner-art: repeating-linear-gradient(135deg, transparent 0 45px, rgba(255,255,255,.055) 45px 46px), radial-gradient(ellipse at 25% 25%, #714479, transparent 65%), linear-gradient(115deg, #28172F, #714479);
+  --balance-art: none; --decor-left: none; --decor-right: none;
+  --theme-symbol: "✦";
 }
 
-#app-section[data-theme="default"] {
-  --background-art: url("assets/themes/default/background.webp");
-  --banner-art: url("assets/themes/default/banner.webp");
-  --balance-art: url("assets/themes/default/bow.png");
-  --decor-left: url("assets/themes/default/heart.png");
-  --decor-right: url("assets/themes/default/sakura.png");
+/* Mantener distribución, navegación y controles de los módulos existentes. */
+#app-section[data-theme] .dash-hero {
+  background-image: var(--banner-art);
+  background-size: cover;
 }
-
-/* Misma distribución y medidas que Nathaniel. */
-#app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-currency {
-  background-image: var(--balance-art);
-  background-repeat: no-repeat;
-  background-position: right 12px bottom 5px;
-  background-size: auto 75px;
-  padding-bottom: 82px;
+#app-section[data-theme] .dash-hero .companion-info {
+  background-color: var(--surface);
+  color: var(--ink);
 }
-
-#app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-decor {
+#app-section[data-theme] .dash-hero .companion-info :is(h2, p) {
+  color: var(--ink);
+}
+#app-section[data-theme] .dash-hero .companion-info .subtitle {
+  color: var(--muted-theme);
+}
+#app-section[data-theme] .dash-currency {
+  background-image: none;
+  padding-bottom: 14px;
+}
+/* Sustituye los adornos anteriores por una marca ornamental ligera. */
+#app-section[data-theme] .dash-decor {
   display: flex;
-  justify-content: space-between;
-  align-items: end;
+  justify-content: center;
+  align-items: center;
   min-height: 0;
   background-image: none;
   pointer-events: none;
+  gap: 12px;
+  color: var(--accent);
 }
-
-#app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-decor img {
-  display: none;
-}
-
-#app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-decor::before,
-#app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-decor::after {
+#app-section[data-theme] .dash-decor img { display: none; }
+#app-section[data-theme] .dash-decor::before {
   content: "";
   display: block;
-  flex: 0 1 110px;
-  width: 110px;
-  max-width: 24%;
-  height: 72px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+  width: min(100px, 22%);
+  height: 1px;
+  background: currentColor;
+  opacity: .65;
 }
-
-#app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-decor::before {
-  background-image: var(--decor-left);
+#app-section[data-theme] .dash-decor::after {
+  content: var(--theme-symbol);
+  display: block;
+  font-size: 20px;
+  line-height: 1.2;
 }
-
-#app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-decor::after {
-  background-image: var(--decor-right);
-}
-
 @media (max-width: 600px) {
-  #app-section:is([data-theme="castiel"], [data-theme="lysandro"], [data-theme="kentin"], [data-theme="armin"], [data-theme="default"]) .dash-currency {
-    background-image: none;
-    padding-bottom: 14px;
-  }
-}
-
-
-/* Contraste de botones y textos sobre superficies. */
-#app-section {
-  --button-end: #a64d80;
-  --positive: #216644; --negative: #a12448;
-  color-scheme: light;
-}
-#app-section[data-theme="default"] {
-  --primary:#9c4679; --primary-2:#c77da7; --ink:#58334e; --muted-theme:#78536c;
-  --page:#faeaf3; --surface:#fff9fc; --soft:#f5deec; --line:#dcb7cf;
-  --sidebar:#713857; --sidebar-2:#a65e8c; --on-sidebar:#fff;
-  --accent:#f1d6a6; --button-end:#a64d80;
-}
-#app-section[data-theme="nathaniel"] { --button-end:#4265a8; }
-#app-section[data-theme="castiel"] {
-  color-scheme: dark; --button-end:#a52f49;
-  --positive:#a9e7bd; --negative:#ffb5c3;
-}
-#app-section[data-theme="lysandro"] { --button-end:#24796c; }
-#app-section[data-theme="kentin"] { --button-end:#68794d; }
-#app-section[data-theme="armin"] {
-  color-scheme: dark; --button-end:#7950b2;
-  --positive:#a9e7bd; --negative:#ffb5c3;
+  #app-section[data-theme] .dash-currency { padding-bottom: 14px; }
+  #app-section[data-theme] .dash-decor { display: none; }
 }

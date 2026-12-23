@@ -1,43 +1,27 @@
-/* Álbum de cartas · utiliza las variables de las seis temáticas existentes. */
-#app-section #memories-view{max-width:1120px;margin-inline:auto;min-width:0;color:var(--ink)}
+/* Serevathia Finance — correspondencia. Estilos aislados de la vista del buzón. */
+#app-section #memories-view{max-width:920px;margin-inline:auto;min-width:0;color:var(--ink)}
 #app-section #memories-view[hidden]{display:none!important}
-#app-section .cdm-memory-head{text-align:center;display:grid;gap:8px;justify-items:center;background:linear-gradient(140deg,var(--surface),var(--soft));padding:clamp(20px,4vw,38px);border:1px solid var(--line)}
-#app-section .cdm-memory-head h2{font-size:clamp(22px,3.2vw,34px);margin:0;line-height:1.2}
-#app-section .cdm-memory-ornament{color:var(--ink);font-size:21px;letter-spacing:.12em;opacity:.8}
-#app-section .cdm-memory-body{display:grid;gap:14px;min-width:0}
-#app-section .cdm-memory-tabs{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
-#app-section button.cdm-memory-button{width:auto;min-height:40px;margin:0;padding:9px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);box-shadow:none;font:600 13px/1.4 system-ui,sans-serif;cursor:pointer}
-#app-section button.cdm-memory-button[aria-pressed=true]{background:var(--soft);border-color:var(--primary-2);box-shadow:inset 0 -2px var(--primary-2)}
-#app-section .cdm-memory-cover{display:flex;align-items:center;gap:20px;padding:clamp(14px,3vw,24px);background:linear-gradient(120deg,var(--surface),var(--soft));min-width:0}
-#app-section .cdm-memory-portrait{flex:0 0 clamp(66px,14vw,112px);width:clamp(66px,14vw,112px);aspect-ratio:4/5;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--surface);display:grid;place-items:center;color:var(--ink);font-size:36px}
-#app-section .cdm-memory-portrait img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
-#app-section .cdm-memory-cover-info{display:grid;gap:9px;min-width:0;flex:1;overflow-wrap:anywhere}
-#app-section #memories-view :is(h3,p){margin:0}
-#app-section .cdm-memory-cover h3{font-size:clamp(18px,2.6vw,25px)}
-#app-section .cdm-memory-progress{width:100%;height:10px;border:0;border-radius:20px;overflow:hidden;background:var(--surface);accent-color:var(--primary-2)}
-#app-section .cdm-memory-progress::-webkit-progress-bar{background:var(--surface);border-radius:20px}
-#app-section .cdm-memory-progress::-webkit-progress-value{background:var(--primary-2);border-radius:20px}
-#app-section .cdm-memory-letter{display:grid;gap:12px;justify-items:start;padding:clamp(16px,3vw,28px);border:1px solid var(--line);background:var(--surface)}
-#app-section .cdm-memory-letter .cdm-memory-open{width:auto;min-height:43px;margin:0;padding:10px 24px}
-#app-section .cdm-memory-quote{white-space:pre-wrap;overflow-wrap:anywhere;font:italic 15px/1.65 Georgia,serif;color:var(--ink)}
-#app-section .cdm-memory-controls{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px}
-#app-section .cdm-memory-select{display:grid;gap:5px;font:600 13px/1.4 system-ui,sans-serif;min-width:0;max-width:100%}
-#app-section .cdm-memory-select select{min-height:40px;margin:0;width:100%;min-width:135px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px}
-#app-section .cdm-memory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));gap:13px;align-items:start;min-width:0}
-#app-section .cdm-memory-card{display:grid;gap:9px;justify-items:center;text-align:center;min-width:0;padding:18px 13px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow-wrap:anywhere;min-height:184px;align-content:start}
-#app-section .cdm-memory-card[data-rank="Legendario"]{border-color:#b99b62}
-#app-section .cdm-memory-card[data-rank="Raro"]{border-color:#ad87cf}
-#app-section .cdm-memory-card[data-rank="Especial"]{border-color:#c27f9f}
-#app-section .cdm-memory-card.locked{background:var(--soft)}
-#app-section .cdm-memory-stamp{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-size:30px;color:var(--ink)}
-#app-section .cdm-memory-card.locked .cdm-memory-stamp{background:var(--surface);opacity:.8}
-#app-section .cdm-memory-rank{font-size:11px;letter-spacing:.04em;font-weight:700;color:var(--ink)}
-#app-section .cdm-memory-card h3{font-size:15px;line-height:1.3}
-#app-section .cdm-memory-card .description{font-size:12px;line-height:1.5}
-#app-section .cdm-memory-detail{width:100%;min-width:0;text-align:left;border-top:1px solid var(--line);padding-top:9px}
-#app-section .cdm-memory-detail summary{cursor:pointer;text-align:center;font-size:13px;font-weight:600;color:var(--ink)}
-#app-section .cdm-memory-detail[open] summary{margin-bottom:12px}
-#app-section .cdm-memory-detail small{display:block;margin-top:10px}
-#app-section .cdm-memory-footer{text-align:center;padding:6px;font-size:12px}
-@media(max-width:600px){#app-section .cdm-memory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#app-section .cdm-memory-card{min-height:160px;padding:12px 8px}#app-section .cdm-memory-cover{gap:12px}#app-section .cdm-memory-controls{align-items:stretch}#app-section .cdm-memory-select{width:100%}#app-section .cdm-memory-tabs button{padding:8px 10px;font-size:12px}}
-@media(max-width:330px){#app-section .cdm-memory-grid{grid-template-columns:minmax(0,1fr)}}
+#app-section #memories-view *,#app-section #memories-view *::before,#app-section #memories-view *::after{box-sizing:border-box}
+#app-section .sv-mail-head{display:grid;gap:10px;justify-items:center;text-align:center;padding:clamp(20px,4vw,36px);background:linear-gradient(135deg,var(--surface),var(--soft));border:1px solid var(--line)}
+#app-section .sv-mail-head h2{margin:0;font:700 clamp(23px,4vw,34px)/1.2 Georgia,serif;color:var(--ink)}
+#app-section .sv-mail-ornament{color:var(--ink);font-size:22px;letter-spacing:.12em}
+#app-section .sv-mail-body{display:grid;gap:16px;min-width:0}
+#app-section .sv-mail-cover{display:flex;align-items:center;gap:18px;min-width:0;padding:18px;background:var(--surface);border:1px solid var(--line)}
+#app-section .sv-mail-portrait{flex:0 0 clamp(65px,15vw,100px);width:clamp(65px,15vw,100px);height:clamp(65px,15vw,100px);object-fit:contain;object-position:center bottom;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+#app-section .sv-mail-portrait[hidden]{display:none!important}
+#app-section .sv-mail-intro{flex:1;min-width:0;display:grid;gap:6px;overflow-wrap:anywhere}
+#app-section .sv-mail-intro h3{margin:0;font:700 clamp(18px,3vw,26px)/1.2 Georgia,serif;color:var(--ink)}
+#app-section .sv-mail-paper{position:relative;display:grid;gap:16px;min-width:0;max-width:720px;width:100%;margin:0 auto;padding:clamp(20px,5vw,48px);border:4px double #b99a65;border-radius:9px;background:radial-gradient(ellipse at top,#fffaf0,#f2e3c8);color:#513a2e;color-scheme:light;box-shadow:0 6px 20px #18100b20;overflow-wrap:anywhere;text-align:center}
+#app-section .sv-mail-paper h3{margin:0;color:#513a2e;font:700 clamp(22px,4vw,32px)/1.2 Georgia,serif}
+#app-section .sv-mail-paper p{margin:0;color:#513a2e}
+#app-section .sv-mail-eyebrow{font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.14em}
+#app-section .sv-mail-origin{font:italic 15px/1.5 Georgia,serif}
+#app-section .sv-mail-greeting{font:700 19px/1.4 Georgia,serif;text-align:left;border-top:1px solid #c6ab82;padding-top:18px}
+#app-section .sv-mail-text{white-space:pre-wrap;font:17px/1.75 Georgia,serif;text-align:left}
+#app-section .sv-mail-signature{white-space:pre-line;font:italic 17px/1.55 Georgia,serif;text-align:right}
+#app-section .sv-mail-seal{display:grid;place-items:center;justify-self:center;width:64px;height:64px;border-radius:50%;background:var(--seal,#843d45);border:5px double #e3c5a3;color:#fff8e9;font:32px/1 Georgia,serif;box-shadow:0 3px 7px #513a2e30}
+#app-section button.sv-mail-action{justify-self:center;width:auto;max-width:100%;min-height:44px;padding:10px 24px;margin:0;border:1px solid #6c3945;border-radius:10px;color:#fff;background:#6c3945;box-shadow:none;font:600 15px/1.4 system-ui,sans-serif;cursor:pointer}
+#app-section button.sv-mail-action:hover{background:#542c36}
+#app-section button.sv-mail-action:focus-visible{outline:3px solid #513a2e;outline-offset:3px}
+#app-section .sv-mail-note{text-align:center;font-size:13px;line-height:1.5;padding:4px 8px;color:var(--muted-theme,var(--ink))}
+@media(max-width:600px){#app-section .sv-mail-cover{gap:12px;padding:12px}#app-section .sv-mail-paper{gap:14px;padding:20px 15px}#app-section .sv-mail-text{font-size:16px;line-height:1.65}}

@@ -40,64 +40,92 @@ let sellingProductIndex = null;
 let previousCompanionMood = null;
 // MENSAJES SORPRESA DE LOS PERSONAJES ♡
 
+// IDENTIDAD VISIBLE DE SEREVATHIA
+// Los identificadores anteriores se conservan temporalmente para compatibilidad
+// con HTML, temas, recuerdos, notificaciones y datos guardados en Supabase.
+const serevathiaCompanionIdentity = Object.freeze({
+  Nathaniel: { name: 'Aelric Asterion', folder: 'aelric' },
+  Castiel: { name: 'Darian Valthor', folder: 'darian' },
+  Kentin: { name: 'Renard Everwyn', folder: 'renard' },
+  Lysandro: { name: 'Eryndel Sylvaeris', folder: 'eryndel' },
+  Armin: { name: 'Vael Nytheris', folder: 'vael' }
+});
+
+function serevathiaCompanionName(character) {
+  return Object.prototype.hasOwnProperty.call(serevathiaCompanionIdentity, character)
+    ? serevathiaCompanionIdentity[character].name
+    : 'Tu compañero';
+}
+
+function serevathiaCompanionPortrait(character, expression = 'normal') {
+  const identity = Object.prototype.hasOwnProperty.call(serevathiaCompanionIdentity, character)
+    ? serevathiaCompanionIdentity[character]
+    : null;
+  if (!identity) return '';
+  const supported = ['normal', 'angry', 'happy', 'blush'];
+  if (character === 'Nathaniel') supported.push('shy');
+  const pose = supported.includes(expression) ? expression : 'normal';
+  return `images/serevathia/${identity.folder}/${pose}.png`;
+}
+
 const surpriseMessages = {
   Nathaniel: [
-    '¿Cómo va tu día? Espero que estés cuidando de ti. ♡',
-    'No olvides que cada pequeño esfuerzo cuenta.',
-    'Estoy seguro de que vas a conseguir todo lo que te propongas.',
-    '¿Ya descansaste un poquito?, necesito que le digas a castiel que firme su justificante de ausencia.'
+    'Incluso entre los deberes del palacio, encuentro un momento para pensar en ti. ¿Cómo va tu día? ♡',
+    'Confieso que esperar tus mensajes se ha convertido en una costumbre que no deseo abandonar.',
+    'Una gran meta comienza con una decisión pequeña. No subestimes lo que has conseguido hoy.',
+    'Si el día ha sido agotador, descansa. Tus sueños merecen que también cuides de ti.'
   ],
-  
+
   Castiel: [
-    '¿Qué pasa tabla de planchar? ¿Me extrañabas? No es que me importe... ',
-    'Espero que hoy no hayas gastado todo en tonterías.',
-    'No está nada mal lo que estás consiguiendo. Sigue así.',
-    'Dejá de preocuparte tanto. Vas a encontrar la manera.'
+    '¿Has descansado? No me hagas repetirlo. Hasta los mejores guerreros necesitan una pausa.',
+    'No suelo admitirlo, pero me alegra tener noticias tuyas. No te acostumbres. ♡',
+    'Si hoy las cosas no salen como esperabas, mañana podrás volver a intentarlo.',
+    'He visto batallas más fáciles que organizar un presupuesto. Pero vas por buen camino.'
   ],
-  
+
   Kentin: [
-    '¡Hola! ¿Cómo estás hoy?. esta noche ire a Moondance',
-    '¡No te rindas! Estoy aqui para acompañarte.',
-    'Cada pequeño ahorro nos acerca a nuestra meta. ♡',
-    '¡Recuerda que también tienes que cuidarte!'
+    '¡Encontré algo que me recordó a ti! Lástima que no pueda guardarlo en tu bolsillo. ♡',
+    'Tengo una confesión: ni el tesoro más brillante me distrae tanto como tu sonrisa.',
+    '¿Y si hoy buscamos un pequeño ahorro? Hasta las mejores expediciones empiezan con una moneda.',
+    'No olvides descansar entre aventuras. ¡Quiero que lleguemos lejos!'
   ],
-  
+
   Lysandro: [
-    '¿haz visto mi libreta?',
-    'La paciencia es una virtud que siempre da frutos. ♡',
-    'Espero que encuentres un momento de paz hoy.',
-    'Los sueños también se construyen con pequeños pasos.'
+    'La luz de la luna me recuerda que incluso los días difíciles llegan a su fin. ¿Cómo estás?',
+    'Entre tantos silencios, el tuyo es el que más deseo compartir. ♡',
+    'Las semillas crecen a su propio ritmo. Tus ahorros también necesitan tiempo y paciencia.',
+    'Deseo que hoy encuentres un momento de serenidad, lejos de todas tus preocupaciones.'
   ],
-  
+
   Armin: [
-    '¿Qué tal? ¿Ya hiciste tus misiones de hoy?',
-    '¡No gastes todas tus monedas antes del próximo nivel!',
-    'Hoy podría ser un buen día para desbloquear un logro.',
-    'Si ahorrar fuera un videojuego, ya estarías subiendo de nivel. 🎮'
+    'Qué curioso. De todas las cosas que podrían ocupar mi atención, hoy he pensado en ti. ♡',
+    'No confundas mi interés con debilidad. Aunque admito que tu compañía me resulta difícil de olvidar.',
+    'Los deseos son infinitos; los recursos, no tanto. Elige con cuidado aquello que realmente valoras.',
+    'El destino tiene una extraña forma de sorprendernos. Me pregunto qué conseguirás hoy.'
   ]
-};;
+};
 let previousSurpriseMessage = null;
 // FELICITACIONES PERSONALIZADAS ♡
 const celebrationMessages = {
   Nathaniel: {
-    image: 'images/nathanielfeliz.png',
-    message: '¡Lo has logrado! Sabía que podías hacerlo. Estoy muy orgulloso de ti. ♡'
+    image: serevathiaCompanionPortrait('Nathaniel', 'happy'),
+    message: 'Una venta más, fruto de tu esfuerzo. Permíteme felicitarte como mereces. ♡'
   },
   Castiel: {
-    image: 'images/castielfeliz.png',
-    message: 'Nada mal, ¿eh? Parece que tu negocio está creciendo. ¡Bien hecho!'
+    image: serevathiaCompanionPortrait('Castiel', 'happy'),
+    message: 'Nada mal. Otra venta conseguida. El mérito es tuyo, no de la suerte.'
   },
   Kentin: {
-    image: 'images/kentinfeliz.png',
-    message: '¡Qué alegría! Todo tu esfuerzo está dando frutos. ¡Sigue así! ♡'
+    image: serevathiaCompanionPortrait('Kentin', 'happy'),
+    message: '¡Otra venta! A este paso tu negocio será más famoso que mis aventuras. ♡'
   },
   Lysandro: {
-    image: 'images/lysandrofeliz.png',
-    message: 'Cada pequeño logro construye algo hermoso. Me alegra verte crecer.'
+    image: serevathiaCompanionPortrait('Lysandro', 'happy'),
+    message: 'Un nuevo fruto de tu dedicación. Que esta venta sea el comienzo de muchas más. ♡'
   },
   Armin: {
-    image: 'images/arminfeliz.png',
-    message: '¡Level up! Otra venta conseguida. ¡Tu emprendimiento va genial! ♡'
+    image: serevathiaCompanionPortrait('Armin', 'happy'),
+    message: 'Otra venta. Tu capacidad para hacer realidad tus planes resulta cada vez más interesante. ♡'
   }
 };
 let selectedCharacter = null;
@@ -418,7 +446,7 @@ document.querySelectorAll('.character').forEach(button => {
     button.classList.add('selected');
 
     document.getElementById('character-message').textContent =
-      selectedCharacter + ' te acompañará en esta aventura 💗';
+      serevathiaCompanionName(selectedCharacter) + ' te acompañará en esta aventura 💗';
   });
 });
 
@@ -957,48 +985,48 @@ function render() {
 
 const companions = {
   Nathaniel: {
-    image: 'images/nathaniel.png',
-    angryImage: 'images/nathanielenojado.png',
-    happyImage: 'images/nathanielfeliz.png',
-    message: 'Con organización y constancia, vamos a alcanzar cada una de tus metas. ♡',
-    angryMessage: '¿Tus gastos superaron tus ingresos? Tenemos que hablar seriamente sobre tus prioridades.',
-    happyMessage: '¡Lo estamos haciendo muy bien! Estoy orgulloso de cómo estás cuidando tus finanzas. ♡'
+    image: serevathiaCompanionPortrait('Nathaniel'),
+    angryImage: serevathiaCompanionPortrait('Nathaniel', 'angry'),
+    happyImage: serevathiaCompanionPortrait('Nathaniel', 'happy'),
+    message: 'Los grandes destinos no se construyen por azar. Permíteme acompañarte hacia el tuyo. ♡',
+    angryMessage: 'El impulso puede ser un enemigo peligroso. Revisemos tus gastos antes de tomar otra decisión.',
+    happyMessage: 'Tu determinación es admirable. Cada día encuentro una nueva razón para sentirme orgulloso de ti. ♡'
   },
 
   Castiel: {
-    image: 'images/castiel.png',
-    angryImage: 'images/castielenojado.png',
-    happyImage: 'images/castielfeliz.png',
-    message: 'No pienso dejar que abandones tus sueños. ¡Vamos a por todo! ♡',
-    angryMessage: 'Vaya, parece que tu tarjeta tiene más libertad que tú. ¿Pensaste en las consecuencias?',
-    happyMessage: 'Mirá quién está haciendo las cosas bien. No está nada mal, ¿eh? ♡'
+    image: serevathiaCompanionPortrait('Castiel'),
+    angryImage: serevathiaCompanionPortrait('Castiel', 'angry'),
+    happyImage: serevathiaCompanionPortrait('Castiel', 'happy'),
+    message: 'No soy bueno dando discursos motivadores, pero no pienso dejar que te rindas.',
+    angryMessage: 'Los gastos superan los ingresos. Bien, revisemos qué podemos ajustar antes de seguir.',
+    happyMessage: 'Vaya... Lo estás haciendo bastante bien. No te acostumbres a mis elogios. ♡'
   },
 
   Kentin: {
-    image: 'images/kentin.png',
-    angryImage: 'images/kentinenojado.png',
-    happyImage: 'images/kentinfeliz.png',
-    message: '¡Estoy acá para apoyarte! Cada pequeño ahorro cuenta. ♡',
-    angryMessage: '¡Espera! ¿Estamos gastando más de lo que ganamos? Tenemos que organizarnos.',
-    happyMessage: '¡Lo estás haciendo genial! Cada esfuerzo está dando resultados. ¡Sigamos así! ♡'
+    image: serevathiaCompanionPortrait('Kentin'),
+    angryImage: serevathiaCompanionPortrait('Kentin', 'angry'),
+    happyImage: serevathiaCompanionPortrait('Kentin', 'happy'),
+    message: '¡Toda gran aventura necesita un pequeño tesoro! ¿Comenzamos a construir el nuestro? ♡',
+    angryMessage: '¡Eh, espera! Los gastos van ganando terreno. Revisemos el mapa antes de continuar.',
+    happyMessage: '¡Mírate! Sabía que podías hacerlo. Ahora tengo otra excusa para celebrarlo contigo. ♡'
   },
 
   Lysandro: {
-    image: 'images/lysandro.png',
-    angryImage: 'images/lysandroenojado.png',
-    happyImage: 'images/lysandrofeliz.png',
-    message: 'Cada paso que damos nos acerca a un futuro lleno de posibilidades. ♡',
-    angryMessage: 'Incluso los pequeños gastos pueden convertirse en grandes tormentas. Debemos ser prudentes.',
-    happyMessage: 'Es hermoso contemplar cómo tus esfuerzos comienzan a dar frutos. ♡'
+    image: serevathiaCompanionPortrait('Lysandro'),
+    angryImage: serevathiaCompanionPortrait('Lysandro', 'angry'),
+    happyImage: serevathiaCompanionPortrait('Lysandro', 'happy'),
+    message: 'Incluso las estrellas más lejanas parecen cercanas cuando avanzamos juntos. Ten paciencia contigo. ♡',
+    angryMessage: 'No permitas que los deseos pasajeros te alejen de aquello que verdaderamente anhelas.',
+    happyMessage: 'Es hermoso contemplar cómo florecen tus esfuerzos. Me alegra compartir este camino contigo. ♡'
   },
 
   Armin: {
-    image: 'images/armin.png',
-    angryImage: 'images/arminenojado.png',
-    happyImage: 'images/arminfeliz.png',
-    message: '¡A jugar en serio! Vamos a convertir esos objetivos en logros. ♡',
-    angryMessage: '¡¿Otra compra innecesaria?! Tenemos que controlar esos gastos... Aunque esa edición deluxe estaba en oferta.',
-    happyMessage: '¡Achievement desbloqueado! Finanzas en modo experto. ¡Esto merece una celebración! 🎮'
+    image: serevathiaCompanionPortrait('Armin'),
+    angryImage: serevathiaCompanionPortrait('Armin', 'angry'),
+    happyImage: serevathiaCompanionPortrait('Armin', 'happy'),
+    message: 'He contemplado innumerables destinos, pero confieso que el tuyo despierta mi curiosidad. ♡',
+    angryMessage: 'Los deseos pueden ser persuasivos. Veamos qué gastos puedes ajustar antes de tomar otra decisión.',
+    happyMessage: 'Interesante... Incluso alguien como yo comienza a admirar tu determinación. No dejes de sorprenderme. ♡'
   }
 };
 
@@ -1007,7 +1035,7 @@ const companions = {
 
   if (companion) {
     document.getElementById('companion-image').src = companion.image;
-    document.getElementById('companion-name').textContent = selectedCharacter;
+    document.getElementById('companion-name').textContent = serevathiaCompanionName(selectedCharacter);
     document.getElementById('companion-message').textContent = companion.message;
     
     const hour = new Date().getHours();
@@ -1412,24 +1440,24 @@ button.onclick = () => {
   if (completed) {
     const goalCelebrations = {
       Nathaniel: {
-        image: 'images/nathanielfeliz.png',
-        message: '¡Lo conseguimos! Has trabajado mucho para llegar hasta aquí. Estoy muy orgulloso de ti. ♡'
+        image: serevathiaCompanionPortrait('Nathaniel', 'happy'),
+        message: 'Has convertido tu propósito en realidad. No podría sentirme más orgulloso de ti. ♡'
       },
       Castiel: {
-        image: 'images/castielfeliz.png',
-        message: 'Vaya, lo lograste. Parece que cuando te lo propones puedes conseguir cualquier cosa. ¡Bien hecho!'
+        image: serevathiaCompanionPortrait('Castiel', 'happy'),
+        message: 'Lo lograste. Sabía que tenías carácter. Hoy puedes permitirte celebrar. ♡'
       },
       Kentin: {
-        image: 'images/kentinfeliz.png',
-        message: '¡¡¡LO CONSEGUIMOS!!! Sabía que podías hacerlo. ¡Estoy muy feliz por ti! ♡'
+        image: serevathiaCompanionPortrait('Kentin', 'happy'),
+        message: '¡Tesoro encontrado! Alcanzaste tu meta. Esta aventura merece una celebración contigo. ♡'
       },
       Lysandro: {
-        image: 'images/lysandrofeliz.png',
-        message: 'Un sueño que parecía lejano hoy se ha convertido en realidad. Disfruta este hermoso logro. ♡'
+        image: serevathiaCompanionPortrait('Lysandro', 'happy'),
+        message: 'Lo que un día fue un deseo hoy se ha hecho realidad. Guarda este instante en tu memoria. ♡'
       },
       Armin: {
-        image: 'images/arminfeliz.png',
-        message: '¡ACHIEVEMENT DESBLOQUEADO! Meta completada al 100 %. ¡Sos una leyenda! 🎮'
+        image: serevathiaCompanionPortrait('Armin', 'happy'),
+        message: 'Así que has cumplido tu objetivo. Tal vez el destino deba empezar a temerte un poco. ♡'
       }
     };
 
@@ -1647,13 +1675,23 @@ function showSurpriseMessage() {
 
   previousSurpriseMessage = message;
 
+  // Expresión especial para los mensajes sorpresa propios de este archivo.
+  // Los recuerdos coleccionables conservan su flujo independiente.
+  const messageIndex = messages.indexOf(message);
+  const expression = messageIndex === 1
+    ? (selectedCharacter === 'Nathaniel' ? 'shy' : 'blush')
+    : messageIndex === 0 ? 'blush' : 'normal';
+  const portrait = document.getElementById('companion-image');
+  const portraitPath = serevathiaCompanionPortrait(selectedCharacter, expression);
+  if (portrait && portraitPath) portrait.src = portraitPath;
+
   document.getElementById('companion-message').textContent =
     personalizeCompanionMessage(message);
 
   document.getElementById('mood-notification-icon').textContent = '💌';
 
   document.getElementById('mood-notification-text').textContent =
-    selectedCharacter + ' te ha enviado un mensaje';
+    serevathiaCompanionName(selectedCharacter) + ' te ha enviado un mensaje';
 
   document.getElementById('mood-notification').hidden = false;
 }
@@ -2115,7 +2153,7 @@ function confirmProductSale() {
     companion.image;
   
   document.getElementById('sale-character-name').textContent =
-    selectedCharacter;
+    serevathiaCompanionName(celebrationMessages[selectedCharacter] ? selectedCharacter : 'Nathaniel');
   
   document.getElementById('sale-character-message').textContent =
     personalizeCompanionMessage(companion.message);

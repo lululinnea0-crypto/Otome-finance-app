@@ -1,5 +1,5 @@
 
-// OTOME FINANCE - NOTIFICACIONES ♡
+// SEREVATHIA FINANCE - NOTIFICACIONES ♡
 
 // CLAVES VAPID DE PRODUCCIÓN Y DESARROLLO
 
@@ -129,47 +129,66 @@ window.activateOtomeNotifications =
   activateOtomeNotifications;
 
 
-// PRUEBA DE MENSAJE OTOME ♡
+// PRUEBA DE MENSAJE DE SEREVATHIA ♡
+// Conservamos los identificadores y nombres de funciones anteriores para
+// mantener la compatibilidad con index.html y las funciones de Supabase.
 
 window.testOtomePush = async function () {
   try {
     const messages = {
-      Nathaniel: 'No olvides tomarte un descanso. Quiero que estés bien. ♡',
-
-      Castiel: '¿Otra vez trabajando? No te esfuerces demasiado... aunque no pienso repetírtelo. ♡',
-
-      Kentin: '¡Hola! Solo quería saber cómo estás. Espero que hoy tengas un día bonito. ♡',
-
-      Lysandro: 'Incluso en los días más ocupados, recuerda reservar un momento para ti. ♡',
-
-      Armin: '¡Hey! Pausa el modo trabajo un momento. ¡También necesitas recargar energía! 🎮♡'
+      Nathaniel: 'Hasta los deberes de la corona pueden esperar un instante. Reserva un momento para descansar. ♡',
+      Castiel: 'Eh, no tienes que resolverlo todo hoy. Hasta el mejor guerrero necesita una pausa. ♡',
+      Kentin: '¡Toda aventura merece un descanso! Espero que hoy encuentres un pequeño motivo para sonreír. ♡',
+      Lysandro: 'Que la serenidad de la luna te acompañe. Incluso en un día ocupado, mereces un instante de calma. ♡',
+      Armin: 'El tiempo guarda secretos, pero no necesitas descubrirlos todos hoy. Permítete un momento de tranquilidad. ♡'
     };
 
-    const character = selectedCharacter;
+    const character = typeof selectedCharacter !== 'undefined'
+      ? selectedCharacter
+      : null;
 
-    const personalMessage =
-      messages[character] ||
-      'Tu compañero tiene un mensaje especial para ti. ♡';
+    if (!Object.prototype.hasOwnProperty.call(messages, character)) {
+      alert('Primero debes elegir a tu compañero.');
+      return;
+    }
 
+    const { data: { session }, error: sessionError } =
+      await window.supabaseClient.auth.getSession();
+    if (sessionError) throw sessionError;
+    if (!session) {
+      alert('Primero debes iniciar sesión.');
+      return;
+    }
+
+    const companionName = serevathiaCompanionName(character);
     const { data, error } =
       await window.supabaseClient.functions.invoke(
         'clever-endpoint',
         {
           body: {
-            title: `${character} ♡`,
-            body: personalMessage,
+            title: `${companionName} ♡`,
+            body: messages[character],
             character: character
           }
         }
       );
 
     if (error) throw error;
+    if (data?.error || data?.success === false) {
+      throw new Error(data.error || 'El servidor no pudo enviar la notificación.');
+    }
 
-    alert('¡Mensaje enviado! ♡');
-    console.log(data);
-
+    if (typeof data?.sent === 'number' && data.sent === 0) {
+      alert('El servidor no pudo enviar la notificación. Comprueba los permisos y vuelve a activar las notificaciones.');
+    } else if (typeof data?.sent === 'number' && data.sent > 0) {
+      alert(data.failed > 0
+        ? 'El servidor envió la notificación a algunos dispositivos, pero otros fallaron.'
+        : '¡Notificación enviada por el servidor! ♡');
+    } else {
+      alert('Solicitud de prueba enviada. Comprueba si recibiste la notificación.');
+    }
   } catch (error) {
-    console.error(error);
+    console.error('Error al enviar la notificación de prueba:', error);
     alert('Error al enviar: ' + error.message);
   }
 };
