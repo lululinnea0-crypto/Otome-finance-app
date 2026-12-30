@@ -1,13 +1,13 @@
 {
-  "name": "Otome Finance",
-  "short_name": "Otome Finance",
-  "description": "Organiza tus finanzas junto a tu compañero favorito.",
+  "name": "Serevathia Finance",
+  "short_name": "Serevathia",
+  "description": "Organiza tus finanzas, alcanza tus metas y construye tu propia historia junto a tu compañero en Serevathia.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FFF0F5",
-  "theme_color": "#F8CDE1",
+  "background_color": "#FFFAF5",
+  "theme_color": "#553345",
   "icons": [
     {
       "src": "./icon-192.png",
