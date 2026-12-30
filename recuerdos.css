@@ -1,0 +1,43 @@
+/* Álbum de cartas · utiliza las variables de las seis temáticas existentes. */
+#app-section #memories-view{max-width:1120px;margin-inline:auto;min-width:0;color:var(--ink)}
+#app-section #memories-view[hidden]{display:none!important}
+#app-section .cdm-memory-head{text-align:center;display:grid;gap:8px;justify-items:center;background:linear-gradient(140deg,var(--surface),var(--soft));padding:clamp(20px,4vw,38px);border:1px solid var(--line)}
+#app-section .cdm-memory-head h2{font-size:clamp(22px,3.2vw,34px);margin:0;line-height:1.2}
+#app-section .cdm-memory-ornament{color:var(--ink);font-size:21px;letter-spacing:.12em;opacity:.8}
+#app-section .cdm-memory-body{display:grid;gap:14px;min-width:0}
+#app-section .cdm-memory-tabs{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
+#app-section button.cdm-memory-button{width:auto;min-height:40px;margin:0;padding:9px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);box-shadow:none;font:600 13px/1.4 system-ui,sans-serif;cursor:pointer}
+#app-section button.cdm-memory-button[aria-pressed=true]{background:var(--soft);border-color:var(--primary-2);box-shadow:inset 0 -2px var(--primary-2)}
+#app-section .cdm-memory-cover{display:flex;align-items:center;gap:20px;padding:clamp(14px,3vw,24px);background:linear-gradient(120deg,var(--surface),var(--soft));min-width:0}
+#app-section .cdm-memory-portrait{flex:0 0 clamp(66px,14vw,112px);width:clamp(66px,14vw,112px);aspect-ratio:4/5;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--surface);display:grid;place-items:center;color:var(--ink);font-size:36px}
+#app-section .cdm-memory-portrait img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+#app-section .cdm-memory-cover-info{display:grid;gap:9px;min-width:0;flex:1;overflow-wrap:anywhere}
+#app-section #memories-view :is(h3,p){margin:0}
+#app-section .cdm-memory-cover h3{font-size:clamp(18px,2.6vw,25px)}
+#app-section .cdm-memory-progress{width:100%;height:10px;border:0;border-radius:20px;overflow:hidden;background:var(--surface);accent-color:var(--primary-2)}
+#app-section .cdm-memory-progress::-webkit-progress-bar{background:var(--surface);border-radius:20px}
+#app-section .cdm-memory-progress::-webkit-progress-value{background:var(--primary-2);border-radius:20px}
+#app-section .cdm-memory-letter{display:grid;gap:12px;justify-items:start;padding:clamp(16px,3vw,28px);border:1px solid var(--line);background:var(--surface)}
+#app-section .cdm-memory-letter .cdm-memory-open{width:auto;min-height:43px;margin:0;padding:10px 24px}
+#app-section .cdm-memory-quote{white-space:pre-wrap;overflow-wrap:anywhere;font:italic 15px/1.65 Georgia,serif;color:var(--ink)}
+#app-section .cdm-memory-controls{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px}
+#app-section .cdm-memory-select{display:grid;gap:5px;font:600 13px/1.4 system-ui,sans-serif;min-width:0;max-width:100%}
+#app-section .cdm-memory-select select{min-height:40px;margin:0;width:100%;min-width:135px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px}
+#app-section .cdm-memory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));gap:13px;align-items:start;min-width:0}
+#app-section .cdm-memory-card{display:grid;gap:9px;justify-items:center;text-align:center;min-width:0;padding:18px 13px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow-wrap:anywhere;min-height:184px;align-content:start}
+#app-section .cdm-memory-card[data-rank="Legendario"]{border-color:#b99b62}
+#app-section .cdm-memory-card[data-rank="Raro"]{border-color:#ad87cf}
+#app-section .cdm-memory-card[data-rank="Especial"]{border-color:#c27f9f}
+#app-section .cdm-memory-card.locked{background:var(--soft)}
+#app-section .cdm-memory-stamp{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-size:30px;color:var(--ink)}
+#app-section .cdm-memory-card.locked .cdm-memory-stamp{background:var(--surface);opacity:.8}
+#app-section .cdm-memory-rank{font-size:11px;letter-spacing:.04em;font-weight:700;color:var(--ink)}
+#app-section .cdm-memory-card h3{font-size:15px;line-height:1.3}
+#app-section .cdm-memory-card .description{font-size:12px;line-height:1.5}
+#app-section .cdm-memory-detail{width:100%;min-width:0;text-align:left;border-top:1px solid var(--line);padding-top:9px}
+#app-section .cdm-memory-detail summary{cursor:pointer;text-align:center;font-size:13px;font-weight:600;color:var(--ink)}
+#app-section .cdm-memory-detail[open] summary{margin-bottom:12px}
+#app-section .cdm-memory-detail small{display:block;margin-top:10px}
+#app-section .cdm-memory-footer{text-align:center;padding:6px;font-size:12px}
+@media(max-width:600px){#app-section .cdm-memory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#app-section .cdm-memory-card{min-height:160px;padding:12px 8px}#app-section .cdm-memory-cover{gap:12px}#app-section .cdm-memory-controls{align-items:stretch}#app-section .cdm-memory-select{width:100%}#app-section .cdm-memory-tabs button{padding:8px 10px;font-size:12px}}
+@media(max-width:330px){#app-section .cdm-memory-grid{grid-template-columns:minmax(0,1fr)}}

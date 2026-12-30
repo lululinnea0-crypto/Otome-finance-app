@@ -1,0 +1,36 @@
+/* CDM Finance — ficha personal, compatible con los seis temas. */
+#app-section #settings-view{min-width:0;max-width:1120px;margin-inline:auto;gap:16px;color:var(--ink)}
+#app-section .cdm-profile-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:0;min-width:0}
+#app-section .cdm-profile-tabs button,#app-section button.cdm-profile-secondary{width:auto;min-height:42px;margin:0;padding:9px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:600 13px/1.4 system-ui,sans-serif;cursor:pointer}
+#app-section .cdm-profile-tabs button.active{background:var(--soft);border-color:var(--primary-2);box-shadow:inset 0 -2px var(--primary-2)}
+#app-section .cdm-profile-panel,#app-section .cdm-profile-notices{display:grid;gap:14px;min-width:0}
+#app-section .cdm-profile-card{display:grid;gap:12px;min-width:0;overflow-wrap:anywhere;padding:clamp(16px,3vw,25px)}
+#app-section .cdm-profile-card :is(h2,h3,p){margin:0}
+#app-section .cdm-profile-card button.main-button{width:auto;justify-self:start;margin:0;min-height:44px;padding-inline:22px}
+#app-section .cdm-profile-hero{justify-items:center;text-align:center;background:linear-gradient(125deg,var(--surface),var(--soft));padding-block:26px;position:relative;overflow:hidden}
+#app-section .cdm-profile-hero::before,#app-section .cdm-profile-hero::after{content:'✧';position:absolute;top:22px;left:9%;font-size:45px;color:var(--primary-2);opacity:.48;pointer-events:none}
+#app-section .cdm-profile-hero::after{left:auto;right:9%;top:auto;bottom:18px;font-size:32px}
+#app-section .cdm-profile-avatar{width:106px;height:106px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:var(--soft);color:var(--ink);border:2px solid var(--primary-2);font-size:38px;box-shadow:0 0 0 5px var(--surface)}
+#app-section .cdm-profile-avatar img{width:100%;height:100%;object-fit:cover}
+#app-section .cdm-profile-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#app-section .cdm-profile-field{display:grid;gap:6px;font:600 14px/1.4 system-ui,sans-serif;color:var(--ink);min-width:0}
+#app-section .cdm-profile-field :is(input,select){width:100%;max-width:100%;margin:0;box-sizing:border-box;min-height:43px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px}
+#app-section .cdm-profile-check{display:flex;align-items:center;gap:10px;color:var(--ink);font:500 14px/1.45 system-ui,sans-serif;margin:0}
+#app-section .cdm-profile-check input{accent-color:var(--primary);width:19px;height:19px;flex:none;margin:0}
+#app-section .cdm-profile-companions,#app-section .cdm-profile-themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(138px,100%),1fr));gap:12px;min-width:0}
+#app-section button.cdm-profile-choice{display:grid;justify-items:center;align-content:start;gap:9px;width:100%;min-width:0;margin:0;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:600 13px/1.4 system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+#app-section button.cdm-profile-choice[aria-pressed=true]{border-color:var(--primary-2);box-shadow:inset 0 0 0 1px var(--primary-2);background:var(--soft)}
+#app-section .cdm-profile-character{width:100%;aspect-ratio:4/5;max-height:170px;border-radius:10px;background:var(--soft);display:grid;place-items:center;overflow:hidden;font-size:30px}
+#app-section .cdm-profile-character img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+#app-section .cdm-profile-swatch{width:100%;aspect-ratio:3/2;display:grid;place-items:center;border-radius:10px;color:white;text-shadow:0 1px 5px #0007;font-size:33px}
+#app-section .cdm-profile-feedback{min-height:1em;font-size:13px;color:var(--muted-theme)}
+#app-section .cdm-profile-password{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+#app-section .cdm-profile-password summary{cursor:pointer;font-weight:650;color:var(--ink)}
+#app-section .cdm-profile-password[open]>*+*{margin-top:12px}
+#app-section .cdm-profile-birthday{grid-area:birthday;display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,var(--surface),var(--soft));min-width:0}
+#app-section .cdm-profile-birthday[hidden]{display:none!important}
+#app-section .cdm-profile-birthday .cdm-profile-avatar{flex:0 0 82px;width:82px;height:82px}
+#app-section .cdm-profile-birthday h3,#app-section .cdm-profile-birthday p{margin:0 0 6px;overflow-wrap:anywhere}
+#app-section #home-view:has(.cdm-profile-birthday:not([hidden])){grid-template-areas:'birthday birthday' 'hero hero' 'balance currency' 'quick quick' 'goals history' 'decor decor'}
+#app-section .cdm-profile-panel #dash-notifications{grid-area:auto;min-width:0}
+@media(max-width:600px){#app-section #home-view:has(.cdm-profile-birthday:not([hidden])){grid-template-areas:'birthday' 'hero' 'balance' 'currency' 'quick' 'goals' 'history' 'decor'}#app-section .cdm-profile-tabs{gap:6px}#app-section .cdm-profile-tabs button{flex:1 1 auto;padding:9px 10px}#app-section .cdm-profile-card button.main-button{width:100%;justify-self:stretch}#app-section .cdm-profile-companions,#app-section .cdm-profile-themes{grid-template-columns:repeat(2,minmax(0,1fr))}#app-section .cdm-profile-birthday{gap:12px}}

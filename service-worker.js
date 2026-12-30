@@ -27,14 +27,15 @@ self.addEventListener('push', event => {
     }
   }
 
-  const options = {
-    body: data.body,
-    tag: 'otome-finance-message',
-    data: {
-      url: self.registration.scope
-    }
-  };
-
+ const options = {
+  body: data.body,
+  tag: 'otome-finance-' + Date.now(),
+  renotify: true,
+  silent: false,
+  data: {
+    url: self.registration.scope
+  }
+};
   event.waitUntil(
     self.registration.showNotification(data.title, options)
   );
